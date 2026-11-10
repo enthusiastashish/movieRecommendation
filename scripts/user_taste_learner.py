@@ -1,12 +1,19 @@
-
+import json
 import pandas as pd
 from pathlib import Path
+
+
 
 ROOT = Path(__file__).resolve().parent.parent
 
 df = pd.read_csv(
     ROOT / "data" / "processed" / "movie_dataset.csv"
 )
+
+PROFILE_PATH = ROOT / "data" / "processed" / "user_profile.json"
+
+RATED_PATH = ROOT / "data" / "processed" / "rated_movies.json"
+
 
 attributes = [
     "suspense",
@@ -24,10 +31,116 @@ attributes = [
 ]
 
 # Initialise a new user's taste profile
-user_profile = {
-    attribute: 0.50
-    for attribute in attributes
-}
+PROFILE_PATH = ROOT / "data" / "processed" / "user_profile.json"
+
+def load_profile():
+    if PROFILE_PATH.exists():
+        with open(PROFILE_PATH, "r") as file:
+            return json.load(file)
+
+    return {attribute: 0.50 for attribute in attributes}
+
+# save funtion
+def save_profile(user_profile):
+    clean_profile = {
+        attribute: float(value)
+        for attribute, value in user_profile.items()
+    }
+
+    with open(PROFILE_PATH, "w") as file:
+        json.dump(clean_profile, file, indent=4)
+
+# search movie 
+def search_movie(title):
+
+    matches = df[
+        df["title"].str.contains(
+            title,
+            case=False,
+            na=False
+        )
+    ]
+
+    return matches
+
+#interactive rating
+def rate_movie():
+
+    while True:
+
+        title = input("\nEnter movie name (or 'exit'): ").strip()
+
+        if title.lower() == "exit":
+            break
+
+        if not title:
+            print("Please enter a movie name.")
+            continue
+
+        matches = search_movie(title)
+
+        if matches.empty:
+            print("Movie not found. Try another title.")
+            continue
+
+        print("\nMatching movies:")
+
+        for _, movie in matches.iterrows():
+            print(
+                f"ID: {movie['movie_id']} | "
+                f"{movie['title']} | "
+                f"{movie['year']} | "
+                f"{movie['language']}"
+            )
+
+        try:
+            movie_id = int(input("\nEnter the movie ID you watched: "))
+        except ValueError:
+            print("Please enter a valid movie ID.")
+            continue
+
+        selected = matches[matches["movie_id"] == movie_id]
+
+        if selected.empty:
+            print("Invalid movie selection.")
+            continue
+
+        if movie_id in rated_movie_ids:
+            print("You have already rated this movie.")
+            continue
+
+        try:
+            rating = int(input("Give your rating (1-5): "))
+        except ValueError:
+            print("Please enter a whole number.")
+            continue
+
+        if rating < 1 or rating > 5:
+            print("Rating must be between 1 and 5.")
+            continue
+
+        movie = selected.iloc[0]
+
+        update_from_rating(
+            user_profile,
+            movie,
+            rating
+        )
+
+        rated_movie_ids.append(movie_id)
+
+        save_profile(user_profile)
+
+        with open(RATED_PATH, "w") as file:
+            json.dump(rated_movie_ids, file, indent=4)
+
+        print(f"\nRating saved for {movie['title']}!")
+        print("Your taste profile has been updated.")
+
+    print("\nFinal user profile:")
+
+    for attribute, value in user_profile.items():
+        print(f"{attribute}: {float(value):.3f}")
 
 #Learning function
 
@@ -108,8 +221,6 @@ user_profile = {
 # Select 96 (movie ID 10)
 movie = df[df["movie_id"] == 10].iloc[0]
 
-print("\nBefore rating 96:")
-print(user_profile)
 
 # Simulate a 5-star rating
 user_profile = update_from_rating(
@@ -118,36 +229,15 @@ user_profile = update_from_rating(
     rating=5
 )
 
-# Start with a neutral user profile
-user_profile = {attribute: 0.50 for attribute in attributes}
+# Load saved profile
+user_profile = load_profile()
 
-# Simulated viewing history: (movie_id, rating)
-viewing_history = [
-    (3, 5),   # Ratsasan - loved it
-    (10, 5),  # 96 - loved it
-    (13, 2),  # Hera Pheri - disliked it
-    (8, 4)    # Andhadhun - liked it
-]
+# Load previously rated movie IDs
+if RATED_PATH.exists():
+    with open(RATED_PATH, "r") as file:
+        rated_movie_ids = json.load(file)
+else:
+    rated_movie_ids = []
 
-# Process each rating one by one
-for movie_id, rating in viewing_history:
-
-    # Find the movie in our dataset
-    movie = df[df["movie_id"] == movie_id].iloc[0]
-
-    print(f"\nProcessing: {movie['title']} ({rating}/5)")
-
-    # Update the same profile
-    user_profile = update_from_rating(
-        user_profile,
-        movie,
-        rating
-    )
-
-    print("Updated preferences:")
-    for attribute, value in user_profile.items():
-        print(f"{attribute}: {value:.3f}")
-
-print("\nFinal user profile:")
-for attribute, value in user_profile.items():
-    print(f"{attribute}: {value:.3f}")
+# Start interactive rating
+rate_movie()
