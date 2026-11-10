@@ -98,6 +98,57 @@ def satisfies_constraints(movie):
 
     return True
 
+# Explanation function
+
+
+def explain_recommendation(movie):
+
+    reasons = []
+
+    for attribute, preference in preferences.items():
+
+        mode = preference["mode"]
+        weight = preference["weight"]
+
+        if mode == "neutral" or weight == 0:
+            continue
+
+        movie_value = movie[attribute]
+
+        if pd.isna(movie_value):
+            continue
+
+        if mode == "desired":
+
+            target = preference["target"]
+            difference = abs(movie_value - target)
+
+            if difference <= 0.15:
+                status = "Strong match"
+            elif difference <= 0.30:
+                status = "Partial match"
+            else:
+                status = "Weak match"
+
+            reasons.append(
+                f"{status}: {attribute} ({movie_value:.2f}, target {target:.2f})"
+            )
+
+        elif mode == "avoid":
+
+            if movie_value <= 0.20:
+                status = "Good: low"
+            elif movie_value <= 0.50:
+                status = "Moderate"
+            else:
+                status = "Poor: high"
+
+            reasons.append(
+                f"{status} {attribute} ({movie_value:.2f})"
+            )
+
+    return reasons
+
 
 
 # First, calculate weighted scores
@@ -121,12 +172,20 @@ print(f"\nTotal movies: {len(df)}")
 print(f"Eligible movies: {len(eligible_movies)}")
 print(f"Filtered out: {len(df) - len(eligible_movies)}")
 
-print("\nTop 10 recommendations:\n")
+
+print("\nTop recommendations:\n")
 
 for _, movie in ranked_movies.head(10).iterrows():
+
     print(
-        f"{movie['title']} ({movie['year']}) "
+        f"\n{movie['title']} ({movie['year']}) "
         f"-> {movie['recommendation_score']:.3f}"
     )
 
+    reasons = explain_recommendation(movie)
+
+    print("Why recommended:")
+
+    for reason in reasons:
+        print(f"  - {reason}")
 
