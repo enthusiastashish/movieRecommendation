@@ -35,6 +35,15 @@ preferences = {
     }
 }
 
+
+# Hard constraints: minimum acceptable attribute values
+constraints = {
+    "suspense": 0.70,
+    "complexity": 0.60,
+    "pacing": 0.50
+}
+
+
 def calculate_score(movie):
     total_score = 0
     total_weight = 0
@@ -72,21 +81,52 @@ def calculate_score(movie):
     return total_score / total_weight
 
 
-# Calculate recommendation scores
+
+def satisfies_constraints(movie):
+
+    for attribute, minimum_value in constraints.items():
+
+        movie_value = movie[attribute]
+
+        # Reject missing values
+        if pd.isna(movie_value):
+            return False
+
+        # Reject movies below the minimum
+        if movie_value < minimum_value:
+            return False
+
+    return True
+
+
+
+# First, calculate weighted scores
 df["recommendation_score"] = df.apply(
     calculate_score,
     axis=1
 )
 
-ranked_movies = df.sort_values(
+# Apply hard constraints
+eligible_movies = df[
+    df.apply(satisfies_constraints, axis=1)
+].copy()
+
+# Rank only eligible movies
+ranked_movies = eligible_movies.sort_values(
     by="recommendation_score",
     ascending=False
 )
 
-print("\nTop 10 weighted recommendations:\n")
+print(f"\nTotal movies: {len(df)}")
+print(f"Eligible movies: {len(eligible_movies)}")
+print(f"Filtered out: {len(df) - len(eligible_movies)}")
+
+print("\nTop 10 recommendations:\n")
 
 for _, movie in ranked_movies.head(10).iterrows():
     print(
         f"{movie['title']} ({movie['year']}) "
         f"-> {movie['recommendation_score']:.3f}"
     )
+
+
