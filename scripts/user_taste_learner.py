@@ -9,10 +9,11 @@ ROOT = Path(__file__).resolve().parent.parent
 df = pd.read_csv(
     ROOT / "data" / "processed" / "movie_dataset.csv"
 )
+HISTORY_PATH = ROOT / "data" / "processed" / "rating_history.json"
 
 PROFILE_PATH = ROOT / "data" / "processed" / "user_profile.json"
 
-RATED_PATH = ROOT / "data" / "processed" / "rated_movies.json"
+
 
 
 attributes = [
@@ -127,12 +128,20 @@ def rate_movie():
             rating
         )
 
+        # Add the rating to history
+        rating_history.append({
+            "movie_id": int(movie_id),
+            "rating": int(rating)
+        })
+
         rated_movie_ids.append(movie_id)
 
+        # Save updated profile
         save_profile(user_profile)
 
-        with open(RATED_PATH, "w") as file:
-            json.dump(rated_movie_ids, file, indent=4)
+        # Save rating history
+        with open(HISTORY_PATH, "w") as file:
+            json.dump(rating_history, file, indent=4)
 
         print(f"\nRating saved for {movie['title']}!")
         print("Your taste profile has been updated.")
@@ -141,6 +150,7 @@ def rate_movie():
 
     for attribute, value in user_profile.items():
         print(f"{attribute}: {float(value):.3f}")
+    
 
 #Learning function
 
@@ -212,32 +222,22 @@ def update_from_rating(user_profile, movie, rating, learning_rate=0.20):
 
 
 
-# Start with a fresh user profile
-user_profile = {
-    attribute: 0.50
-    for attribute in attributes
-}
-
-# Select 96 (movie ID 10)
-movie = df[df["movie_id"] == 10].iloc[0]
-
-
-# Simulate a 5-star rating
-user_profile = update_from_rating(
-    user_profile,
-    movie,
-    rating=5
-)
-
 # Load saved profile
 user_profile = load_profile()
 
-# Load previously rated movie IDs
-if RATED_PATH.exists():
-    with open(RATED_PATH, "r") as file:
-        rated_movie_ids = json.load(file)
+# Load rating history
+if HISTORY_PATH.exists():
+    with open(HISTORY_PATH, "r") as file:
+        rating_history = json.load(file)
 else:
-    rated_movie_ids = []
+    rating_history = []
+
+# Derive already-rated movie IDs from history
+rated_movie_ids = [
+    record["movie_id"]
+    for record in rating_history
+]
 
 # Start interactive rating
 rate_movie()
+
