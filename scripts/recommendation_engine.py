@@ -84,6 +84,37 @@ def calculate_compatibility(movie, user_profile, attribute_weights):
 
     return weighted_score / total_weight
 
+#Explanation function
+def explain_recommendation(movie, user_profile, attribute_weights):
+
+    contributions = []
+
+    for attribute in attributes:
+
+        movie_value = float(movie[attribute])
+        user_value = float(user_profile[attribute])
+        weight = attribute_weights[attribute]
+
+        compatibility = 1 - abs(movie_value - user_value)
+
+        contribution = weight * compatibility
+
+        contributions.append({
+            "attribute": attribute,
+            "movie_value": movie_value,
+            "user_value": user_value,
+            "compatibility": compatibility,
+            "contribution": contribution
+        })
+
+    # Sort by weighted contribution
+    contributions.sort(
+        key=lambda item: item["contribution"],
+        reverse=True
+    )
+
+    return contributions
+
 #Filtering watched movies and ranking the rest
 rated_movie_ids = {
     record["movie_id"]
@@ -114,8 +145,48 @@ print("\nYour Top 5 Recommendations:\n")
 
 for _, movie in recommendations.head(5).iterrows():
 
+    print("\n" + "=" * 55)
+
     print(
-        f"{movie['title']} ({movie['year']}) "
-        f"| {movie['language']} "
-        f"| Score: {movie['recommendation_score']:.3f}"
+        f"{movie['title']} ({movie['year']})"
     )
+
+    print(f"Language: {movie['language']}")
+
+    print(
+        f"Compatibility: "
+        f"{movie['recommendation_score']:.3f}"
+    )
+
+    explanations = explain_recommendation(
+        movie,
+        user_profile,
+        attribute_weights
+    )
+
+    print("\nWhy this movie?")
+
+    for item in explanations[:3]:
+
+        attribute = item["attribute"]
+        preference = item["user_value"]
+        compatibility = item["compatibility"]
+
+        if compatibility >= 0.85:
+            match_level = "Strong match"
+        elif compatibility >= 0.65:
+            match_level = "Good match"
+        else:
+            match_level = "Partial match"
+
+        if preference < 0.5:
+            direction = "lower"
+        else:
+            direction = "higher"
+
+        print(
+            f"- {match_level} for {attribute}: "
+            f"movie={item['movie_value']:.2f}, "
+            f"your preference={preference:.2f} "
+            f"({direction})"
+        )
