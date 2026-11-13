@@ -44,6 +44,17 @@ constraints = {
         "max": 0.60
     }
 }
+#session based preferences
+session_preferences = {
+    "pacing": {
+        "target": 0.90,
+        "weight": 3
+    },
+    "suspense": {
+        "target": 0.85,
+        "weight": 2
+    }
+}
 
 #weighting logic
 def calculate_attribute_weights(user_profile):
@@ -60,14 +71,63 @@ def calculate_attribute_weights(user_profile):
 
     return weights
 
+#function to combine preferences from user profile and session preferences
+def combine_preferences(user_profile, attribute_weights, session_preferences):
+
+    combined_profile = user_profile.copy()
+    combined_weights = attribute_weights.copy()
+
+    for attribute, session in session_preferences.items():
+
+        learned_weight = attribute_weights[attribute]
+        session_weight = session["weight"]
+
+        total_weight = learned_weight + session_weight
+
+        if total_weight == 0:
+            continue
+
+        learned_value = user_profile[attribute]
+        session_value = session["target"]
+
+        combined_profile[attribute] = (
+            learned_weight * learned_value +
+            session_weight * session_value
+        ) / total_weight
+
+        combined_weights[attribute] = total_weight
+
+    return combined_profile, combined_weights
 
 attribute_weights = calculate_attribute_weights(user_profile)
+combined_profile, combined_weights = combine_preferences(
+    user_profile,
+    attribute_weights,
+    session_preferences
+)
+
+#to test
+print("\nCombined Session Preferences:\n")
+
+for attribute in session_preferences:
+    print(
+        f"{attribute}: "
+        f"{combined_profile[attribute]:.3f} "
+        f"(learned: {user_profile[attribute]:.3f})"
+    )
+
 
 print("\nLearned Attribute Weights:\n")
 
 for attribute, weight in attribute_weights.items():
 
     print(f"{attribute}: {weight:.3f}")
+
+print("\nCombined Attribute Weights:\n")
+
+for attribute, weight in combined_weights.items():
+    print(f"{attribute}: {weight:.3f}")
+
 
 #constraint-checking function
 def satisfies_constraints(movie, constraints):
@@ -85,7 +145,8 @@ def satisfies_constraints(movie, constraints):
     return True
 
 #function to calculate compatibility score between a movie and the user's taste profile
-def calculate_compatibility(movie, user_profile, attribute_weights):
+
+def calculate_compatibility(movie, combined_profile, combined_weights):
 
     weighted_score = 0
     total_weight = 0
@@ -93,9 +154,9 @@ def calculate_compatibility(movie, user_profile, attribute_weights):
     for attribute in attributes:
 
         movie_value = float(movie[attribute])
-        user_value = float(user_profile[attribute])
+        user_value = float(combined_profile[attribute])
 
-        weight = attribute_weights[attribute]
+        weight = combined_weights[attribute]
 
         compatibility = 1 - abs(movie_value - user_value)
 
@@ -108,15 +169,15 @@ def calculate_compatibility(movie, user_profile, attribute_weights):
     return weighted_score / total_weight
 
 #Explanation function
-def explain_recommendation(movie, user_profile, attribute_weights):
+def explain_recommendation(movie, combined_profile, combined_weights):
 
     contributions = []
 
     for attribute in attributes:
 
         movie_value = float(movie[attribute])
-        user_value = float(user_profile[attribute])
-        weight = attribute_weights[attribute]
+        user_value = float(combined_profile[attribute])
+        weight = combined_weights[attribute]
 
         compatibility = 1 - abs(movie_value - user_value)
 
@@ -166,16 +227,32 @@ print(f"\nUnrated movies: {len(unrated_movies)}")
 print(f"Excluded by constraints: {filtered_count}")
 print(f"Eligible movies: {len(eligible_movies)}")
 
-eligible_movies["recommendation_score"] = (
-    eligible_movies.apply(
-        lambda movie: calculate_compatibility(
-        movie,
-        user_profile,
-        attribute_weights
-        )  ,
-        axis=1
-    )
+# Calculate scores using long-term preferences
+eligible_movies["old_score"] = eligible_movies.apply(
+    lambda movie: calculate_compatibility(
+        movie, user_profile, attribute_weights
+    ),
+    axis=1
 )
+
+# Calculate scores using combined session preferences
+eligible_movies["recommendation_score"] = eligible_movies.apply(
+    lambda movie: calculate_compatibility(
+        movie, combined_profile, combined_weights
+    ),
+    axis=1
+)
+
+# Compare both ranking systems
+comparison = eligible_movies[
+    ["title", "old_score", "recommendation_score"]
+].sort_values(
+    "recommendation_score",
+    ascending=False
+)
+
+print("\nOld vs Session-Based Rankings:\n")
+print(comparison.head(10).to_string(index=False))
 
 recommendations = eligible_movies.sort_values(
     by="recommendation_score",
@@ -208,8 +285,8 @@ for _, movie in recommendations.head(5).iterrows():
 
     explanations = explain_recommendation(
         movie,
-        user_profile,
-        attribute_weights
+        combined_profile,
+        combined_weights
     )
 
     print("\nWhy this movie?")
