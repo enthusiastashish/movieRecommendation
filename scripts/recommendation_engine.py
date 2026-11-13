@@ -37,6 +37,14 @@ attributes = [
     "mystery",
     "darkness"
 ]
+
+# Hard constraints: movies violating these rules are excluded
+constraints = {
+    "romance": {
+        "max": 0.60
+    }
+}
+
 #weighting logic
 def calculate_attribute_weights(user_profile):
 
@@ -60,6 +68,21 @@ print("\nLearned Attribute Weights:\n")
 for attribute, weight in attribute_weights.items():
 
     print(f"{attribute}: {weight:.3f}")
+
+#constraint-checking function
+def satisfies_constraints(movie, constraints):
+
+    for attribute, rule in constraints.items():
+
+        movie_value = float(movie[attribute])
+
+        if "max" in rule and movie_value > rule["max"]:
+            return False
+
+        if "min" in rule and movie_value < rule["min"]:
+            return False
+
+    return True
 
 #function to calculate compatibility score between a movie and the user's taste profile
 def calculate_compatibility(movie, user_profile, attribute_weights):
@@ -116,6 +139,7 @@ def explain_recommendation(movie, user_profile, attribute_weights):
     return contributions
 
 #Filtering watched movies and ranking the rest
+# Exclude movies already rated
 rated_movie_ids = {
     record["movie_id"]
     for record in rating_history
@@ -125,8 +149,25 @@ unrated_movies = df[
     ~df["movie_id"].isin(rated_movie_ids)
 ].copy()
 
-unrated_movies["recommendation_score"] = (
+# Apply hard constraints
+eligible_movies = unrated_movies[
     unrated_movies.apply(
+        lambda movie: satisfies_constraints(
+            movie,
+            constraints
+        ),
+        axis=1
+    )
+].copy()
+
+filtered_count = len(unrated_movies) - len(eligible_movies)
+
+print(f"\nUnrated movies: {len(unrated_movies)}")
+print(f"Excluded by constraints: {filtered_count}")
+print(f"Eligible movies: {len(eligible_movies)}")
+
+eligible_movies["recommendation_score"] = (
+    eligible_movies.apply(
         lambda movie: calculate_compatibility(
         movie,
         user_profile,
@@ -136,10 +177,17 @@ unrated_movies["recommendation_score"] = (
     )
 )
 
-recommendations = unrated_movies.sort_values(
+recommendations = eligible_movies.sort_values(
     by="recommendation_score",
     ascending=False
 )
+
+
+#temporaray
+print("\nRomance scores of recommended movies:")
+
+for _, movie in recommendations.head(5).iterrows():
+    print(f"{movie['title']}: {movie['romance']}")
 
 print("\nYour Top 5 Recommendations:\n")
 
