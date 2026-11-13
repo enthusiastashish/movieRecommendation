@@ -37,22 +37,52 @@ attributes = [
     "mystery",
     "darkness"
 ]
+#weighting logic
+def calculate_attribute_weights(user_profile):
+
+    weights = {}
+
+    for attribute in attributes:
+
+        preference = float(user_profile[attribute])
+
+        weight = 2 * abs(preference - 0.5)
+
+        weights[attribute] = weight
+
+    return weights
 
 
-def calculate_compatibility(movie, user_profile):
+attribute_weights = calculate_attribute_weights(user_profile)
 
-    total_score = 0
+print("\nLearned Attribute Weights:\n")
+
+for attribute, weight in attribute_weights.items():
+
+    print(f"{attribute}: {weight:.3f}")
+
+#function to calculate compatibility score between a movie and the user's taste profile
+def calculate_compatibility(movie, user_profile, attribute_weights):
+
+    weighted_score = 0
+    total_weight = 0
 
     for attribute in attributes:
 
         movie_value = float(movie[attribute])
         user_value = float(user_profile[attribute])
 
+        weight = attribute_weights[attribute]
+
         compatibility = 1 - abs(movie_value - user_value)
 
-        total_score += compatibility
+        weighted_score += weight * compatibility
+        total_weight += weight
 
-    return total_score / len(attributes)
+    if total_weight == 0:
+        return 0
+
+    return weighted_score / total_weight
 
 #Filtering watched movies and ranking the rest
 rated_movie_ids = {
@@ -67,9 +97,10 @@ unrated_movies = df[
 unrated_movies["recommendation_score"] = (
     unrated_movies.apply(
         lambda movie: calculate_compatibility(
-            movie,
-            user_profile
-        ),
+        movie,
+        user_profile,
+        attribute_weights
+        )  ,
         axis=1
     )
 )
