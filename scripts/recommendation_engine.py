@@ -1,92 +1,55 @@
 import json
-import pandas as pd
 from pathlib import Path
+
+import pandas as pd
+
+from scripts.recommendation_core import (
+    ATTRIBUTES,
+    calculate_attribute_weights,
+    calculate_compatibility,
+    satisfies_constraints,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Load movie catalogue
-df = pd.read_csv(
-    ROOT / "data" / "processed" / "movie_dataset.csv"
-)
-
-# Load learned user profile
-with open(
-    ROOT / "data" / "processed" / "user_profile.json",
-    "r"
-) as file:
-    user_profile = json.load(file)
-
-# Load rating history
-with open(
-    ROOT / "data" / "processed" / "rating_history.json",
-    "r"
-) as file:
-    rating_history = json.load(file)
-
-attributes = [
-    "suspense",
-    "complexity",
-    "pacing",
-    "emotional_intensity",
-    "humor",
-    "romance",
-    "action",
-    "violence",
-    "realism",
-    "character_depth",
-    "mystery",
-    "darkness"
-]
+# The combined catalogue contains the 360 reviewed movies plus any movies
+# whose taste attributes were predicted by the Movie Taste Model.
+CATALOGUE_PATH = ROOT / "data" / "processed" / "recommendation_catalogue.csv"
+PROFILE_PATH = ROOT / "data" / "processed" / "user_profile.json"
+HISTORY_PATH = ROOT / "data" / "processed" / "rating_history.json"
 
 
+def load_json(path):
+    if not path.exists():
+        raise FileNotFoundError(f"Required file not found: {path}")
+    with open(path, "r", encoding="utf-8") as file:
+        return json.load(file)
 
 
-#weighting logic
-def calculate_attribute_weights(user_profile):
+def load_catalogue():
+    if not CATALOGUE_PATH.exists():
+        raise FileNotFoundError(
+            f"Combined catalogue not found: {CATALOGUE_PATH}\n"
+            "Run: python -m scripts.build_recommendation_catalogue"
+        )
 
-    weights = {}
+    movies = pd.read_csv(CATALOGUE_PATH)
 
-    for attribute in attributes:
+    required = ["movie_id", "title", "year", "language", *ATTRIBUTES]
+    missing = [column for column in required if column not in movies.columns]
+    if missing:
+        raise ValueError(f"Catalogue is missing required columns: {missing}")
 
-        preference = float(user_profile[attribute])
+    if movies["movie_id"].duplicated().any():
+        raise ValueError("Duplicate movie IDs found in recommendation catalogue.")
 
-        weight = 2 * abs(preference - 0.5)
+    if movies[ATTRIBUTES].isna().any().any():
+        raise ValueError("Missing taste attribute values found in recommendation catalogue.")
 
-        weights[attribute] = weight
+    return movies
 
-    return weights
 
-#function to combine preferences from user profile and session preferences
-def combine_preferences(user_profile, attribute_weights, session_preferences):
-
-    combined_profile = user_profile.copy()
-    combined_weights = attribute_weights.copy()
-
-    for attribute, session in session_preferences.items():
-
-        learned_weight = attribute_weights[attribute]
-        session_weight = session["weight"]
-
-        total_weight = learned_weight + session_weight
-
-        if total_weight == 0:
-            continue
-
-        learned_value = user_profile[attribute]
-        session_value = session["target"]
-
-        combined_profile[attribute] = (
-            learned_weight * learned_value +
-            session_weight * session_value
-        ) / total_weight
-
-        combined_weights[attribute] = total_weight
-
-    return combined_profile, combined_weights
-
-#session preference input function
 def get_session_preferences():
-
     session_preferences = {}
 
     print("\nConfigure your movie preferences")
@@ -98,42 +61,32 @@ def get_session_preferences():
         "suspense",
         "complexity",
         "emotional_intensity",
-        "darkness"
+        "darkness",
     ]
 
     for attribute in attributes_to_configure:
+        value = input(f"Desired {attribute} (0-1): ").strip()
 
-        value = input(
-            f"Desired {attribute} (0-1): "
-        ).strip()
-
-        # Blank means no session preference
         if value == "":
             continue
 
         try:
             value = float(value)
-
             if not 0 <= value <= 1:
                 print("Enter a value between 0 and 1. Skipping.")
                 continue
 
             session_preferences[attribute] = {
                 "target": value,
-                "weight": 3
+                "weight": 3,
             }
-
         except ValueError:
             print("Invalid input. Skipping this attribute.")
 
     return session_preferences
 
-#session based preferences
-session_preferences = get_session_preferences()
 
-#constrain input function
 def get_session_constraints():
-
     constraints = {}
 
     print("\nConfigure movie restrictions")
@@ -144,42 +97,30 @@ def get_session_constraints():
         "darkness",
         "violence",
         "suspense",
-        "pacing"
+        "pacing",
     ]
 
     for attribute in attributes_to_configure:
-
         rule = {}
 
-        minimum = input(
-            f"Minimum allowed {attribute} (0-1): "
-        ).strip()
-
-        maximum = input(
-            f"Maximum allowed {attribute} (0-1): "
-        ).strip()
+        minimum = input(f"Minimum allowed {attribute} (0-1): ").strip()
+        maximum = input(f"Maximum allowed {attribute} (0-1): ").strip()
 
         try:
-
-            if minimum != "":
-                minimum = float(minimum)
-
-                if not 0 <= minimum <= 1:
+            if minimum:
+                minimum_value = float(minimum)
+                if not 0 <= minimum_value <= 1:
                     print("Invalid minimum. Skipping attribute.")
                     continue
+                rule["min"] = minimum_value
 
-                rule["min"] = minimum
-
-            if maximum != "":
-                maximum = float(maximum)
-
-                if not 0 <= maximum <= 1:
+            if maximum:
+                maximum_value = float(maximum)
+                if not 0 <= maximum_value <= 1:
                     print("Invalid maximum. Skipping attribute.")
                     continue
+                rule["max"] = maximum_value
 
-                rule["max"] = maximum
-
-            # Validate after converting both inputs
             if (
                 "min" in rule
                 and "max" in rule
@@ -196,104 +137,53 @@ def get_session_constraints():
 
     return constraints
 
-#  constraints: movies violating these rules are excluded
-constraints = get_session_constraints()
 
-attribute_weights = calculate_attribute_weights(user_profile)
-combined_profile, combined_weights = combine_preferences(
-    user_profile,
-    attribute_weights,
-    session_preferences
-)
+def combine_preferences(user_profile, attribute_weights, session_preferences):
+    combined_profile = user_profile.copy()
+    combined_weights = attribute_weights.copy()
 
-#to test
-print("\nCombined Session Preferences:\n")
+    for attribute, session in session_preferences.items():
+        learned_weight = attribute_weights[attribute]
+        session_weight = session["weight"]
+        total_weight = learned_weight + session_weight
 
-for attribute in session_preferences:
-    print(
-        f"{attribute}: "
-        f"{combined_profile[attribute]:.3f} "
-        f"(learned: {user_profile[attribute]:.3f})"
-    )
+        if total_weight == 0:
+            continue
 
+        learned_value = float(user_profile[attribute])
+        session_value = float(session["target"])
 
-print("\nLearned Attribute Weights:\n")
+        combined_profile[attribute] = (
+            learned_weight * learned_value
+            + session_weight * session_value
+        ) / total_weight
 
-for attribute, weight in attribute_weights.items():
+        combined_weights[attribute] = total_weight
 
-    print(f"{attribute}: {weight:.3f}")
-
-print("\nCombined Attribute Weights:\n")
-
-for attribute, weight in combined_weights.items():
-    print(f"{attribute}: {weight:.3f}")
+    return combined_profile, combined_weights
 
 
-
-#constraint-checking function
-def satisfies_constraints(movie, constraints):
-
-    for attribute, rule in constraints.items():
-
-        movie_value = float(movie[attribute])
-
-        if "min" in rule and movie_value < rule["min"]:
-            return False
-
-        if "max" in rule and movie_value > rule["max"]:
-            return False
-
-    return True
-
-#function to calculate compatibility score between a movie and the user's taste profile
-
-def calculate_compatibility(movie, combined_profile, combined_weights):
-
-    weighted_score = 0
-    total_weight = 0
-
-    for attribute in attributes:
-
-        movie_value = float(movie[attribute])
-        user_value = float(combined_profile[attribute])
-
-        weight = combined_weights[attribute]
-
-        compatibility = 1 - abs(movie_value - user_value)
-
-        weighted_score += weight * compatibility
-        total_weight += weight
-
-    if total_weight == 0:
-        return 0
-
-    return weighted_score / total_weight
-
-#Explanation function
 def explain_recommendation(
     movie,
     combined_profile,
     combined_weights,
-    session_preferences
+    session_preferences,
 ):
-
     contributions = []
 
-    for attribute in attributes:
-
+    for attribute in ATTRIBUTES:
         movie_value = float(movie[attribute])
         user_value = float(combined_profile[attribute])
-        weight = combined_weights[attribute]
+        weight = float(combined_weights[attribute])
 
         compatibility = 1 - abs(movie_value - user_value)
-
         contribution = weight * compatibility
 
-        # Identify the source of the preference
-        if attribute in session_preferences:
-            preference_source = "Session + long-term"
-        else:
-            preference_source = "Long-term"
+        source = (
+            "Session + long-term"
+            if attribute in session_preferences
+            else "Long-term"
+        )
 
         contributions.append({
             "attribute": attribute,
@@ -301,212 +191,215 @@ def explain_recommendation(
             "user_value": user_value,
             "compatibility": compatibility,
             "contribution": contribution,
-            "source": preference_source
+            "source": source,
         })
 
     contributions.sort(
         key=lambda item: item["contribution"],
-        reverse=True
+        reverse=True,
     )
-
     return contributions
 
-#Filtering watched movies and ranking the rest
-# Exclude movies already rated
-rated_movie_ids = {
-    record["movie_id"]
-    for record in rating_history
-}
 
-unrated_movies = df[
-    ~df["movie_id"].isin(rated_movie_ids)
-].copy()
+def diagnose_constraints(unrated_movies, constraints):
+    print("\nConstraint diagnostics:")
+    relaxation_results = {}
 
-# Apply hard constraints
-eligible_movies = unrated_movies[
-    unrated_movies.apply(
-        lambda movie: satisfies_constraints(
-            movie,
-            constraints
-        ),
-        axis=1
-    )
-].copy()
+    for attribute, rule in constraints.items():
+        mask = pd.Series(True, index=unrated_movies.index)
 
-filtered_count = len(unrated_movies) - len(eligible_movies)
+        if "min" in rule:
+            mask &= unrated_movies[attribute] >= rule["min"]
+        if "max" in rule:
+            mask &= unrated_movies[attribute] <= rule["max"]
 
-print(f"\nUnrated movies: {len(unrated_movies)}")
-print(f"Excluded by constraints: {filtered_count}")
-print(f"Eligible movies: {len(eligible_movies)}")
-
-
-#temp diagnostics
-
-# Constraint diagnostics
-print("\nConstraint diagnostics:")
-
-relaxation_results = {}
-
-for attribute, rule in constraints.items():
-
-    # Count movies satisfying this individual restriction
-    mask = pd.Series(True, index=unrated_movies.index)
-
-    if "min" in rule:
-        mask &= unrated_movies[attribute] >= rule["min"]
-
-    if "max" in rule:
-        mask &= unrated_movies[attribute] <= rule["max"]
-
-    passing = mask.sum()
-
-    print(
-        f"{attribute}: {passing}/{len(unrated_movies)} "
-        f"movies satisfy {rule}"
-    )
-
-    # Test what happens if this entire restriction is removed
-    relaxed_constraints = {
-        key: value
-        for key, value in constraints.items()
-        if key != attribute
-    }
-
-    relaxed_movies = unrated_movies[
-        unrated_movies.apply(
-            lambda movie: satisfies_constraints(
-                movie,
-                relaxed_constraints
-            ),
-            axis=1
+        passing = int(mask.sum())
+        print(
+            f"{attribute}: {passing}/{len(unrated_movies)} "
+            f"movies satisfy {rule}"
         )
+
+        relaxed_constraints = {
+            key: value
+            for key, value in constraints.items()
+            if key != attribute
+        }
+        relaxed_movies = unrated_movies[
+            unrated_movies.apply(
+                lambda movie: satisfies_constraints(movie, relaxed_constraints),
+                axis=1,
+            )
+        ]
+        relaxation_results[attribute] = len(relaxed_movies)
+
+    print("\nSuggested relaxation:")
+    if not constraints:
+        print("No restrictions were applied.")
+    elif relaxation_results:
+        best_option = max(relaxation_results, key=relaxation_results.get)
+        if relaxation_results[best_option] > 0:
+            print(
+                f"Consider relaxing the {best_option} restriction. "
+                f"This would make {relaxation_results[best_option]} movies eligible."
+            )
+        else:
+            print("No single restriction relaxation produces recommendations.")
+
+
+def main():
+    df = load_catalogue()
+    user_profile = load_json(PROFILE_PATH)
+    rating_history = load_json(HISTORY_PATH)
+
+    missing_profile_attributes = [
+        attribute for attribute in ATTRIBUTES if attribute not in user_profile
     ]
-
-    relaxation_results[attribute] = len(relaxed_movies)
-
-
-# Suggest the most useful restriction to relax
-print("\nSuggested relaxation:")
-
-if not constraints:
-    print("No restrictions were applied.")
-
-elif relaxation_results:
-
-    best_option = max(
-        relaxation_results,
-        key=relaxation_results.get
-    )
-
-    if relaxation_results[best_option] > 0:
-        print(
-            f"Consider relaxing the {best_option} restriction."
+    if missing_profile_attributes:
+        raise ValueError(
+            f"User profile is missing attributes: {missing_profile_attributes}"
         )
 
-        print(
-            f"This would make "
-            f"{relaxation_results[best_option]} movies eligible."
+    # Confirm each historical movie ID exists in the new catalogue.
+    catalogue_ids = set(df["movie_id"].astype(int))
+    rated_movie_ids = {
+        int(record["movie_id"])
+        for record in rating_history
+    }
+    unknown_ids = rated_movie_ids - catalogue_ids
+    if unknown_ids:
+        raise ValueError(
+            "Some rating-history movie IDs are absent from the new catalogue: "
+            f"{sorted(unknown_ids)}. Stop rather than silently losing ratings."
         )
-    else:
-        print(
-            "No single restriction relaxation produces recommendations."
-        )
 
-#end of temporary diagnostics
+    print(f"\nMovies in recommendation catalogue: {len(df)}")
+    print(f"Recorded user ratings: {len(rating_history)}")
+    if "annotation_type" in df.columns:
+        print("\nCatalogue sources:")
+        print(df["annotation_type"].value_counts().to_string())
 
+    session_preferences = get_session_preferences()
+    constraints = get_session_constraints()
 
-# Stop if no movies satisfy the selected restrictions
-if eligible_movies.empty:
-    print(
-        "\nNo movies satisfy all your restrictions. "
-        "Try relaxing one or more constraints."
-    )
-    raise SystemExit
-
-
-# Calculate scores using long-term preferences
-eligible_movies["old_score"] = eligible_movies.apply(
-    lambda movie: calculate_compatibility(
-        movie, user_profile, attribute_weights
-    ),
-    axis=1
-)
-
-# Calculate scores using combined session preferences
-eligible_movies["recommendation_score"] = eligible_movies.apply(
-    lambda movie: calculate_compatibility(
-        movie, combined_profile, combined_weights
-    ),
-    axis=1
-)
-
-# Compare both ranking systems
-comparison = eligible_movies[
-    ["title", "old_score", "recommendation_score"]
-].sort_values(
-    "recommendation_score",
-    ascending=False
-)
-
-print("\nOld vs Session-Based Rankings:\n")
-print(comparison.head(10).to_string(index=False))
-
-recommendations = eligible_movies.sort_values(
-    by="recommendation_score",
-    ascending=False
-)
-
-
-
-
-print("\nYour Top 5 Recommendations:\n")
-
-for _, movie in recommendations.head(5).iterrows():
-
-    print("\n" + "=" * 55)
-
-    print(
-        f"{movie['title']} ({movie['year']})"
-    )
-
-    print(f"Language: {movie['language']}")
-
-    print(
-        f"Compatibility: "
-        f"{movie['recommendation_score']:.3f}"
-    )
-
-    explanations = explain_recommendation(
-        movie,
-        combined_profile,
-        combined_weights,
+    attribute_weights = calculate_attribute_weights(user_profile)
+    combined_profile, combined_weights = combine_preferences(
+        user_profile,
+        attribute_weights,
         session_preferences,
     )
 
-    print("\nWhy this movie?")
-
-    for item in explanations[:3]:
-
-        attribute = item["attribute"]
-        preference = item["user_value"]
-        compatibility = item["compatibility"]
-
-        if compatibility >= 0.85:
-            match_level = "Strong match"
-        elif compatibility >= 0.65:
-            match_level = "Good match"
-        else:
-            match_level = "Partial match"
-
-        if preference < 0.5:
-            direction = "lower"
-        else:
-            direction = "higher"
-
+    print("\nCombined Session Preferences:\n")
+    for attribute in session_preferences:
         print(
-            f"- {match_level} for {attribute} "
-            f"[{item['source']}]: "
-            f"movie={item['movie_value']:.2f}, "
-            f"your preference={preference:.2f} "
-            f"({direction})"
+            f"{attribute}: {combined_profile[attribute]:.3f} "
+            f"(learned: {float(user_profile[attribute]):.3f})"
         )
+
+    print("\nLearned Attribute Weights:\n")
+    for attribute, weight in attribute_weights.items():
+        print(f"{attribute}: {weight:.3f}")
+
+    print("\nCombined Attribute Weights:\n")
+    for attribute, weight in combined_weights.items():
+        print(f"{attribute}: {weight:.3f}")
+
+    unrated_movies = df[
+        ~df["movie_id"].astype(int).isin(rated_movie_ids)
+    ].copy()
+
+    eligible_movies = unrated_movies[
+        unrated_movies.apply(
+            lambda movie: satisfies_constraints(movie, constraints),
+            axis=1,
+        )
+    ].copy()
+
+    filtered_count = len(unrated_movies) - len(eligible_movies)
+
+    print(f"\nUnrated movies: {len(unrated_movies)}")
+    print(f"Excluded by constraints: {filtered_count}")
+    print(f"Eligible movies: {len(eligible_movies)}")
+
+    diagnose_constraints(unrated_movies, constraints)
+
+    if eligible_movies.empty:
+        print(
+            "\nNo movies satisfy all your restrictions. "
+            "Try relaxing one or more constraints."
+        )
+        return
+
+    eligible_movies["old_score"] = eligible_movies.apply(
+        lambda movie: calculate_compatibility(
+            movie, user_profile, attribute_weights
+        ),
+        axis=1,
+    )
+
+    eligible_movies["recommendation_score"] = eligible_movies.apply(
+        lambda movie: calculate_compatibility(
+            movie, combined_profile, combined_weights
+        ),
+        axis=1,
+    )
+
+    comparison_columns = [
+        "title", "year", "language", "old_score", "recommendation_score"
+    ]
+    comparison = eligible_movies[comparison_columns].sort_values(
+        "recommendation_score",
+        ascending=False,
+    )
+
+    print("\nOld vs Session-Based Rankings:\n")
+    print(comparison.head(10).to_string(index=False))
+
+    recommendations = eligible_movies.sort_values(
+        by="recommendation_score",
+        ascending=False,
+    )
+
+    print("\nYour Top 5 Recommendations:\n")
+
+    for _, movie in recommendations.head(5).iterrows():
+        print("\n" + "=" * 55)
+        print(f"{movie['title']} ({int(movie['year'])})")
+        print(f"Language: {movie['language']}")
+        print(f"Compatibility: {movie['recommendation_score']:.3f}")
+
+        annotation_type = movie.get("annotation_type", "unknown")
+        if annotation_type == "model_predicted":
+            print("Attribute source: MODEL-PREDICTED (not human-reviewed)")
+        else:
+            print("Attribute source: human-reviewed, AI-assisted")
+
+        explanations = explain_recommendation(
+            movie,
+            combined_profile,
+            combined_weights,
+            session_preferences,
+        )
+
+        print("\nWhy this movie?")
+        for item in explanations[:3]:
+            compatibility = item["compatibility"]
+
+            if compatibility >= 0.85:
+                match_level = "Strong match"
+            elif compatibility >= 0.65:
+                match_level = "Good match"
+            else:
+                match_level = "Partial match"
+
+            direction = "lower" if item["user_value"] < 0.5 else "higher"
+
+            print(
+                f"- {match_level} for {item['attribute']} "
+                f"[{item['source']}]: "
+                f"movie={item['movie_value']:.2f}, "
+                f"your preference={item['user_value']:.2f} ({direction})"
+            )
+
+
+if __name__ == "__main__":
+    main()
