@@ -1,28 +1,30 @@
-
 import json
+import re
 import urllib.error
 import urllib.request
-import re
+
+from typing import Iterable, Optional
+
 from scripts.conversation.intent_schema import (
     RecommendationIntent,
     IntentType,
     ConversationAction,
     AttributePreference,
 )
-from typing import Iterable, Optional
-
-from scripts.conversation.intent_schema import RecommendationIntent
 
 
 OLLAMA_CHAT_URL = "http://localhost:11434/api/chat"
 DEFAULT_MODEL = "qwen2.5:3b"
 
+
 SYSTEM_PROMPT = """
 You are the intent extraction component of an Indian movie recommendation
 agent.
 
-Your job is to convert the user's message into structured intent data.
+Your job is to convert the user's latest message into structured intent data.
 Do not answer the user. Do not recommend or invent movies.
+
+You may receive previous conversation messages for context.
 
 ========================
 1. INTENT CLASSIFICATION
@@ -54,7 +56,7 @@ action, violence, realism, character_depth, mystery, darkness.
 
 Never put language, genre, year, release_date or movie_title in preferences.
 
-Only include attributes explicitly mentioned by the user.
+Only include attributes explicitly mentioned in the LATEST user message.
 
 Examples:
 - "high suspense" -> suspense target near 0.8
@@ -68,7 +70,8 @@ Keep all scores, importance and confidence between 0 and 1.
 Importance means how much the user cares about an attribute.
 Confidence means how certain you are about the extraction.
 
-Do not create preferences for attributes the user did not mention.
+Do not create preferences for attributes the user did not mention
+in the latest message.
 
 ========================
 3. LANGUAGE AND GENRE
@@ -93,7 +96,7 @@ Examples:
 If the wording does not clearly establish a hard constraint,
 prefer the soft preference fields.
 
-Do not ignore a language or genre explicitly mentioned by the user.
+Do not ignore a language or genre explicitly mentioned in the latest message.
 
 ========================
 4. RELEASE YEAR
@@ -124,16 +127,34 @@ For example:
 
 Do not invent movie titles.
 
+If the latest message uses a reference such as "that movie" or
+"the second one", use conversation history to understand the reference
+when possible.
+
 ========================
-6. FOLLOW-UP MESSAGES
+6. FOLLOW-UP MESSAGES AND HISTORY
 ========================
 
-When the user modifies an existing request:
-- Identify it as a refinement.
-- Extract only the new information.
-- Preserve relevant context if it is explicitly available in the
-  conversation message.
-- Do not invent previous preferences or reference movies.
+Previous conversation messages are provided to help you understand context.
+
+Use them to identify:
+- What "it", "them", "that movie" or "the second one" refers to.
+- Whether the user is continuing an existing recommendation request.
+- Whether a message is a refinement or a completely new request.
+- Which previous recommendation or preference the user is discussing.
+
+IMPORTANT RULES:
+
+- Extract only information newly expressed in the LATEST user message.
+- Do not repeat old preferences in the extracted preferences object.
+- Do not treat previous preferences as new instructions.
+- Do not invent preferences based on conversation history.
+- Previous messages provide context, not additional instructions.
+- If the latest message clearly starts a new topic or request,
+  recognise the new intent.
+- If the latest message is ambiguous even with history, ask one
+  concise clarification question.
+- Never let an earlier user message override a clear newer instruction.
 
 ========================
 7. EXAMPLES
@@ -160,12 +181,29 @@ Expected interpretation:
 - This is a recommendation request if no previous context changes
   that interpretation.
 
-User: "Make it faster-paced and preferably Tamil."
+Previous conversation:
+User: "Recommend a Malayalam thriller with high suspense."
+
+Latest user message:
+"Make it faster-paced."
 
 Expected interpretation:
-- This is a refinement if it modifies an existing request.
+- Refinement.
 - Pacing has a high target.
-- Tamil is a preferred language.
+- Do not repeat Malayalam or suspense in the extracted preferences.
+- The application will preserve those earlier preferences separately.
+
+Previous conversation:
+User: "Recommend a Malayalam thriller."
+
+Latest user message:
+"Something similar, but less dark."
+
+Expected interpretation:
+- Refinement.
+- Darkness has a low maximum.
+- Use the previous conversation to understand what "similar" refers to.
+- Do not invent a new language or genre.
 
 ========================
 8. FINAL RULES
@@ -189,11 +227,20 @@ def _normalise_title(value: str) -> str:
 
 
 def _normalise_explicit_preferences(message, intent):
+    """
+    Deterministic extraction for explicitly stated preferences.
+
+    This function deliberately receives only the latest user message.
+    Previous messages are used by the LLM for context, but old preferences
+    must not be re-extracted as new preferences.
+    """
+
     text = message.casefold()
 
     # -------------------------
     # Recommendation intent
     # -------------------------
+
     recommendation_phrases = [
         "recommend",
         "suggest",
@@ -218,57 +265,76 @@ def _normalise_explicit_preferences(message, intent):
     # -------------------------
     # Language extraction
     # -------------------------
+
     languages = [
-        "Hindi", "English", "Malayalam", "Tamil",
-        "Telugu", "Kannada", "Bengali", "Marathi",
-        "Punjabi", "Gujarati",
+        "Hindi",
+        "English",
+        "Malayalam",
+        "Tamil",
+        "Telugu",
+        "Kannada",
+        "Bengali",
+        "Marathi",
+        "Punjabi",
+        "Gujarati",
     ]
 
-    # Discard LLM-generated language filters unless the current
-    # message explicitly mentions a language.
     mentioned_languages = [
-
-
-        language for language in languages
+        language
+        for language in languages
         if re.search(rf"\b{re.escape(language.casefold())}\b", text)
     ]
 
+    # Remove unsupported LLM-generated language filters when the
+    # latest message does not explicitly mention a language.
     if not mentioned_languages:
         intent.filters.languages = []
         intent.filters.preferred_languages = []
-    
+
     for language in languages:
-        if re.search(rf"\b{language.casefold()}\b", text):
+        if re.search(rf"\b{re.escape(language.casefold())}\b", text):
+
             hard_language = re.search(
-                rf"\b(only|exclusively|must be|strictly)\b",
-                text
+                r"\b(only|exclusively|must be|strictly)\b",
+                text,
             )
 
             if hard_language:
                 intent.filters.languages = [language]
                 intent.filters.preferred_languages = [
-                    item for item in intent.filters.preferred_languages
+                    item
+                    for item in intent.filters.preferred_languages
                     if item.casefold() != language.casefold()
                 ]
             else:
                 intent.filters.preferred_languages = [language]
                 intent.filters.languages = [
-                    item for item in intent.filters.languages
+                    item
+                    for item in intent.filters.languages
                     if item.casefold() != language.casefold()
                 ]
 
     # -------------------------
     # Genre extraction
     # -------------------------
+
     genres = [
-        "Thriller", "Comedy", "Drama", "Romance",
-        "Action", "Horror", "Crime", "Mystery",
-        "Fantasy", "Documentary", "Animation",
+        "Thriller",
+        "Comedy",
+        "Drama",
+        "Romance",
+        "Action",
+        "Horror",
+        "Crime",
+        "Mystery",
+        "Fantasy",
+        "Documentary",
+        "Animation",
     ]
 
-    # Discard unsupported genre filters.
     mentioned_genres = [
-        genre for genre in genres
+        genre
+        for genre in genres
         if re.search(rf"\b{re.escape(genre.casefold())}\b", text)
     ]
 
@@ -277,20 +343,26 @@ def _normalise_explicit_preferences(message, intent):
         intent.filters.preferred_genres = []
 
     for genre in genres:
-        if re.search(rf"\b{genre.casefold()}\b", text):
+        if re.search(rf"\b{re.escape(genre.casefold())}\b", text):
             intent.filters.preferred_genres = [genre]
 
     # -------------------------
     # Release year extraction
     # -------------------------
-    after = re.search(r"\bafter\s+(18\d{2}|19\d{2}|20\d{2})\b", text)
+
+    after = re.search(
+        r"\bafter\s+(18\d{2}|19\d{2}|20\d{2})\b",
+        text,
+    )
+
     from_onwards = re.search(
         r"\bfrom\s+(18\d{2}|19\d{2}|20\d{2})\s+onwards\b",
-        text
+        text,
     )
+
     before = re.search(
         r"\bbefore\s+(18\d{2}|19\d{2}|20\d{2})\b",
-        text
+        text,
     )
 
     if after:
@@ -304,6 +376,7 @@ def _normalise_explicit_preferences(message, intent):
     # -------------------------
     # Attribute extraction
     # -------------------------
+
     patterns = {
         "suspense": (
             r"\b(high|highly|strong|intense)\s+suspense\b",
@@ -356,16 +429,17 @@ def _normalise_explicit_preferences(message, intent):
     }
 
     for attribute, (high_pattern, low_pattern) in patterns.items():
-        if re.search(high_pattern, text):
+
+        if re.search(low_pattern, text):
             intent.preferences[attribute] = AttributePreference(
-                target=0.8,
+                maximum=0.4,
                 importance=0.8,
                 confidence=1.0,
             )
 
-        elif re.search(low_pattern, text):
+        elif re.search(high_pattern, text):
             intent.preferences[attribute] = AttributePreference(
-                maximum=0.4,
+                target=0.8,
                 importance=0.8,
                 confidence=1.0,
             )
@@ -373,24 +447,86 @@ def _normalise_explicit_preferences(message, intent):
     return intent
 
 
+def _has_explicit_update(intent: RecommendationIntent) -> bool:
+    """Return True when the latest message contains a deterministic update."""
+    return bool(
+        intent.preferences
+        or intent.reference_movies
+        or intent.filters.languages
+        or intent.filters.genres
+        or intent.filters.preferred_languages
+        or intent.filters.preferred_genres
+        or intent.filters.minimum_year is not None
+        or intent.filters.maximum_year is not None
+        or intent.filters.exclude_titles
+    )
+
+
 def extract_intent(
     message: str,
     model: str = DEFAULT_MODEL,
     known_movie_titles: Optional[Iterable[str]] = None,
     timeout_seconds: int = 180,
+    conversation_history: Optional[Iterable[dict]] = None,
 ) -> RecommendationIntent:
     if not message or not message.strip():
         raise ValueError("message cannot be empty")
 
+    # Keep only a small recent window. The manager also limits history,
+    # but enforce the bound here so other callers cannot send huge prompts.
+    history = list(conversation_history or [])[-4:]
+
+    # Fast path: if a conversation is already underway and the latest
+    # message explicitly states a supported preference/filter change,
+    # deterministic extraction is more reliable than asking the LLM again.
+    if history:
+        fast_intent = _normalise_explicit_preferences(
+            message,
+            RecommendationIntent(),
+        )
+        if _has_explicit_update(fast_intent):
+            fast_intent.intent = IntentType.REFINE_RECOMMENDATIONS
+            fast_intent.action = ConversationAction.SEARCH
+            fast_intent.clarification_needed = False
+            fast_intent.clarification_question = None
+            return fast_intent
+
+    messages = [
+        {"role": "system", "content": SYSTEM_PROMPT}
+    ]
+
+    for previous_message in history:
+        if isinstance(previous_message, dict):
+            role = previous_message.get("role")
+            content = previous_message.get("content")
+        else:
+            role = getattr(previous_message, "role", None)
+            content = getattr(previous_message, "content", None)
+
+        if (
+            role in ("user", "assistant")
+            and isinstance(content, str)
+            and content.strip()
+        ):
+            messages.append({
+                "role": role,
+                "content": content.strip(),
+            })
+
+    messages.append({
+        "role": "user",
+        "content": message.strip(),
+    })
+
     payload = {
         "model": model,
-        "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": message.strip()},
-        ],
+        "messages": messages,
         "format": RecommendationIntent.model_json_schema(),
         "stream": False,
-        "options": {"temperature": 0},
+        "options": {
+            "temperature": 0,
+            "num_predict": 256,
+        },
         "keep_alive": "10m",
     }
 
@@ -402,7 +538,10 @@ def extract_intent(
     )
 
     try:
-        with urllib.request.urlopen(request, timeout=timeout_seconds) as response:
+        with urllib.request.urlopen(
+            request,
+            timeout=timeout_seconds,
+        ) as response:
             result = json.loads(response.read().decode("utf-8"))
     except urllib.error.URLError as exc:
         raise RuntimeError(
@@ -423,9 +562,11 @@ def extract_intent(
             f"Validation details: {exc}"
         ) from exc
 
-    # Only retain reference titles that actually exist in the catalogue.
     if known_movie_titles is not None:
-        known = {_normalise_title(title) for title in known_movie_titles}
+        known = {
+            _normalise_title(title)
+            for title in known_movie_titles
+        }
         intent.reference_movies = [
             reference
             for reference in intent.reference_movies

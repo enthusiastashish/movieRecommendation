@@ -1,7 +1,7 @@
+import json
 
 from typing import Iterable, Literal, Optional
 from uuid import uuid4
-import json
 
 from pydantic import BaseModel, Field
 
@@ -38,8 +38,11 @@ class ConversationTurnResult(BaseModel):
 
 class ConversationManager:
     """
-    Coordinates intent extraction, temporary conversation state,
-    and recommendation execution.
+    Coordinates:
+    - Intent extraction
+    - Conversation-history-aware parsing
+    - Temporary conversation state
+    - Recommendation execution
 
     It does not modify long-term user taste profiles.
     """
@@ -70,20 +73,29 @@ class ConversationManager:
         known_movie_titles: Optional[Iterable[str]] = None,
         recommendation_function=None,
     ):
+
         self.state = state or ConversationState(
             session_id=str(uuid4())
         )
+
         self.model = model
+
         self.known_movie_titles = (
             list(known_movie_titles)
             if known_movie_titles is not None
             else None
         )
+
         self.recommendation_function = recommendation_function
 
     def _looks_like_refinement(self, message: str) -> bool:
+
         text = message.casefold().strip()
-        return any(cue in text for cue in self.REFINEMENT_CUES)
+
+        return any(
+            cue in text
+            for cue in self.REFINEMENT_CUES
+        )
 
     def _determine_next_step(
         self,
@@ -116,8 +128,11 @@ class ConversationManager:
     def _get_recommendation_function(self):
         """
         Load the recommendation service only when a search is required.
-        This keeps intent extraction independent of recommendation execution.
+
+        This keeps intent extraction independent from recommendation
+        execution and makes the service easy to mock in tests.
         """
+
         if self.recommendation_function is not None:
             return self.recommendation_function
 
@@ -125,11 +140,15 @@ class ConversationManager:
 
         return recommend_movies
 
-    def _execute_recommendations(self, intent: RecommendationIntent) -> list[dict]:
+    def _execute_recommendations(
+        self,
+        intent: RecommendationIntent,
+    ) -> list[dict]:
+
         recommend_movies = self._get_recommendation_function()
 
-        # Exclude movies recommended earlier in this conversation,
-        # as well as titles explicitly excluded by the user.
+        # Exclude previously recommended movies and titles explicitly
+        # excluded by the user during this conversation.
         previously_seen_titles = list(
             dict.fromkeys(
                 self.state.excluded_titles_this_session
@@ -146,7 +165,7 @@ class ConversationManager:
         if results.empty:
             return []
 
-        # Convert DataFrame records into ordinary Python values.
+        # Convert the DataFrame into JSON-compatible Python values.
         recommendations = json.loads(
             results.to_json(orient="records")
         )
@@ -157,7 +176,8 @@ class ConversationManager:
             if recommendation.get("title")
         ]
 
-        # Keep previously shown titles available for future exclusions.
+        # Move the previously recommended titles into the accumulated
+        # exclusion list before remembering the new recommendations.
         self.state.exclude_titles(
             self.state.last_recommendation_titles
         )
@@ -166,10 +186,15 @@ class ConversationManager:
 
         return recommendations
 
-    def process_message(self, message: str) -> ConversationTurnResult:
+    def process_message(
+        self,
+        message: str,
+    ) -> ConversationTurnResult:
         """
-        Process one user message, update session context,
-        and execute a recommendation search when appropriate.
+        Process one user message.
+
+        Previous conversation messages are passed to the intent parser
+        so that follow-up requests can be interpreted in context.
         """
 
         if not message or not message.strip():
@@ -177,14 +202,25 @@ class ConversationManager:
 
         message = message.strip()
 
-        # Record the original user message.
+        # Capture previous conversation history BEFORE adding the
+        # current message. The latest message is passed separately.
+        conversation_history = [
+            {
+                "role": previous.role,
+                "content": previous.content,
+            }
+            for previous in self.state.recent_messages(limit=4)
+        ]
+
+        # Record the current user message.
         self.state.add_message("user", message)
 
-        # Extract structured intent using the local LLM.
+        # Extract intent using the current message and previous context.
         new_intent = extract_intent(
             message=message,
             model=self.model,
             known_movie_titles=self.known_movie_titles,
+            conversation_history=conversation_history,
         )
 
         # Detect likely follow-ups when an active recommendation
@@ -194,24 +230,42 @@ class ConversationManager:
             IntentType.REFINE_RECOMMENDATIONS,
         )
 
+        has_explicit_update = bool(
+            new_intent.preferences
+            or new_intent.reference_movies
+            or new_intent.filters.languages
+            or new_intent.filters.genres
+            or new_intent.filters.preferred_languages
+            or new_intent.filters.preferred_genres
+            or new_intent.filters.minimum_year is not None
+            or new_intent.filters.maximum_year is not None
+            or new_intent.filters.exclude_titles
+        )
+
         if (
             has_active_search
             and self._looks_like_refinement(message)
-            and not new_intent.clarification_needed
+            and has_explicit_update
         ):
+            # A clear refinement should not be blocked by an unnecessary
+            # clarification question generated by the small local model.
             new_intent.intent = IntentType.REFINE_RECOMMENDATIONS
             new_intent.action = ConversationAction.SEARCH
+            new_intent.clarification_needed = False
+            new_intent.clarification_question = None
 
-        # Update the session without discarding previous preferences.
+        # Merge newly extracted information without discarding
+        # preferences from previous turns.
         self.state.merge_intent(new_intent)
 
-        # Determine what the application should do next.
+        # Determine the next application action.
         next_step = self._determine_next_step(
             self.state.current_intent
         )
 
         recommendations = []
 
+        # Only execute a search when the next step is search.
         if next_step == "search":
             recommendations = self._execute_recommendations(
                 self.state.current_intent
@@ -228,6 +282,7 @@ class ConversationManager:
 
     def reset(self) -> None:
         """Start a completely new conversation session."""
+
         self.state = ConversationState(
             session_id=str(uuid4())
         )
