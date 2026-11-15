@@ -1,0 +1,27 @@
+{
+  "model": "RandomForest",
+  "features": [
+    "synopsis",
+    "genres",
+    "language",
+    "year"
+  ],
+  "attributes": [
+    "suspense",
+    "complexity",
+    "pacing",
+    "emotional_intensity",
+    "humor",
+    "romance",
+    "action",
+    "violence",
+    "realism",
+    "character_depth",
+    "mystery",
+    "darkness"
+  ],
+  "training_rows": 360,
+  "evaluation": "5-fold shuffled cross-validation; out-of-fold predictions",
+  "random_state": 42,
+  "warning": "Targets are human-reviewed, AI-assisted annotations, not objective ground truth. The saved model is fitted on all supplied rows; CV metrics estimate generalisation."
+}
