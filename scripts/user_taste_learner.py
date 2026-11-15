@@ -223,21 +223,32 @@ def update_from_rating(user_profile, movie, rating, learning_rate=0.20):
 
 
 # Load saved profile
-user_profile = load_profile()
 
-# Load rating history
-if HISTORY_PATH.exists():
-    with open(HISTORY_PATH, "r") as file:
-        rating_history = json.load(file)
-else:
-    rating_history = []
+def main():
 
-# Derive already-rated movie IDs from history
-rated_movie_ids = [
-    record["movie_id"]
-    for record in rating_history
-]
+    global user_profile
+    global rating_history
+    global rated_movie_ids
 
-# Start interactive rating
-rate_movie()
+    # Load saved profile
+    user_profile = load_profile()
 
+    # Load rating history
+    if HISTORY_PATH.exists():
+        with open(HISTORY_PATH, "r") as file:
+            rating_history = json.load(file)
+    else:
+        rating_history = []
+
+    # Derive already-rated movie IDs
+    rated_movie_ids = [
+        record["movie_id"]
+        for record in rating_history
+    ]
+
+    # Start interactive rating
+    rate_movie()
+
+
+if __name__ == "__main__":
+    main()
