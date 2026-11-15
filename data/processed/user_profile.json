@@ -1,14 +1,14 @@
 {
-    "suspense": 0.6260832000000001,
-    "complexity": 0.6284448,
-    "pacing": 0.6159916799999999,
-    "emotional_intensity": 0.68987328,
-    "humor": 0.26021183999999997,
-    "romance": 0.3532128,
-    "action": 0.49408640000000004,
-    "violence": 0.5133504,
-    "realism": 0.4815878400000001,
-    "character_depth": 0.6542675200000001,
-    "mystery": 0.6007072,
-    "darkness": 0.5145184
+    "suspense": 0.6108543999999999,
+    "complexity": 0.6005216,
+    "pacing": 0.5775988799999999,
+    "emotional_intensity": 0.67892448,
+    "humor": 0.27264543999999996,
+    "romance": 0.3867776,
+    "action": 0.41294880000000006,
+    "violence": 0.46883680000000005,
+    "realism": 0.55132144,
+    "character_depth": 0.65068832,
+    "mystery": 0.5946623999999999,
+    "darkness": 0.5130928
 }
