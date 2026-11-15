@@ -1,5 +1,5 @@
 from enum import Enum
-from typing import Dict, List, Optional
+from typing import Dict, List, Literal, Optional
 
 from pydantic import BaseModel, Field, model_validator
 
@@ -23,9 +23,23 @@ class ConversationAction(str, Enum):
     NONE = "none"
 
 
-class AttributePreference(BaseModel):
-    """A temporary or explicit preference for one movie attribute."""
+MovieAttribute = Literal[
+    "suspense",
+    "complexity",
+    "pacing",
+    "emotional_intensity",
+    "humor",
+    "romance",
+    "action",
+    "violence",
+    "realism",
+    "character_depth",
+    "mystery",
+    "darkness",
+]
 
+
+class AttributePreference(BaseModel):
     target: Optional[float] = Field(default=None, ge=0.0, le=1.0)
     minimum: Optional[float] = Field(default=None, ge=0.0, le=1.0)
     maximum: Optional[float] = Field(default=None, ge=0.0, le=1.0)
@@ -49,19 +63,22 @@ class MovieReference(BaseModel):
     title: str = Field(min_length=1, max_length=200)
     year: Optional[int] = Field(default=None, ge=1888, le=2100)
     language: Optional[str] = Field(default=None, max_length=50)
-    role: str = Field(
-        default="similarity_reference",
-        description="Why this movie was mentioned, e.g. similarity_reference or exclude",
-    )
+    role: str = Field(default="similarity_reference")
 
 
 class MovieFilters(BaseModel):
+    # Hard constraints: recommendations must satisfy these.
     languages: List[str] = Field(default_factory=list)
     genres: List[str] = Field(default_factory=list)
-    exclude_titles: List[str] = Field(default_factory=list)
-    include_watched: bool = False
     minimum_year: Optional[int] = Field(default=None, ge=1888, le=2100)
     maximum_year: Optional[int] = Field(default=None, ge=1888, le=2100)
+
+    # Soft preferences: use for ranking, not exclusion.
+    preferred_languages: List[str] = Field(default_factory=list)
+    preferred_genres: List[str] = Field(default_factory=list)
+
+    exclude_titles: List[str] = Field(default_factory=list)
+    include_watched: bool = False
 
     @model_validator(mode="after")
     def validate_year_range(self):
@@ -78,7 +95,13 @@ class RecommendationIntent(BaseModel):
     intent: IntentType = IntentType.UNKNOWN
     action: ConversationAction = ConversationAction.NONE
     reference_movies: List[MovieReference] = Field(default_factory=list)
-    preferences: Dict[str, AttributePreference] = Field(default_factory=dict)
+
+    # Keys are restricted to the 12 known movie attributes.
+    # Language, genre and year belong in filters, never here.
+    preferences: Dict[MovieAttribute, AttributePreference] = Field(
+        default_factory=dict
+    )
+
     filters: MovieFilters = Field(default_factory=MovieFilters)
     clarification_needed: bool = False
     clarification_question: Optional[str] = None
