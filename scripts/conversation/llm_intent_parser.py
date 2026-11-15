@@ -224,6 +224,19 @@ def _normalise_explicit_preferences(message, intent):
         "Punjabi", "Gujarati",
     ]
 
+    # Discard LLM-generated language filters unless the current
+    # message explicitly mentions a language.
+    mentioned_languages = [
+
+
+        language for language in languages
+        if re.search(rf"\b{re.escape(language.casefold())}\b", text)
+    ]
+
+    if not mentioned_languages:
+        intent.filters.languages = []
+        intent.filters.preferred_languages = []
+    
     for language in languages:
         if re.search(rf"\b{language.casefold()}\b", text):
             hard_language = re.search(
@@ -252,6 +265,16 @@ def _normalise_explicit_preferences(message, intent):
         "Action", "Horror", "Crime", "Mystery",
         "Fantasy", "Documentary", "Animation",
     ]
+
+    # Discard unsupported genre filters.
+    mentioned_genres = [
+        genre for genre in genres
+        if re.search(rf"\b{re.escape(genre.casefold())}\b", text)
+    ]
+
+    if not mentioned_genres:
+        intent.filters.genres = []
+        intent.filters.preferred_genres = []
 
     for genre in genres:
         if re.search(rf"\b{genre.casefold()}\b", text):
@@ -288,7 +311,7 @@ def _normalise_explicit_preferences(message, intent):
         ),
         "violence": (
             r"\b(high|very|heavy|more)\s+violence\b",
-            r"\b(low|less|little)\s+violence\b|not too violent|not very violent",
+            r"\b(low|less|little)\s+violence\b|not too violent|not very violent|nothing too violent",
         ),
         "pacing": (
             r"\b(fast|quick|brisk|faster)[ -]?paced\b",
