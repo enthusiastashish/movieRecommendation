@@ -1,0 +1,1 @@
+"""CinemaLens FastAPI application package."""

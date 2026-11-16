@@ -1,0 +1,40 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { Bot, CalendarDays, ChevronRight, Home, Send, Sparkles, Star, X } from 'lucide-react';
+import './styles.css';
+
+const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
+const FALLBACK_POSTER = 'https://placehold.co/360x540/17161d/f5eee8?text=CINEMALENS';
+
+function normaliseMovie(value) {
+  const movie = value && typeof value === 'object' ? value : {};
+  return { ...movie, title: typeof movie.title === 'string' && movie.title.trim() ? movie.title : 'Untitled film', year: movie.year ?? '—', language: typeof movie.language === 'string' ? movie.language : '', poster_url: typeof movie.poster_url === 'string' ? movie.poster_url : null, genres: Array.isArray(movie.genres) ? movie.genres.filter((genre) => typeof genre === 'string') : [], explanations: Array.isArray(movie.explanations) ? movie.explanations : [] };
+}
+function explanationText(explanations) { const first = explanations[0]; if (typeof first === 'string') return first; if (first && typeof first === 'object' && typeof first.attribute === 'string') return `Matches your ${first.attribute.replace('_', ' ')} preference.`; return null; }
+function Poster({ movie, className = '' }) { const safeMovie = normaliseMovie(movie); return <img className={`poster ${className}`} src={safeMovie.poster_url || FALLBACK_POSTER} alt={`${safeMovie.title} poster`} onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = FALLBACK_POSTER; }} />; }
+
+class ChatErrorBoundary extends React.Component {
+  constructor(props) { super(props); this.state = { failed: false }; }
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch(error) { console.error('CineBot rendering error:', error); }
+  render() { return this.state.failed ? <aside className="chat open chat-fallback"><p><strong>CineBot needs a quick reset.</strong></p><p>The homepage is still available. Close and reopen CineBot to continue.</p><button onClick={this.props.close}>Close CineBot</button></aside> : this.props.children; }
+}
+
+function MovieCard({ movie, recommendation = false }) {
+  const safeMovie = normaliseMovie(movie); const score = Number(safeMovie.recommendation_score); const reason = explanationText(safeMovie.explanations);
+  return <article className={recommendation ? 'movie-card recommendation-card' : 'movie-card'}><Poster movie={safeMovie} /><div className="movie-copy"><h3>{safeMovie.title}</h3><p className="meta"><span><CalendarDays size={13} /> {safeMovie.year}</span>{safeMovie.language && <span>{safeMovie.language}</span>}</p>{recommendation && <>{safeMovie.genres.length > 0 && <div className="chips">{safeMovie.genres.slice(0, 2).map((genre) => <span key={genre}>{genre}</span>)}</div>}{reason && <p className="why">{reason}</p>}<span className="match"><Star size={14} fill="currentColor" /> {Number.isFinite(score) ? `${Math.round(score * 100)}% match` : 'Match found'}</span></>}</div></article>;
+}
+
+function ChatPanel({ open, close }) {
+  const [messages, setMessages] = useState([{ role: 'bot', text: 'Hi, I’m CineBot. What would you like to watch?' }]); const [input, setInput] = useState(''); const [busy, setBusy] = useState(false); const session = useRef(localStorage.getItem('cinemalens-session') || '');
+  async function send(event) { event.preventDefault(); const text = input.trim(); if (!text || busy) return; setMessages((current) => [...current, { role: 'user', text }]); setInput(''); setBusy(true); try { const response = await fetch(`${API}/api/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session_id: session.current || null, message: text }) }); const payload = await response.json().catch(() => ({})); if (!response.ok) throw new Error(typeof payload.detail === 'string' ? payload.detail : 'CineBot is temporarily unavailable.'); if (typeof payload.session_id === 'string' && payload.session_id) { session.current = payload.session_id; localStorage.setItem('cinemalens-session', session.current); } const movies = Array.isArray(payload.recommendations) ? payload.recommendations.map(normaliseMovie) : []; const reply = typeof payload.message === 'string' && payload.message.trim() ? payload.message : (movies.length ? 'Here are the closest matches I found.' : 'I could not find a close match yet.'); setMessages((current) => [...current, { role: 'bot', text: reply, movies }]); } catch (error) { setMessages((current) => [...current, { role: 'bot', error: true, text: error instanceof Error ? error.message : 'CineBot is temporarily unavailable.' }]); } finally { setBusy(false); } }
+  return <aside className={`chat ${open ? 'open' : ''}`} aria-hidden={!open}><header><div className="bot-avatar"><Bot size={21} /></div><div><strong>CineBot</strong><small>your movie sidekick</small></div><button aria-label="Close CineBot" onClick={close}><X size={20} /></button></header><main>{messages.map((message, index) => <div className={`message ${message.role} ${message.error ? 'error' : ''}`} key={`${message.role}-${index}`}><p>{message.text}</p>{Array.isArray(message.movies) && message.movies.length > 0 && <div className="chat-results">{message.movies.map((movie, movieIndex) => <MovieCard key={`${index}-${movie.movie_id ?? movieIndex}`} movie={movie} recommendation />)}</div>}</div>)}{busy && <div className="message bot thinking" aria-label="CineBot is thinking"><i></i><i></i><i></i></div>}</main><form onSubmit={send}><input value={input} onChange={(event) => setInput(event.target.value)} placeholder="Ask CineBot anything…" aria-label="Message CineBot" /><button disabled={busy} aria-label="Send message"><Send size={18} /></button></form></aside>;
+}
+
+function App() {
+  const [entered, setEntered] = useState(localStorage.getItem('cinemalens-welcome') === 'true'); const [name, setName] = useState(''); const [movies, setMovies] = useState([]); const [chat, setChat] = useState(false);
+  useEffect(() => { if (!entered) return; fetch(`${API}/api/discover?limit=3`).then((response) => response.ok ? response.json() : {}).then((data) => setMovies(Array.isArray(data.movies) ? data.movies.map(normaliseMovie).slice(0, 3) : [])).catch(() => setMovies([])); }, [entered]);
+  if (!entered) return <section className="welcome"><div className="welcome-glow"></div><div className="welcome-card"><div className="logo-mark">◉</div><p className="eyebrow">CINEMALENS</p><h1>Find movies that<br /><em>feel right.</em></h1><form onSubmit={(event) => { event.preventDefault(); localStorage.setItem('cinemalens-welcome', 'true'); localStorage.setItem('cinemalens-name', name || 'Movie lover'); setEntered(true); }}><input value={name} onChange={(event) => setName(event.target.value)} placeholder="Your name (optional)" /><button>Enter CinemaLens <ChevronRight size={18} /></button></form><small>Demo mode · no password required</small></div></section>;
+  return <div className="app"><header className="site-header"><div className="brand"><div className="brand-icon">◉</div><div><b>CINEMALENS</b><small>FIND MOVIES THAT FEEL RIGHT</small></div></div><nav><a className="active"><Home size={18} /> Home</a><a><Sparkles size={18} /> Surprise Me</a></nav><button className="profile" title="Demo profile">{(localStorage.getItem('cinemalens-name') || 'Y').slice(0, 1).toUpperCase()}</button></header><main className="featured" aria-label="Featured movies">{movies.length === 3 ? movies.map((movie, index) => <div className={`featured-card card-${index}`} key={movie.movie_id ?? index}><Poster movie={movie} /><div><h1>{movie.title}</h1><p>{movie.year}</p></div></div>) : <p className="loading">Loading films…</p>}</main><button className="floating-bot" onClick={() => setChat(true)} aria-label="Open CineBot"><Bot size={22} /><span>Ask CineBot</span></button><ChatErrorBoundary close={() => setChat(false)}><ChatPanel open={chat} close={() => setChat(false)} /></ChatErrorBoundary></div>;
+}
+createRoot(document.getElementById('root')).render(<App />);
