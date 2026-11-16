@@ -1,0 +1,361 @@
+movie_id,title,year,language,tmdb_id,matched_title,release_date,poster_path,poster_url,match_status,image_verified
+1,Gangs of Wasseypur,2012,Hindi,117691,Gangs of Wasseypur - Part 1,2012-06-22,/xAy208Znkingmfnb5ZbULwLyIwW.jpg,https://image.tmdb.org/t/p/w500/xAy208Znkingmfnb5ZbULwLyIwW.jpg,matched,True
+2,Drishyam,2013,Malayalam,244049,Drishyam,2013-12-19,/gPBldHTnqpgsrnDnSrAlFwE6Q1t.jpg,https://image.tmdb.org/t/p/w500/gPBldHTnqpgsrnDnSrAlFwE6Q1t.jpg,matched,True
+3,Ratsasan,2018,Tamil,412862,Ratsasan,2018-10-05,/mRObdeazn263na5zXzZSRJTBvi7.jpg,https://image.tmdb.org/t/p/w500/mRObdeazn263na5zXzZSRJTBvi7.jpg,matched,True
+4,Jana Gana Mana,2022,Malayalam,792358,Jana Gana Mana,2022-04-28,/1bSPVn6HlkGYTQ4tJYJ0UGWnQM9.jpg,https://image.tmdb.org/t/p/w500/1bSPVn6HlkGYTQ4tJYJ0UGWnQM9.jpg,matched,True
+5,Anniyan,2005,Tamil,19978,Anniyan,2005-06-17,/fT9m4g5aWvwNVjHf0cUTqtTLJvh.jpg,https://image.tmdb.org/t/p/w500/fT9m4g5aWvwNVjHf0cUTqtTLJvh.jpg,matched,True
+6,Kahaani,2012,Hindi,82825,Kahaani,2012-03-08,/eJpl0LdFTSA3wcPYtUUgbsBxPbe.jpg,https://image.tmdb.org/t/p/w500/eJpl0LdFTSA3wcPYtUUgbsBxPbe.jpg,matched,True
+7,Raman Raghav 2.0,2016,Hindi,393562,Raman Raghav 2.0,2016-06-24,/kcc5J5tv3a7y5TjUUmpvcVF6Faj.jpg,https://image.tmdb.org/t/p/w500/kcc5J5tv3a7y5TjUUmpvcVF6Faj.jpg,matched,True
+8,Andhadhun,2018,Hindi,534780,Andhadhun,2018-10-05,/dy3K6hNvwE05siGgiLJcEiwgpdO.jpg,https://image.tmdb.org/t/p/w500/dy3K6hNvwE05siGgiLJcEiwgpdO.jpg,matched,True
+9,Jab We Met,2007,Hindi,11807,Jab We Met,2007-10-26,/sQ7A7jyTbkK90vjd8yCRuoyL9CK.jpg,https://image.tmdb.org/t/p/w500/sQ7A7jyTbkK90vjd8yCRuoyL9CK.jpg,matched,True
+10,96,2018,Tamil,441717,96,2018-10-04,/nrVloCa2hCFOztRF1DZU2jnWIiQ.jpg,https://image.tmdb.org/t/p/w500/nrVloCa2hCFOztRF1DZU2jnWIiQ.jpg,matched,True
+11,Sita Ramam,2022,Telugu,894803,Sita Ramam,2022-08-05,/t1O94ZBzsQXJihtVkrsStRLyUDR.jpg,https://image.tmdb.org/t/p/w500/t1O94ZBzsQXJihtVkrsStRLyUDR.jpg,matched,True
+12,Sairat,2016,Marathi,383367,Sairat,2016-04-29,/d8K4ZI1RSxMkIIwu5cuvZmzwohq.jpg,https://image.tmdb.org/t/p/w500/d8K4ZI1RSxMkIIwu5cuvZmzwohq.jpg,matched,True
+13,Hera Pheri,2000,Hindi,21614,Hera Pheri,2000-03-31,/23MKGUPT5laTStim4TaGhfgSltu.jpg,https://image.tmdb.org/t/p/w500/23MKGUPT5laTStim4TaGhfgSltu.jpg,matched,True
+14,3 Idiots,2009,Hindi,20453,3 Idiots,2009-12-23,/66A9MqXOyVFCssoloscw79z8Tew.jpg,https://image.tmdb.org/t/p/w500/66A9MqXOyVFCssoloscw79z8Tew.jpg,matched,True
+15,Jigarthanda,2014,Tamil,270766,Jigarthanda,2014-08-01,/oDcQE70RYc78iBYgHRknl64QKTu.jpg,https://image.tmdb.org/t/p/w500/oDcQE70RYc78iBYgHRknl64QKTu.jpg,matched,True
+16,Jathi Ratnalu,2021,Telugu,796368,Jathi Ratnalu,2021-03-11,/7MzvmgHRmhbJH1UZJhRCkAtxvEy.jpg,https://image.tmdb.org/t/p/w500/7MzvmgHRmhbJH1UZJhRCkAtxvEy.jpg,matched,True
+17,Ghajini,2005,Tamil,69636,Ghajini,2005-10-14,/fWCiwGeABg5APrLGHV2IgxoP20N.jpg,https://image.tmdb.org/t/p/w500/fWCiwGeABg5APrLGHV2IgxoP20N.jpg,matched,True
+18,Ghajini,2008,Hindi,14070,Ghajini,2008-12-25,/vBhm6UIfelgHzTNxecQFwzromYS.jpg,https://image.tmdb.org/t/p/w500/vBhm6UIfelgHzTNxecQFwzromYS.jpg,matched,True
+19,Vikram Vedha,2017,Tamil,432139,Vikram Vedha,2017-07-21,/se12m3uffluDlkTTZncOzsWKIkg.jpg,https://image.tmdb.org/t/p/w500/se12m3uffluDlkTTZncOzsWKIkg.jpg,matched,True
+20,RRR,2022,Telugu,579974,RRR,2022-03-24,/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg,https://image.tmdb.org/t/p/w500/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg,matched,True
+21,K.G.F: Chapter 1,2018,Kannada,564147,K.G.F: Chapter 1,2018-12-20,/ltHlJwvxKv7d0ooCiKSAvfwV9tX.jpg,https://image.tmdb.org/t/p/w500/ltHlJwvxKv7d0ooCiKSAvfwV9tX.jpg,matched,True
+22,The Lunchbox,2013,Hindi,191714,The Lunchbox,2013-09-20,/jSOiz1h97i3qwjZJXY8SeLvjPsl.jpg,https://image.tmdb.org/t/p/w500/jSOiz1h97i3qwjZJXY8SeLvjPsl.jpg,matched,True
+23,Labour of Love (Asha Jaoar Majhe),2014,Bengali,292391,Labour of Love,2015-06-26,/4CyVgbl4FCebAHfYMyyf7hk9aJ7.jpg,,needs_review,False
+24,Masaan,2015,Hindi,336203,Masaan,2015-07-24,/wgcPR6Weth2yJDo5wBdNqW2TD6J.jpg,https://image.tmdb.org/t/p/w500/wgcPR6Weth2yJDo5wBdNqW2TD6J.jpg,matched,True
+25,Kumbalangi Nights,2019,Malayalam,575351,Kumbalangi Nights,2019-02-07,/lJ3RvIirE2C7gdBKvPRaoQ3iCo2.jpg,https://image.tmdb.org/t/p/w500/lJ3RvIirE2C7gdBKvPRaoQ3iCo2.jpg,matched,True
+26,Talaash,2012,Hindi,86004,Talaash,2012-11-30,/IwwX8TNtjH6amniaz8W8Lg3DJC.jpg,https://image.tmdb.org/t/p/w500/IwwX8TNtjH6amniaz8W8Lg3DJC.jpg,matched,True
+27,12th Fail,2023,Hindi,1163258,12th Fail,2023-08-11,/eebUPRI4Z5e1Z7Hev4JZAwMIFkX.jpg,https://image.tmdb.org/t/p/w500/eebUPRI4Z5e1Z7Hev4JZAwMIFkX.jpg,matched,True
+28,Dangal,2016,Hindi,360814,Dangal,2016-12-21,/cJRPOLEexI7qp2DKtFfCh7YaaUG.jpg,https://image.tmdb.org/t/p/w500/cJRPOLEexI7qp2DKtFfCh7YaaUG.jpg,matched,True
+29,Taare Zameen Par,2007,Hindi,7508,Like Stars on Earth,2007-12-20,/puHRt6Raovm5ujGCdwLWvRv4NHU.jpg,,needs_review,False
+30,Swades,2004,Hindi,15774,Swades,2004-12-17,/yUSL24kpHc9Nls4Pohia4shgcIM.jpg,https://image.tmdb.org/t/p/w500/yUSL24kpHc9Nls4Pohia4shgcIM.jpg,matched,True
+31,PK,2014,Hindi,297222,PK,2014-12-18,/z2x2Y4tncefsIU7h82gmUM5vnBJ.jpg,https://image.tmdb.org/t/p/w500/z2x2Y4tncefsIU7h82gmUM5vnBJ.jpg,matched,True
+32,Rang De Basanti,2006,Hindi,7913,Rang De Basanti,2006-01-26,/f1bF8CHzEu621bPSIg6XiUNAabh.jpg,https://image.tmdb.org/t/p/w500/f1bF8CHzEu621bPSIg6XiUNAabh.jpg,matched,True
+33,Dil Chahta Hai,2001,Hindi,14752,Dil Chahta Hai,2001-07-24,/c6Cicaf2FFmfcInfsbPTxMLk5CS.jpg,https://image.tmdb.org/t/p/w500/c6Cicaf2FFmfcInfsbPTxMLk5CS.jpg,matched,True
+34,Lagaan,2001,Hindi,19666,Lagaan: Once Upon a Time in India,2001-06-15,/yNX9lFRAFeNLNRIXdqZK9gYrYKa.jpg,,needs_review,False
+35,Black Friday,2004,Hindi,28740,Black Friday,2004-08-13,/jzqsxRSmaYBwbXVMvqQ54fOljTD.jpg,https://image.tmdb.org/t/p/w500/jzqsxRSmaYBwbXVMvqQ54fOljTD.jpg,matched,True
+36,Gangs of Wasseypur 2,2012,Hindi,126400,Gangs of Wasseypur - Part 2,2012-08-08,/4CVPyT10Cvw9BCgWNKXiRcXntuc.jpg,https://image.tmdb.org/t/p/w500/4CVPyT10Cvw9BCgWNKXiRcXntuc.jpg,matched,True
+37,Maqbool,2003,Hindi,21265,Maqbool,2003-01-30,/8ULTBxnbt0NrWlDm5fahbQooj91.jpg,https://image.tmdb.org/t/p/w500/8ULTBxnbt0NrWlDm5fahbQooj91.jpg,matched,True
+38,Omkara,2006,Hindi,14705,Omkara,2006-07-28,/hRPFHoyvqWd1iu27muybtZMlbou.jpg,https://image.tmdb.org/t/p/w500/hRPFHoyvqWd1iu27muybtZMlbou.jpg,matched,True
+39,Paan Singh Tomar,2012,Hindi,96398,Paan Singh Tomar,2012-03-02,/ii2KMVvGmcmJrqwYcT5nKn92bD5.jpg,https://image.tmdb.org/t/p/w500/ii2KMVvGmcmJrqwYcT5nKn92bD5.jpg,matched,True
+40,Tumbbad,2018,Hindi,538858,Tumbbad,2018-10-12,/z1xOCxw780WFJC5uCTMfCkQ4Agi.jpg,https://image.tmdb.org/t/p/w500/z1xOCxw780WFJC5uCTMfCkQ4Agi.jpg,matched,True
+41,Article 15,2019,Hindi,597089,Article 15,2019-05-28,/egknEWNt2B0slG2OC0gSpLZdVHj.jpg,https://image.tmdb.org/t/p/w500/egknEWNt2B0slG2OC0gSpLZdVHj.jpg,matched,True
+42,Andaz Apna Apna,1994,Hindi,58128,Andaz Apna Apna,1994-04-11,/a0GV2V3yif2DbsMCSBrivvSHUWQ.jpg,https://image.tmdb.org/t/p/w500/a0GV2V3yif2DbsMCSBrivvSHUWQ.jpg,matched,True
+43,Jaane Bhi Do Yaaro,1983,Hindi,25499,Jaane Bhi Do Yaaro,1983-08-12,/s2LcyaA9zSi3JDOqskfW1rQfn0Z.jpg,https://image.tmdb.org/t/p/w500/s2LcyaA9zSi3JDOqskfW1rQfn0Z.jpg,matched,True
+44,Sholay,1975,Hindi,12259,Sholay,1975-08-15,/ya9bwgqA4eNl5bQ9QqS0jcmRoBS.jpg,https://image.tmdb.org/t/p/w500/ya9bwgqA4eNl5bQ9QqS0jcmRoBS.jpg,matched,True
+45,Deewar,1975,Hindi,22460,Deewaar,1975-01-24,/pwzfljCp52jieXTBE0lynz7bu2g.jpg,https://image.tmdb.org/t/p/w500/pwzfljCp52jieXTBE0lynz7bu2g.jpg,matched,True
+46,Anand,1971,Hindi,26237,Anand,1971-03-12,/vgrege8e0yk3SSdHzHfMTvk2ffc.jpg,https://image.tmdb.org/t/p/w500/vgrege8e0yk3SSdHzHfMTvk2ffc.jpg,matched,True
+47,Mughal-E-Azam,1960,Hindi,44519,Mughal-e-Azam,1960-08-05,/lKfNZUh9CRp1EHjxgNGtrbvm55.jpg,https://image.tmdb.org/t/p/w500/lKfNZUh9CRp1EHjxgNGtrbvm55.jpg,matched,True
+48,Guide,1965,Hindi,80484,Guide,1965-02-06,/a31qY8UA4hsJdwFrollZ1iRzukC.jpg,https://image.tmdb.org/t/p/w500/a31qY8UA4hsJdwFrollZ1iRzukC.jpg,matched,True
+49,Gol Maal,1979,Hindi,30066,Gol Maal,1979-04-19,/uPW269Qx8VxfiQI2PFHcSJkGOI2.jpg,https://image.tmdb.org/t/p/w500/uPW269Qx8VxfiQI2PFHcSJkGOI2.jpg,matched,True
+50,Chupke Chupke,1975,Hindi,21459,Chupke Chupke,1975-04-11,/yNZf2yhQE42f3uIcR1IXOiMQ72c.jpg,https://image.tmdb.org/t/p/w500/yNZf2yhQE42f3uIcR1IXOiMQ72c.jpg,matched,True
+51,Golmaal: Fun Unlimited,2006,Hindi,19670,Golmaal – Fun Unlimited,2006-07-14,/3ubefqLk26Gy0lXCfGIu8hQrBak.jpg,https://image.tmdb.org/t/p/w500/3ubefqLk26Gy0lXCfGIu8hQrBak.jpg,matched,True
+52,Dil Bechara,2020,Hindi,645484,Dil Bechara,2020-08-07,/lMFjMrc8Bn0CQhtJDORfspXrWrK.jpg,https://image.tmdb.org/t/p/w500/lMFjMrc8Bn0CQhtJDORfspXrWrK.jpg,matched,True
+53,Chhichhore,2019,Hindi,596650,Chhichhore,2019-09-05,/56snL7jpuKS80WBSXJCg59XdvM3.jpg,https://image.tmdb.org/t/p/w500/56snL7jpuKS80WBSXJCg59XdvM3.jpg,matched,True
+54,Shershaah,2021,Hindi,599925,Shershaah,2021-08-12,/zGvFnwoXJKrYnKhoVPytqkqCJ8V.jpg,https://image.tmdb.org/t/p/w500/zGvFnwoXJKrYnKhoVPytqkqCJ8V.jpg,matched,True
+55,Uri: The Surgical Strike,2019,Hindi,554600,Uri: The Surgical Strike,2019-01-11,/yNySAgpAnWmPpYinim9E0tUzJWG.jpg,https://image.tmdb.org/t/p/w500/yNySAgpAnWmPpYinim9E0tUzJWG.jpg,matched,True
+56,Rocketry: The Nambi Effect,2022,Hindi,607145,Rocketry: The Nambi Effect,2022-07-01,/o7A1agEoXvwyyOmIbHnUhfnC34j.jpg,https://image.tmdb.org/t/p/w500/o7A1agEoXvwyyOmIbHnUhfnC34j.jpg,matched,True
+57,Sardar Udham,2021,Hindi,598826,Sardar Udham,2021-10-16,/d4fpJXhUNukd5XnzRO1XfWf7v88.jpg,https://image.tmdb.org/t/p/w500/d4fpJXhUNukd5XnzRO1XfWf7v88.jpg,matched,True
+58,Laapataa Ladies,2024,Hindi,1163194,Lost Ladies,2024-03-01,/yXt07MYeiyQRzS69PMHy0BPjCGP.jpg,https://image.tmdb.org/t/p/w500/yXt07MYeiyQRzS69PMHy0BPjCGP.jpg,matched,True
+59,Newton,2017,Hindi,439128,Newton,2017-09-22,/ubzHA1aXUsWvQJHjvqBCHxzTBi5.jpg,https://image.tmdb.org/t/p/w500/ubzHA1aXUsWvQJHjvqBCHxzTBi5.jpg,matched,True
+60,A Wednesday,2008,Hindi,19703,A Wednesday!,2008-09-05,/gVUSxtJM3arL5VIUIRNYde20EF0.jpg,https://image.tmdb.org/t/p/w500/gVUSxtJM3arL5VIUIRNYde20EF0.jpg,matched,True
+61,Special 26,2013,Hindi,165904,Special 26,2013-02-07,/cOo6lOiZXO0zldPKsih9asKPWDo.jpg,https://image.tmdb.org/t/p/w500/cOo6lOiZXO0zldPKsih9asKPWDo.jpg,matched,True
+62,Airlift,2016,Hindi,375290,Airlift,2016-01-22,/6jch9EHHpg74HvAXBaWJg8m2LwT.jpg,https://image.tmdb.org/t/p/w500/6jch9EHHpg74HvAXBaWJg8m2LwT.jpg,matched,True
+63,Hindi Medium,2017,Hindi,456570,Hindi Medium,2017-05-19,/laYowJmKFM0HjKGuTwUSSPo4Xci.jpg,https://image.tmdb.org/t/p/w500/laYowJmKFM0HjKGuTwUSSPo4Xci.jpg,matched,True
+64,Super 30,2019,Hindi,534075,Super 30,2019-07-12,/n0LdZvEqZjnSQSHzzwryFBYjXk1.jpg,https://image.tmdb.org/t/p/w500/n0LdZvEqZjnSQSHzzwryFBYjXk1.jpg,matched,True
+65,Dhamaal,2007,Hindi,20413,Dhamaal,2007-09-07,/pQgU9W1OyHDxBOZcJpVLc2E8gQa.jpg,https://image.tmdb.org/t/p/w500/pQgU9W1OyHDxBOZcJpVLc2E8gQa.jpg,matched,True
+66,Queen,2014,Hindi,247645,Queen,2014-03-07,/vKLp0X2RQOuA31R3AdaYtDdKIPK.jpg,https://image.tmdb.org/t/p/w500/vKLp0X2RQOuA31R3AdaYtDdKIPK.jpg,matched,True
+67,Kapoor & Sons,2016,Hindi,374173,Kapoor & Sons,2016-03-18,/oPdcOInH8TqR5udDTDPiDuLSN90.jpg,https://image.tmdb.org/t/p/w500/oPdcOInH8TqR5udDTDPiDuLSN90.jpg,matched,True
+68,Raazi,2018,Hindi,491629,Raazi,2018-05-10,/l9VJoRj0CYBURsnetvazq73FOfz.jpg,https://image.tmdb.org/t/p/w500/l9VJoRj0CYBURsnetvazq73FOfz.jpg,matched,True
+69,Thappad,2020,Hindi,668435,Thappad,2020-02-27,/nSOgDTClgfbIOBgv4Itf3GSEkWA.jpg,https://image.tmdb.org/t/p/w500/nSOgDTClgfbIOBgv4Itf3GSEkWA.jpg,matched,True
+70,Kaala,2018,Tamil,459008,Kaala,2018-06-07,/xVAZZN4Av3e6YxwLgUWTYDNtta1.jpg,https://image.tmdb.org/t/p/w500/xVAZZN4Av3e6YxwLgUWTYDNtta1.jpg,matched,True
+71,Piku,2015,Hindi,332835,Piku,2015-05-08,/yo7EZWiLpLGhqs3YnlDGDBPjfTb.jpg,https://image.tmdb.org/t/p/w500/yo7EZWiLpLGhqs3YnlDGDBPjfTb.jpg,matched,True
+72,Drishyam 2,2021,Malayalam,706872,Drishyam 2,2021-02-19,/8RJBCUGE27LX06tAES4jTELN0KA.jpg,https://image.tmdb.org/t/p/w500/8RJBCUGE27LX06tAES4jTELN0KA.jpg,matched,True
+73,The Kashmir Files,2022,Hindi,900783,The Kashmir Files,2022-03-11,/2VvjJFDBFYkVgr89BjqbUl26QyW.jpg,https://image.tmdb.org/t/p/w500/2VvjJFDBFYkVgr89BjqbUl26QyW.jpg,matched,True
+74,Nayakan,1987,Tamil,29971,Nayakan,1987-10-21,/hnCKKPG5VkUiGQV0DTniyMTEZsT.jpg,https://image.tmdb.org/t/p/w500/hnCKKPG5VkUiGQV0DTniyMTEZsT.jpg,matched,True
+75,Anbe Sivam,2003,Tamil,26910,Anbe Sivam,2003-01-14,/nT556HbikCCLABe8xQ4zQ2QIb0O.jpg,https://image.tmdb.org/t/p/w500/nT556HbikCCLABe8xQ4zQ2QIb0O.jpg,matched,True
+76,Pariyerum Perumal,2018,Tamil,462718,Pariyerum Perumal,2018-09-28,/78YoIO3gzkZPC1jotfDmolNDmgT.jpg,https://image.tmdb.org/t/p/w500/78YoIO3gzkZPC1jotfDmolNDmgT.jpg,matched,True
+77,Visaaranai,2015,Tamil,372226,Visaranai,2016-02-04,/3Mkx7h2NqMHFKezc0uuZUxqeiwD.jpg,https://image.tmdb.org/t/p/w500/3Mkx7h2NqMHFKezc0uuZUxqeiwD.jpg,matched,True
+78,Soorarai Pottru,2020,Tamil,595228,Soorarai Pottru,2020-11-12,/5uimlxPCgAei8JfQUDFEUQLoyyh.jpg,https://image.tmdb.org/t/p/w500/5uimlxPCgAei8JfQUDFEUQLoyyh.jpg,matched,True
+79,Thevar Magan,1992,Tamil,66362,Thevar Magan,1992-10-25,/wL6DTw3fNDXFnWRdZyvJWpGQaeY.jpg,https://image.tmdb.org/t/p/w500/wL6DTw3fNDXFnWRdZyvJWpGQaeY.jpg,matched,True
+80,Kaithi,2019,Tamil,587030,Kaithi,2019-10-24,/hOF9CgPsy9aLr5GJEBESC8MEXFy.jpg,https://image.tmdb.org/t/p/w500/hOF9CgPsy9aLr5GJEBESC8MEXFy.jpg,matched,True
+81,Vada Chennai,2018,Tamil,410331,Vada Chennai,2018-10-17,/12TfMF60mrh9Uo5MD98zKUkSQ9t.jpg,https://image.tmdb.org/t/p/w500/12TfMF60mrh9Uo5MD98zKUkSQ9t.jpg,matched,True
+82,Asuran,2019,Tamil,576928,Asuran,2019-10-02,/Elnp3XrAlMM30dil8rbL7D9XeP.jpg,https://image.tmdb.org/t/p/w500/Elnp3XrAlMM30dil8rbL7D9XeP.jpg,matched,True
+83,Karnan,2021,Tamil,680652,Karnan,2021-04-09,/z5SxDcVWa9nokynVqBHb2IKk78J.jpg,https://image.tmdb.org/t/p/w500/z5SxDcVWa9nokynVqBHb2IKk78J.jpg,matched,True
+84,Jai Bhim,2021,Tamil,855400,Jai Bhim,2021-11-02,/ehybiOtBUtrMkmtB39zQEtq1Jie.jpg,https://image.tmdb.org/t/p/w500/ehybiOtBUtrMkmtB39zQEtq1Jie.jpg,matched,True
+85,Super Deluxe,2019,Tamil,432011,Super Deluxe,2019-03-29,/rTsYDdFWyw87CTk4YgJO6nYmVcJ.jpg,https://image.tmdb.org/t/p/w500/rTsYDdFWyw87CTk4YgJO6nYmVcJ.jpg,matched,True
+86,Vikram,2022,Tamil,743563,Vikram,2022-06-02,/774UV1aCURb4s4JfEFg3IEMu5Zj.jpg,https://image.tmdb.org/t/p/w500/774UV1aCURb4s4JfEFg3IEMu5Zj.jpg,matched,True
+87,Ethiran,2010,Tamil,,,,,,not_found,False
+88,Mankatha,2011,Tamil,76788,Mankatha,2011-08-31,/tZnDKJyUYfZKKPfBgVheU9vKlUo.jpg,https://image.tmdb.org/t/p/w500/tZnDKJyUYfZKKPfBgVheU9vKlUo.jpg,matched,True
+89,Mersal,2017,Tamil,456287,Mersal,2017-10-18,/65Q1wpRPZ5E3UVUv2V5JBbJQCcj.jpg,https://image.tmdb.org/t/p/w500/65Q1wpRPZ5E3UVUv2V5JBbJQCcj.jpg,matched,True
+90,Thani Oruvan,2015,Tamil,280165,Thani Oruvan,2015-08-28,/90ZpZw1qZlt0RUVByJATFVUEeEm.jpg,https://image.tmdb.org/t/p/w500/90ZpZw1qZlt0RUVByJATFVUEeEm.jpg,matched,True
+91,Karthik Calling Karthik,2010,Hindi,34764,Karthik Calling Karthik,2010-02-26,/sJotaiNW28dj439ghTuKxFJijP4.jpg,https://image.tmdb.org/t/p/w500/sJotaiNW28dj439ghTuKxFJijP4.jpg,matched,True
+92,Ponniyin Selvan: I,2022,Tamil,660046,Ponniyin Selvan: Part I,2022-09-30,/zSNyZUeqDdii0doQ9970E90kCkb.jpg,https://image.tmdb.org/t/p/w500/zSNyZUeqDdii0doQ9970E90kCkb.jpg,matched,True
+93,Sarpatta Parambarai,2021,Tamil,796011,Sarpatta Parambarai,2021-07-22,/3f2KrEoOTmQxfDWgeqqLQ1rCYWP.jpg,https://image.tmdb.org/t/p/w500/3f2KrEoOTmQxfDWgeqqLQ1rCYWP.jpg,matched,True
+94,Doctor,2021,Tamil,673692,Doctor,2021-10-09,/ySPT0USsuDFG9pqHjI50GYOeQmj.jpg,https://image.tmdb.org/t/p/w500/ySPT0USsuDFG9pqHjI50GYOeQmj.jpg,matched,True
+95,Vinnaithaandi Varuvaayaa,2010,Tamil,37941,Vinnaithaandi Varuvaayaa,2010-02-26,/AldNCoRJlhkzkBzKPmUalBdRCts.jpg,https://image.tmdb.org/t/p/w500/AldNCoRJlhkzkBzKPmUalBdRCts.jpg,matched,True
+96,Kaakha Kaakha,2003,Tamil,330629,Kaakha Kaakha,2003-08-01,/d1tXC8fqHr9khx9rt6W6lVSOlmn.jpg,https://image.tmdb.org/t/p/w500/d1tXC8fqHr9khx9rt6W6lVSOlmn.jpg,matched,True
+97,Vettaiyaadu Vilaiyaadu,2006,Tamil,63670,Vettaiyaadu Vilaiyaadu,2006-08-25,/pdFuSN7rz8dk61jFBR9zjqhcwzK.jpg,https://image.tmdb.org/t/p/w500/pdFuSN7rz8dk61jFBR9zjqhcwzK.jpg,matched,True
+98,Nanpakal Nerathu Mayakkam,2022,Tamil,876845,Nanpakal Nerathu Mayakkam,2023-01-19,/29lETTae7slJPteKkLt6Rdu5g7y.jpg,https://image.tmdb.org/t/p/w500/29lETTae7slJPteKkLt6Rdu5g7y.jpg,matched,True
+99,Mahaan,2022,Tamil,804337,Mahaan,2022-02-10,/rHcwUUy3gRVUEUepYOd7xkesiNf.jpg,https://image.tmdb.org/t/p/w500/rHcwUUy3gRVUEUepYOd7xkesiNf.jpg,matched,True
+100,Thadam,2019,Tamil,505971,Thadam,2019-03-01,/mR1Rf4ZaE4iDbvYKwZsvmg2mrBN.jpg,https://image.tmdb.org/t/p/w500/mR1Rf4ZaE4iDbvYKwZsvmg2mrBN.jpg,matched,True
+101,Master,2021,Tamil,626392,Master,2021-01-13,/wjbOlovDadOdPKkSAMohLCjbIsc.jpg,https://image.tmdb.org/t/p/w500/wjbOlovDadOdPKkSAMohLCjbIsc.jpg,matched,True
+102,Baahubali 2: The Conclusion,2017,Telugu,350312,Bāhubali 2: The Conclusion,2017-04-27,/21sC2assImQIYCEDA84Qh9d1RsK.jpg,https://image.tmdb.org/t/p/w500/21sC2assImQIYCEDA84Qh9d1RsK.jpg,matched,True
+103,Baahubali: The Beginning,2015,Telugu,256040,Bāhubali: The Beginning,2015-07-09,/9BAjt8nSSms62uOVYn1t3C3dVto.jpg,https://image.tmdb.org/t/p/w500/9BAjt8nSSms62uOVYn1t3C3dVto.jpg,matched,True
+104,Mahanati,2018,Telugu,459713,Mahanati,2018-05-09,/5hwtlwoLdSpkoeusT0sf8qW5VFB.jpg,https://image.tmdb.org/t/p/w500/5hwtlwoLdSpkoeusT0sf8qW5VFB.jpg,matched,True
+105,Arjun Reddy,2017,Telugu,473234,Arjun Reddy,2017-08-25,/kHubDgL59I5hCn7ccBYvU7bKY1r.jpg,https://image.tmdb.org/t/p/w500/kHubDgL59I5hCn7ccBYvU7bKY1r.jpg,matched,True
+106,Pushpa: The Rise,2021,Telugu,690957,Pushpa: The Rise,2021-12-16,/4DpNRjV7ITZ1GzCvrvCk86th0w.jpg,https://image.tmdb.org/t/p/w500/4DpNRjV7ITZ1GzCvrvCk86th0w.jpg,matched,True
+107,Jalsa,2008,Telugu,73578,Jalsa,2008-04-02,/xVzwnGouqZtBDDfp3Q2fGr0Sh16.jpg,https://image.tmdb.org/t/p/w500/xVzwnGouqZtBDDfp3Q2fGr0Sh16.jpg,matched,True
+108,Okkadu,2003,Telugu,94965,Okkadu,2003-01-15,/nVBa5QWSPrVzFyHK2XWrsruQzyl.jpg,https://image.tmdb.org/t/p/w500/nVBa5QWSPrVzFyHK2XWrsruQzyl.jpg,matched,True
+109,Pokiri,2006,Telugu,23381,Pokiri,2006-04-27,/rQ8NH5f3CxRrmqZWMZNYPwLmjDS.jpg,https://image.tmdb.org/t/p/w500/rQ8NH5f3CxRrmqZWMZNYPwLmjDS.jpg,matched,True
+110,C/o Kancharapalem,2018,Telugu,544795,C/o Kancharapalem,2018-09-07,/fDsN0xMM7OUJohZbCxjMB3JXu8h.jpg,https://image.tmdb.org/t/p/w500/fDsN0xMM7OUJohZbCxjMB3JXu8h.jpg,matched,True
+111,Agent Sai Srinivasa Athreya,2019,Telugu,610482,Agent Sai Srinivasa Athreya,2019-06-21,/qVMsu1z1ETt4AFsNpYqBf14iL5V.jpg,https://image.tmdb.org/t/p/w500/qVMsu1z1ETt4AFsNpYqBf14iL5V.jpg,matched,True
+112,Nuvvu Naaku Nachchav,2001,Telugu,,,,,,not_found,False
+113,Pelli Choopulu,2016,Telugu,393841,Pelli Choopulu,2016-07-29,/um5GCXgYAVwP46yzt9vD83MAXKd.jpg,https://image.tmdb.org/t/p/w500/um5GCXgYAVwP46yzt9vD83MAXKd.jpg,matched,True
+114,Majili,2019,Telugu,571610,Majili,2019-04-05,/7IixlOqqY86htqlRQStVvOtkYnz.jpg,https://image.tmdb.org/t/p/w500/7IixlOqqY86htqlRQStVvOtkYnz.jpg,matched,True
+115,Ala Vaikunthapurramuloo,2020,Telugu,628241,Ala Vaikunthapurramuloo,2020-01-12,/2rzORJaegE2bbKNVkQXbZCeV0BP.jpg,https://image.tmdb.org/t/p/w500/2rzORJaegE2bbKNVkQXbZCeV0BP.jpg,matched,True
+116,Athadu,2005,Telugu,37172,Athadu,2005-08-10,/ojZAu2KOemaDEfLnJXZeuU9QQko.jpg,https://image.tmdb.org/t/p/w500/ojZAu2KOemaDEfLnJXZeuU9QQko.jpg,matched,True
+117,Oopiri,2016,Telugu,369925,Oopiri,2016-03-25,/iXsJEdk1P3V2cm2TSRBuG8ZS1pz.jpg,https://image.tmdb.org/t/p/w500/iXsJEdk1P3V2cm2TSRBuG8ZS1pz.jpg,matched,True
+118,Jersey,2019,Telugu,592898,Jersey,2019-04-19,/bU9q9yVtxeBiC0Do27CekHXNE6D.jpg,https://image.tmdb.org/t/p/w500/bU9q9yVtxeBiC0Do27CekHXNE6D.jpg,matched,True
+119,Khaleja,2010,Telugu,56986,Khaleja,2010-10-07,/rsQbJT4vjyQe6Mpry1i8Tnf86wp.jpg,https://image.tmdb.org/t/p/w500/rsQbJT4vjyQe6Mpry1i8Tnf86wp.jpg,matched,True
+120,Sagara Sangamam,1983,Telugu,30153,Sagara Sangamam,1983-06-03,/hdg47CcaBfLf0DttUoav45boYtL.jpg,https://image.tmdb.org/t/p/w500/hdg47CcaBfLf0DttUoav45boYtL.jpg,matched,True
+121,Duvvada Jagannadham,2017,Telugu,443635,DJ: Duvvada Jagannadham,2017-06-23,/hb0hntwxMyFz0HLLmXS3M4cae0P.jpg,https://image.tmdb.org/t/p/w500/hb0hntwxMyFz0HLLmXS3M4cae0P.jpg,matched,True
+122,Kireedam,1989,Malayalam,191017,Kireedam,1989-07-07,/9mKxljfSzQ9UXpgEPLvGTwXvZUv.jpg,https://image.tmdb.org/t/p/w500/9mKxljfSzQ9UXpgEPLvGTwXvZUv.jpg,matched,True
+123,Manichitrathazhu,1993,Malayalam,84368,Manichitrathazhu,1993-12-25,/5YccrqvJFTfAVyEZp08I3fLx15y.jpg,https://image.tmdb.org/t/p/w500/5YccrqvJFTfAVyEZp08I3fLx15y.jpg,matched,True
+124,#Home,2021,Malayalam,669666,Home,2021-07-29,/jNhATWlOG7uUWzZOETLfEbXUkw4.jpg,https://image.tmdb.org/t/p/w500/jNhATWlOG7uUWzZOETLfEbXUkw4.jpg,matched,True
+125,Drishyam,2015,Malayalam,352173,Drishyam,2015-07-30,/gIClWRv5OSe8rl5Koi0AeUcCZ9Z.jpg,https://image.tmdb.org/t/p/w500/gIClWRv5OSe8rl5Koi0AeUcCZ9Z.jpg,matched,True
+126,Bangalore Days,2014,Malayalam,268660,Bangalore Days,2014-05-30,/iFMyZw1DTGvZ8hPa0eTseSFiRT1.jpg,https://image.tmdb.org/t/p/w500/iFMyZw1DTGvZ8hPa0eTseSFiRT1.jpg,matched,True
+127,Ohm Shanthi Oshaana,2014,Malayalam,257160,Ohm Shanthi Oshaana,2014-02-07,/9LmzSER1JP1dTqBf0eUnaeOE4Wb.jpg,https://image.tmdb.org/t/p/w500/9LmzSER1JP1dTqBf0eUnaeOE4Wb.jpg,matched,True
+128,Premam,2015,Malayalam,341895,Premam,2015-05-29,/wfMgsfDrtouYOM6MbrkHtU96Xij.jpg,https://image.tmdb.org/t/p/w500/wfMgsfDrtouYOM6MbrkHtU96Xij.jpg,matched,True
+129,Memories,2013,Malayalam,217389,Memories,2013-08-08,/uyj5Yg0ricQTB9UZzd4ZDRYV9NF.jpg,https://image.tmdb.org/t/p/w500/uyj5Yg0ricQTB9UZzd4ZDRYV9NF.jpg,matched,True
+130,Joseph,2018,Malayalam,562326,Joseph,2018-11-16,/uwBm7hx6Exdb0KzLoPZzqieBlDO.jpg,https://image.tmdb.org/t/p/w500/uwBm7hx6Exdb0KzLoPZzqieBlDO.jpg,matched,True
+131,Mumbai Police,2013,Malayalam,190945,Mumbai Police,2013-05-02,/19hI3Qw95irArEoHh5gKTzuhtFV.jpg,https://image.tmdb.org/t/p/w500/19hI3Qw95irArEoHh5gKTzuhtFV.jpg,matched,True
+132,Angamaly Diaries,2017,Malayalam,442000,Angamaly Diaries,2017-03-03,/fwxgQakS3vUQIzgJMphQWHxAqr2.jpg,https://image.tmdb.org/t/p/w500/fwxgQakS3vUQIzgJMphQWHxAqr2.jpg,matched,True
+133,Jallikattu,2019,Malayalam,564704,Jallikattu,2019-10-04,/8pEsTp9bS6yjr9P9K43vPP8mw1v.jpg,https://image.tmdb.org/t/p/w500/8pEsTp9bS6yjr9P9K43vPP8mw1v.jpg,matched,True
+134,Lucifer,2019,Malayalam,564701,Lucifer,2019-03-28,/fXgY2RCzoIJPhPDoyKRjaaqjIZs.jpg,https://image.tmdb.org/t/p/w500/fXgY2RCzoIJPhPDoyKRjaaqjIZs.jpg,matched,True
+135,Malik,2021,Malayalam,665133,Malik,2021-07-15,/kFBvlw5oiHghwqraQNhqpljsg91.jpg,https://image.tmdb.org/t/p/w500/kFBvlw5oiHghwqraQNhqpljsg91.jpg,matched,True
+136,Minnal Murali,2021,Malayalam,657644,Minnal Murali,2021-12-16,/efetKFDyptrRpoHBb103Tg3Auw5.jpg,https://image.tmdb.org/t/p/w500/efetKFDyptrRpoHBb103Tg3Auw5.jpg,matched,True
+137,Joji,2021,Malayalam,791779,Joji,2021-04-07,/iXAUPTb8XNSf5B4zyUAEajz2vFu.jpg,https://image.tmdb.org/t/p/w500/iXAUPTb8XNSf5B4zyUAEajz2vFu.jpg,matched,True
+138,Cold Case,2021,Malayalam,838609,Cold Case,2021-06-30,/6lodKsWEcNNlEPbE461pD2c2SuG.jpg,https://image.tmdb.org/t/p/w500/6lodKsWEcNNlEPbE461pD2c2SuG.jpg,matched,True
+139,Devasuram,1993,Malayalam,237672,Devasuram,1993-04-14,/uHXwSFxtUlQemlI0lPE01Fv9S9j.jpg,https://image.tmdb.org/t/p/w500/uHXwSFxtUlQemlI0lPE01Fv9S9j.jpg,matched,True
+140,Chithram,1988,Malayalam,191335,Chithram,1988-12-22,/4Ajkl9RZLXR8dYqUTeOKptdUgOE.jpg,https://image.tmdb.org/t/p/w500/4Ajkl9RZLXR8dYqUTeOKptdUgOE.jpg,matched,True
+141,Nadodikkattu,1987,Malayalam,275366,Nadodikkattu,1987-05-06,/ePuAtxBT6DDMHmk6eusFpIWi64A.jpg,https://image.tmdb.org/t/p/w500/ePuAtxBT6DDMHmk6eusFpIWi64A.jpg,matched,True
+142,Sandesham,1991,Malayalam,134477,Sandhesam,1991-11-01,/tF1Y52WGqX7t3Lj35oQC6IL3ENB.jpg,https://image.tmdb.org/t/p/w500/tF1Y52WGqX7t3Lj35oQC6IL3ENB.jpg,matched,True
+143,Traffic,2011,Malayalam,142948,Traffic,2011-01-07,/3ficNeBPB03vUZ9N7okWftKpyr9.jpg,https://image.tmdb.org/t/p/w500/3ficNeBPB03vUZ9N7okWftKpyr9.jpg,matched,True
+144,Ustad Hotel,2012,Malayalam,117751,Ustad Hotel,2012-06-29,/88QYspKRArRutF3t0Bzj0JYFlcI.jpg,https://image.tmdb.org/t/p/w500/88QYspKRArRutF3t0Bzj0JYFlcI.jpg,matched,True
+145,Njan Prakashan,2018,Malayalam,564177,Njan Prakashan,2018-12-21,/cCgltVXS9pnhuwEsN8saOFeievO.jpg,https://image.tmdb.org/t/p/w500/cCgltVXS9pnhuwEsN8saOFeievO.jpg,matched,True
+146,Android Kunjappan Version 5.25,2019,Malayalam,647206,Android Kunjappan Version 5.25,2019-11-08,/kVaC5ZfRpRJiMw9dn0Uj4dcYl4M.jpg,https://image.tmdb.org/t/p/w500/kVaC5ZfRpRJiMw9dn0Uj4dcYl4M.jpg,matched,True
+147,Sara's,2021,Malayalam,836066,Sara'S,2021-07-05,/aDhz5bws4rcYERPNJgyv6LaKmmR.jpg,https://image.tmdb.org/t/p/w500/aDhz5bws4rcYERPNJgyv6LaKmmR.jpg,matched,True
+148,K.G.F: Chapter 2,2022,Kannada,587412,K.G.F: Chapter 2,2022-04-14,/khNVygolU0TxLIDWff5tQlAhZ23.jpg,https://image.tmdb.org/t/p/w500/khNVygolU0TxLIDWff5tQlAhZ23.jpg,matched,True
+149,777 Charlie,2022,Kannada,634120,777 Charlie,2022-06-10,/qArPmXH0aWsT3SEtYl8XrU2Oz48.jpg,https://image.tmdb.org/t/p/w500/qArPmXH0aWsT3SEtYl8XrU2Oz48.jpg,matched,True
+150,Ulidavaru Kandanthe,2014,Kannada,262476,Ulidavaru Kandanthe,2014-03-28,/b7Ee4DKKhNVYNV84rovdqcWXjgt.jpg,https://image.tmdb.org/t/p/w500/b7Ee4DKKhNVYNV84rovdqcWXjgt.jpg,matched,True
+151,Kantara,2022,Kannada,858485,Kantara,2022-09-30,/jIsKmkxMzdCZ0Ux1GVSnu8m6Na6.jpg,https://image.tmdb.org/t/p/w500/jIsKmkxMzdCZ0Ux1GVSnu8m6Na6.jpg,matched,True
+152,Mungaru Male,2006,Kannada,39095,Mungaru Male,2006-12-15,/jKwRrAFQi2ZqB2Ux309ARmaaDHO.jpg,https://image.tmdb.org/t/p/w500/jKwRrAFQi2ZqB2Ux309ARmaaDHO.jpg,matched,True
+153,Godhi Banna Sadharana Mykattu,2016,Kannada,402109,Godhi Banna Sadharana Mykattu,2016-06-03,/4dImTMse7PPFGHPG6GQuwDng9fB.jpg,https://image.tmdb.org/t/p/w500/4dImTMse7PPFGHPG6GQuwDng9fB.jpg,matched,True
+154,Avane Srimannarayana,2019,Kannada,634077,Avane Srimannarayana,2019-12-27,/2RbZNL7JRq5GhIAPrcJlm0LgsgX.jpg,https://image.tmdb.org/t/p/w500/2RbZNL7JRq5GhIAPrcJlm0LgsgX.jpg,matched,True
+155,Aa Dinagalu,2007,Kannada,81239,Aa Dinagalu,2007-10-19,/uelniNM3QoYjgg4SLemAImqtd6E.jpg,https://image.tmdb.org/t/p/w500/uelniNM3QoYjgg4SLemAImqtd6E.jpg,matched,True
+156,Pather Panchali,1955,Bengali,5801,Pather Panchali,1955-08-26,/frZj5djlU9hFEjMcL21RJZVuG5O.jpg,https://image.tmdb.org/t/p/w500/frZj5djlU9hFEjMcL21RJZVuG5O.jpg,matched,True
+157,Aparajito,1956,Bengali,897,Aparajito,1956-10-11,/qvR2Qs42WHwCEcuwhQnterU3gVY.jpg,https://image.tmdb.org/t/p/w500/qvR2Qs42WHwCEcuwhQnterU3gVY.jpg,matched,True
+158,Apur Sansar,1959,Bengali,896,The World of Apu,1959-05-01,/6Tz1Q69o2n3Zwb0ZffzPL0nFt2T.jpg,,needs_review,False
+159,Charulata,1964,Bengali,35790,Charulata,1964-04-17,/ei2YaCcnUBudyc6BQSc6mpCSJTx.jpg,https://image.tmdb.org/t/p/w500/ei2YaCcnUBudyc6BQSc6mpCSJTx.jpg,matched,True
+160,Mahanagar,1963,Bengali,60567,The Big City,1963-09-27,/hPDMRWqb5WzXKa4qJCgcnvxAkO6.jpg,,needs_review,False
+161,Nayak: The Hero,1966,Bengali,112999,The Hero,1966-05-06,/fXWxCRJwmw3NQYRpQHvwsrzaqfU.jpg,https://image.tmdb.org/t/p/w500/fXWxCRJwmw3NQYRpQHvwsrzaqfU.jpg,matched,True
+162,Devi,1960,Bengali,43031,Devi,1960-02-19,/Uf7HhrqrGVFmI3Ec5w9skBDIqC.jpg,https://image.tmdb.org/t/p/w500/Uf7HhrqrGVFmI3Ec5w9skBDIqC.jpg,matched,True
+163,Jalsaghar,1958,Bengali,822,The Music Room,1958-10-10,/1coINFn9GDeFr09QtkzjgTUbev5.jpg,,needs_review,False
+164,Byomkesh Bakshi,2015,Bengali,400267,Byomkesh Bakshi,2015-10-16,/1OmAhDaKVUwX0ueUXR63xXfBNLj.jpg,https://image.tmdb.org/t/p/w500/1OmAhDaKVUwX0ueUXR63xXfBNLj.jpg,matched,True
+165,Court,2014,Marathi,290815,Court,2015-04-17,/ve1UFCZYu8WHmeGRH4ToEcGnj6e.jpg,https://image.tmdb.org/t/p/w500/ve1UFCZYu8WHmeGRH4ToEcGnj6e.jpg,matched,True
+166,Fandry,2013,Marathi,230846,Fandry,2013-10-09,/zCeFTfyKDITgfYFg2gEyzubhOD9.jpg,https://image.tmdb.org/t/p/w500/zCeFTfyKDITgfYFg2gEyzubhOD9.jpg,matched,True
+167,Deool,2011,Marathi,94935,Deool,2011-11-04,/gR3gt5KUOmebsyrgqX6BPvXDswT.jpg,https://image.tmdb.org/t/p/w500/gR3gt5KUOmebsyrgqX6BPvXDswT.jpg,matched,True
+168,Natrang,2010,Marathi,158503,Natrang,2010-01-01,/lY4heIR7bcOOlxfE0NevVR4r5o3.jpg,https://image.tmdb.org/t/p/w500/lY4heIR7bcOOlxfE0NevVR4r5o3.jpg,matched,True
+169,Angrej,2015,Punjabi,352165,Angrej,2015-07-31,/eukKHm776O4IujOpElzfuzDNhA9.jpg,https://image.tmdb.org/t/p/w500/eukKHm776O4IujOpElzfuzDNhA9.jpg,matched,True
+170,Sat Shri Akaal England,2017,Punjabi,491423,Sat Shri Akaal England,2017-12-08,/r1ZlLbRQbGUcP684XNGfdxns3vi.jpg,https://image.tmdb.org/t/p/w500/r1ZlLbRQbGUcP684XNGfdxns3vi.jpg,matched,True
+171,Mother India,1957,Hindi,917,Mother India,1957-02-13,/AlfM9yLcK1rhv73iNbDiOU9vnnu.jpg,https://image.tmdb.org/t/p/w500/AlfM9yLcK1rhv73iNbDiOU9vnnu.jpg,matched,True
+172,Pyaasa,1957,Hindi,41053,Pyaasa,1957-02-19,/lQu1gBTKIF4BGC0f3GZPEbQYzWq.jpg,https://image.tmdb.org/t/p/w500/lQu1gBTKIF4BGC0f3GZPEbQYzWq.jpg,matched,True
+173,Kaagaz Ke Phool,1959,Hindi,53767,Kaagaz Ke Phool,1959-02-01,/aBdEEAKEuzcvk8IKsHfbz3KSitZ.jpg,https://image.tmdb.org/t/p/w500/aBdEEAKEuzcvk8IKsHfbz3KSitZ.jpg,matched,True
+174,Sahib Bibi Aur Ghulam,1962,Hindi,70366,Sahib Bibi Aur Ghulam,1962-07-29,/tUVjkGSe7ZRhFoWirqZOh00kNlz.jpg,https://image.tmdb.org/t/p/w500/tUVjkGSe7ZRhFoWirqZOh00kNlz.jpg,matched,True
+175,Abhimaan,1973,Hindi,75352,Abhimaan,1973-07-27,/w0PDRsh1f9G6NVvoixzYNmTnpvv.jpg,https://image.tmdb.org/t/p/w500/w0PDRsh1f9G6NVvoixzYNmTnpvv.jpg,matched,True
+176,Namak Halaal,1982,Hindi,51615,Namak Halaal,1982-04-30,/haGk4rPugGzznMROfLEegHnK6c1.jpg,https://image.tmdb.org/t/p/w500/haGk4rPugGzznMROfLEegHnK6c1.jpg,matched,True
+177,Khosla Ka Ghosla,2006,Hindi,15412,Khosla Ka Ghosla!,2006-09-22,/nYcqtbv8Be6qpTcl6Y7qp0hvVdh.jpg,https://image.tmdb.org/t/p/w500/nYcqtbv8Be6qpTcl6Y7qp0hvVdh.jpg,matched,True
+178,Oye Lucky! Lucky Oye!,2008,Hindi,15975,Oye Lucky! Lucky Oye!,2008-11-28,/rtuw7H9ACOfs9BtRGF9okrr8yJH.jpg,https://image.tmdb.org/t/p/w500/rtuw7H9ACOfs9BtRGF9okrr8yJH.jpg,matched,True
+179,Gulaal,2009,Hindi,21625,Gulaal,2009-03-13,/qqaFufeLEXKu3trjspBH57usnny.jpg,https://image.tmdb.org/t/p/w500/qqaFufeLEXKu3trjspBH57usnny.jpg,matched,True
+180,Udaan,2010,Hindi,45316,Udaan,2010-06-17,/8dQmrGk0WRPiCwiiGdIxnY5s8Pc.jpg,https://image.tmdb.org/t/p/w500/8dQmrGk0WRPiCwiiGdIxnY5s8Pc.jpg,matched,True
+181,Ship of Theseus,2012,Hindi,128207,Ship of Theseus,2012-09-06,/t75n1cm3uZXl4WQj8U9UcfBRmWC.jpg,https://image.tmdb.org/t/p/w500/t75n1cm3uZXl4WQj8U9UcfBRmWC.jpg,matched,True
+182,Byomkesh Bakshy!,2015,Hindi,320295,Detective Byomkesh Bakshy!,2015-04-02,/7IvuZioWIvj8UAIWJhGtLsqwwt.jpg,https://image.tmdb.org/t/p/w500/7IvuZioWIvj8UAIWJhGtLsqwwt.jpg,matched,True
+183,Talvar,2015,Hindi,353464,Talvar,2015-10-02,/vye2RxyxXKeTIJBSHo0HkvFuTCR.jpg,https://image.tmdb.org/t/p/w500/vye2RxyxXKeTIJBSHo0HkvFuTCR.jpg,matched,True
+184,Neerja,2016,Hindi,376869,Neerja,2016-02-19,/alDRJWHI1TfqB9ev6cMbVE5P92x.jpg,https://image.tmdb.org/t/p/w500/alDRJWHI1TfqB9ev6cMbVE5P92x.jpg,matched,True
+185,Aligarh,2016,Hindi,370870,Aligarh,2016-02-26,/9qmoBrwQRYzf59vUq4q1faiRRSI.jpg,https://image.tmdb.org/t/p/w500/9qmoBrwQRYzf59vUq4q1faiRRSI.jpg,matched,True
+186,Trapped,2017,Hindi,431892,Trapped,2017-03-17,/bkavKb2CIIJJqOx6Ta1QwBwUKqu.jpg,https://image.tmdb.org/t/p/w500/bkavKb2CIIJJqOx6Ta1QwBwUKqu.jpg,matched,True
+187,Mukkabaaz,2017,Hindi,470641,Mukkabaaz,2018-01-12,/jpjsxoVUEVtYgtAIZQP8WVgDsp5.jpg,https://image.tmdb.org/t/p/w500/jpjsxoVUEVtYgtAIZQP8WVgDsp5.jpg,matched,True
+188,Stree,2018,Hindi,533991,Stree,2018-08-31,/euhgW6hpDYw7nxFDjqHn0eKvQPX.jpg,https://image.tmdb.org/t/p/w500/euhgW6hpDYw7nxFDjqHn0eKvQPX.jpg,matched,True
+189,Badhaai Ho,2018,Hindi,547654,Badhaai Ho,2018-10-19,/1RCzZkjxnL9MiAOP4oQQm63Ku0p.jpg,https://image.tmdb.org/t/p/w500/1RCzZkjxnL9MiAOP4oQQm63Ku0p.jpg,matched,True
+190,Sonchiriya,2019,Hindi,535144,Sonchiriya,2019-03-01,/7ygikeDbneOlUFIQyvAmMrvi3vJ.jpg,https://image.tmdb.org/t/p/w500/7ygikeDbneOlUFIQyvAmMrvi3vJ.jpg,matched,True
+191,Mard Ko Dard Nahi Hota,2018,Hindi,541495,The Man Who Feels No Pain,2019-03-21,/lxHYXswJjaT5k0hPOMmNDRz1EjI.jpg,,needs_review,False
+192,Bala,2019,Hindi,579230,Bala,2019-11-07,/vWiqhvoCJsymKVe8vbZLuYfY4rg.jpg,https://image.tmdb.org/t/p/w500/vWiqhvoCJsymKVe8vbZLuYfY4rg.jpg,matched,True
+193,Gulabo Sitabo,2020,Hindi,611356,Gulabo Sitabo,2020-06-12,/6ABuPqPqRv2iSDyLf9KJrLoNV2A.jpg,https://image.tmdb.org/t/p/w500/6ABuPqPqRv2iSDyLf9KJrLoNV2A.jpg,matched,True
+194,Pagglait,2021,Hindi,786190,Pagglait,2021-03-26,/oIVAwceJjOwFjUkoJoOiooGupm0.jpg,https://image.tmdb.org/t/p/w500/oIVAwceJjOwFjUkoJoOiooGupm0.jpg,matched,True
+195,Atrangi Re,2021,Hindi,618911,Atrangi Re,2021-12-24,/oHPFZLf2jPZSgFiqzPsSWqPmUMd.jpg,https://image.tmdb.org/t/p/w500/oHPFZLf2jPZSgFiqzPsSWqPmUMd.jpg,matched,True
+196,Gehraiyaan,2022,Hindi,911645,Gehraiyaan,2022-02-11,/AqqMoV3o83oiPZSUrBBeujKnk1n.jpg,https://image.tmdb.org/t/p/w500/AqqMoV3o83oiPZSUrBBeujKnk1n.jpg,matched,True
+197,Dobaaraa,2022,Hindi,796207,Dobaaraa,2022-08-19,/l0Ayozn8O69UEjDvXnT5noIgUJp.jpg,https://image.tmdb.org/t/p/w500/l0Ayozn8O69UEjDvXnT5noIgUJp.jpg,matched,True
+198,Dasvi,2022,Hindi,799713,Dasvi,2022-04-07,/zL40soH0AYoBD5BVNu9U2B98ejD.jpg,https://image.tmdb.org/t/p/w500/zL40soH0AYoBD5BVNu9U2B98ejD.jpg,matched,True
+199,Drishyam,2015,Hindi,352173,Drishyam,2015-07-30,/gIClWRv5OSe8rl5Koi0AeUcCZ9Z.jpg,https://image.tmdb.org/t/p/w500/gIClWRv5OSe8rl5Koi0AeUcCZ9Z.jpg,matched,True
+200,Bareilly Ki Barfi,2017,Hindi,467106,Bareilly Ki Barfi,2017-08-17,/1XN3TiUuZW6buP5E0VgyVn81qtX.jpg,https://image.tmdb.org/t/p/w500/1XN3TiUuZW6buP5E0VgyVn81qtX.jpg,matched,True
+201,Haseen Dillruba,2021,Hindi,695969,Haseen Dillruba,2021-06-30,/zJWlmVJFTsearu5SXSZnSRJCEIo.jpg,https://image.tmdb.org/t/p/w500/zJWlmVJFTsearu5SXSZnSRJCEIo.jpg,matched,True
+202,Bhool Bhulaiyaa,2007,Hindi,19025,Bhool Bhulaiyaa,2007-10-12,/r5p19XzY9g3j3whIXHGL1NKRTJf.jpg,https://image.tmdb.org/t/p/w500/r5p19XzY9g3j3whIXHGL1NKRTJf.jpg,matched,True
+203,Dil Dhadakne Do,2015,Hindi,338065,Dil Dhadakne Do,2015-06-04,/AqFX6282JM2ollS4XTFp6t6Dwa9.jpg,https://image.tmdb.org/t/p/w500/AqFX6282JM2ollS4XTFp6t6Dwa9.jpg,matched,True
+204,Vicky Donor,2012,Hindi,103243,Vicky Donor,2012-04-20,/u8AO7DgcVYkVSXeU7oQdlhMFwcN.jpg,https://image.tmdb.org/t/p/w500/u8AO7DgcVYkVSXeU7oQdlhMFwcN.jpg,matched,True
+205,Kai Po Che,2013,Hindi,168245,Kai Po Che!,2013-02-13,/cAlv5vmDXzpVmTCk4DmggUbW7cd.jpg,https://image.tmdb.org/t/p/w500/cAlv5vmDXzpVmTCk4DmggUbW7cd.jpg,matched,True
+206,Bhaag Milkha Bhaag,2013,Hindi,206324,Bhaag Milkha Bhaag,2013-07-12,/bXywc0CEzS1fIshPWWi4V8A58U3.jpg,https://image.tmdb.org/t/p/w500/bXywc0CEzS1fIshPWWi4V8A58U3.jpg,matched,True
+207,Mary Kom,2014,Hindi,284288,Mary Kom,2014-09-05,/eI1rxHzxO2sWeeBMvr42buetYnd.jpg,https://image.tmdb.org/t/p/w500/eI1rxHzxO2sWeeBMvr42buetYnd.jpg,matched,True
+208,Dum Laga Ke Haisha,2015,Hindi,325138,Dum Laga Ke Haisha,2015-02-27,/c9TX2kH1rG7QYEl09flOVg82QdU.jpg,https://image.tmdb.org/t/p/w500/c9TX2kH1rG7QYEl09flOVg82QdU.jpg,matched,True
+209,Lootera,2013,Hindi,205017,Lootera,2013-04-04,/qirqvVPQt1vrC2QZyCGLyeLuTO.jpg,https://image.tmdb.org/t/p/w500/qirqvVPQt1vrC2QZyCGLyeLuTO.jpg,matched,True
+210,Haider,2014,Hindi,280795,Haider,2014-10-02,/lOCotkHPODWdsRDMoLbSdLdVT3L.jpg,https://image.tmdb.org/t/p/w500/lOCotkHPODWdsRDMoLbSdLdVT3L.jpg,matched,True
+211,Manto,2018,Hindi,517975,Manto,2018-05-24,/63Ar6C4ZyHALlxrc2nDR9fR2kmn.jpg,https://image.tmdb.org/t/p/w500/63Ar6C4ZyHALlxrc2nDR9fR2kmn.jpg,matched,True
+212,Raanjhanaa,2013,Hindi,191121,Raanjhanaa,2013-06-21,/54CjAPWZczqfAMhQ926KqBgpLWN.jpg,https://image.tmdb.org/t/p/w500/54CjAPWZczqfAMhQ926KqBgpLWN.jpg,matched,True
+213,Rockstar,2011,Hindi,79464,Rockstar,2011-11-11,/cJZC9riwrdATBUonkZJZD6y9g40.jpg,https://image.tmdb.org/t/p/w500/cJZC9riwrdATBUonkZJZD6y9g40.jpg,matched,True
+214,Yeh Jawaani Hai Deewani,2013,Hindi,185008,Yeh Jawaani Hai Deewani,2013-05-31,/em39H81XLCDgXsI7V4IcBZseEO6.jpg,https://image.tmdb.org/t/p/w500/em39H81XLCDgXsI7V4IcBZseEO6.jpg,matched,True
+215,Chennai Express,2013,Hindi,205022,Chennai Express,2013-08-08,/9j7XfhBJKNfidMCa8JsNbqU1waV.jpg,https://image.tmdb.org/t/p/w500/9j7XfhBJKNfidMCa8JsNbqU1waV.jpg,matched,True
+216,Student of the Year,2012,Hindi,138122,Student of the Year,2012-10-19,/yQIph97KwXmMiXu1kOWPj065P8J.jpg,https://image.tmdb.org/t/p/w500/yQIph97KwXmMiXu1kOWPj065P8J.jpg,matched,True
+217,Toilet: Ek Prem Katha,2017,Hindi,441875,Toilet: A Love Story,2017-08-11,/8YUBka56t4HcHLVMGnGA1WizpMV.jpg,,needs_review,False
+218,Jolly LLB,2013,Hindi,177358,Jolly LLB,2013-03-15,/zmh8eBq0MdwqHl7NMyVOnAhNu7I.jpg,https://image.tmdb.org/t/p/w500/zmh8eBq0MdwqHl7NMyVOnAhNu7I.jpg,matched,True
+219,Jolly LLB 2,2017,Hindi,412090,Jolly LLB 2,2017-02-09,/n9MjoGmaYagaaETCQP0S6Ch3JLH.jpg,https://image.tmdb.org/t/p/w500/n9MjoGmaYagaaETCQP0S6Ch3JLH.jpg,matched,True
+220,Secret Superstar,2017,Hindi,441889,Secret Superstar,2017-10-19,/muBWxzSCZzElvLrHvN0ZbdS3FQw.jpg,https://image.tmdb.org/t/p/w500/muBWxzSCZzElvLrHvN0ZbdS3FQw.jpg,matched,True
+221,Tanu Weds Manu,2011,Hindi,58333,Tanu Weds Manu,2011-02-25,/jSp16ilrwEyeBorFcBdFtYjhMUr.jpg,https://image.tmdb.org/t/p/w500/jSp16ilrwEyeBorFcBdFtYjhMUr.jpg,matched,True
+222,Tanu Weds Manu Returns,2015,Hindi,336211,Tanu Weds Manu: Returns,2015-05-22,/sO3XD6ZDZetb2N6YDQrHLTVQrfq.jpg,https://image.tmdb.org/t/p/w500/sO3XD6ZDZetb2N6YDQrHLTVQrfq.jpg,matched,True
+223,Chak De! India,2007,Hindi,14163,Chak De! India,2007-08-09,/mmFMgEsTRCAGAtwffGpuo3mJsxN.jpg,https://image.tmdb.org/t/p/w500/mmFMgEsTRCAGAtwffGpuo3mJsxN.jpg,matched,True
+224,Iqbal,2005,Hindi,21567,Iqbal,2005-08-26,/oPdtscy3BYDsM83wddWkmQxcTEg.jpg,https://image.tmdb.org/t/p/w500/oPdtscy3BYDsM83wddWkmQxcTEg.jpg,matched,True
+225,Dor,2006,Hindi,44827,Dor,2006-09-22,/j29JyRQENX0JWYWBgeg7DlWsA7y.jpg,https://image.tmdb.org/t/p/w500/j29JyRQENX0JWYWBgeg7DlWsA7y.jpg,matched,True
+226,Khakee,2004,Hindi,21665,Khakee,2004-01-23,/dMsqwWFl51t8jXR0tWzjEuO8H4l.jpg,https://image.tmdb.org/t/p/w500/dMsqwWFl51t8jXR0tWzjEuO8H4l.jpg,matched,True
+227,D-Day,2013,Hindi,206851,D-Day,2013-07-19,/q2pizfhonKPTWdB4OC49qJWbBqi.jpg,https://image.tmdb.org/t/p/w500/q2pizfhonKPTWdB4OC49qJWbBqi.jpg,matched,True
+228,Shahid,2012,Hindi,128206,Shahid,2013-10-18,/9AO8ciYnqjg9YavpR01n9sobE0.jpg,https://image.tmdb.org/t/p/w500/9AO8ciYnqjg9YavpR01n9sobE0.jpg,matched,True
+229,Chittagong,2012,Hindi,109221,Chittagong,2012-10-12,/2YUIg8P4rJnoXoZMF30mmteoIdf.jpg,https://image.tmdb.org/t/p/w500/2YUIg8P4rJnoXoZMF30mmteoIdf.jpg,matched,True
+230,Detective Byomkesh Bakshy!,2015,Hindi,320295,Detective Byomkesh Bakshy!,2015-04-02,/7IvuZioWIvj8UAIWJhGtLsqwwt.jpg,https://image.tmdb.org/t/p/w500/7IvuZioWIvj8UAIWJhGtLsqwwt.jpg,matched,True
+231,Phobia,2016,Hindi,1102856,Phobia,2016-11-11,/zJNjifeZPORikyKepyKmflgbbfJ.jpg,https://image.tmdb.org/t/p/w500/zJNjifeZPORikyKepyKmflgbbfJ.jpg,matched,True
+232,Love Sonia,2018,Hindi,444000,Love Sonia,2018-09-14,/qiCMgBHncFnH9IGn5KPWRz0hEDv.jpg,https://image.tmdb.org/t/p/w500/qiCMgBHncFnH9IGn5KPWRz0hEDv.jpg,matched,True
+233,Paglu,2011,Bengali,245188,Paglu,2011-06-02,/6B4sYA7mm8P4skl8OCUiYJl7nCC.jpg,https://image.tmdb.org/t/p/w500/6B4sYA7mm8P4skl8OCUiYJl7nCC.jpg,matched,True
+234,Pari,2018,Hindi,461649,Pari,2018-03-02,/gUmnMZD6epUPHOyfzTxIsfp4HM.jpg,https://image.tmdb.org/t/p/w500/gUmnMZD6epUPHOyfzTxIsfp4HM.jpg,matched,True
+235,Mimi,2021,Hindi,653457,Mimi,2021-07-26,/AtCUHSf5sG31FL0vugxplft5FXW.jpg,https://image.tmdb.org/t/p/w500/AtCUHSf5sG31FL0vugxplft5FXW.jpg,matched,True
+236,Sarfarosh,1999,Hindi,31524,Sarfarosh,1999-04-30,/uO8QoA7LS1Q2nr6iK7PSz7xR1um.jpg,https://image.tmdb.org/t/p/w500/uO8QoA7LS1Q2nr6iK7PSz7xR1um.jpg,matched,True
+237,Satya,1998,Hindi,21502,Satya,1998-07-03,/wwgpEEGU5RVu5hM7AZa6oiivcln.jpg,https://image.tmdb.org/t/p/w500/wwgpEEGU5RVu5hM7AZa6oiivcln.jpg,matched,True
+238,Company,2002,Hindi,15761,Company,2002-04-15,/1A2J7bYryOmBVBU8qpTs3fta0hv.jpg,https://image.tmdb.org/t/p/w500/1A2J7bYryOmBVBU8qpTs3fta0hv.jpg,matched,True
+239,D,2005,Hindi,16411,Initial D,2005-05-12,/xMSbtGNX9pftwfHwfTVeoEaVTSw.jpg,https://image.tmdb.org/t/p/w500/xMSbtGNX9pftwfHwfTVeoEaVTSw.jpg,matched,True
+240,Mithya,2008,Hindi,21571,Mithya,2008-01-27,/d9Ie3fr346SlNFwWaniUiAesUfm.jpg,https://image.tmdb.org/t/p/w500/d9Ie3fr346SlNFwWaniUiAesUfm.jpg,matched,True
+241,Gangs of Wasseypur 1,2012,Hindi,117691,Gangs of Wasseypur - Part 1,2012-06-22,/xAy208Znkingmfnb5ZbULwLyIwW.jpg,https://image.tmdb.org/t/p/w500/xAy208Znkingmfnb5ZbULwLyIwW.jpg,matched,True
+242,Dil Se,1998,Hindi,21210,Dil Se..,1998-08-22,/rdnkOPYlHf8WaPRllTz3dsuzpp8.jpg,https://image.tmdb.org/t/p/w500/rdnkOPYlHf8WaPRllTz3dsuzpp8.jpg,matched,True
+243,Earth,1998,Hindi,7504,Earth,1998-09-16,/hQtvQYlxfEHl45TR41lNSywrq4K.jpg,https://image.tmdb.org/t/p/w500/hQtvQYlxfEHl45TR41lNSywrq4K.jpg,matched,True
+244,Water,2005,Hindi,7509,Water,2005-11-04,/tdg6JKcqjS7szenmabGAbe5RGdN.jpg,https://image.tmdb.org/t/p/w500/tdg6JKcqjS7szenmabGAbe5RGdN.jpg,matched,True
+245,Bandit Queen,1994,Hindi,14785,Bandit Queen,1994-01-26,/aYJgxlxo0NZvA075d4BelEjsbJA.jpg,https://image.tmdb.org/t/p/w500/aYJgxlxo0NZvA075d4BelEjsbJA.jpg,matched,True
+246,Gulzar's Maachis,1996,Hindi,,,,,,not_found,False
+247,Zubeidaa,2001,Hindi,262120,Zubeidaa,2001-01-19,/mLKbYm0qhjmRbK5lu28mI5Xi3dy.jpg,https://image.tmdb.org/t/p/w500/mLKbYm0qhjmRbK5lu28mI5Xi3dy.jpg,matched,True
+248,Fiza,2000,Hindi,56666,Fiza,2000-09-08,/qS043WN2PK3tKljRyQKh8SXRHk5.jpg,https://image.tmdb.org/t/p/w500/qS043WN2PK3tKljRyQKh8SXRHk5.jpg,matched,True
+249,Munnabhai M.B.B.S.,2003,Hindi,19625,Munna Bhai M.B.B.S.,2003-12-19,/OjJ2eZFMr0InHxjYCQXwxDoo4v.jpg,https://image.tmdb.org/t/p/w500/OjJ2eZFMr0InHxjYCQXwxDoo4v.jpg,matched,True
+250,Lage Raho Munna Bhai,2006,Hindi,21461,Lage Raho Munna Bhai,2006-09-01,/lgSn1tXDstMXSHJYkSibKkHqW8y.jpg,https://image.tmdb.org/t/p/w500/lgSn1tXDstMXSHJYkSibKkHqW8y.jpg,matched,True
+251,Kabhi Haan Kabhi Naa,1994,Hindi,15419,Kabhi Haan Kabhi Naa,1994-02-25,/6FtBaFCz3UFFhXyE4JHxQDn43gM.jpg,https://image.tmdb.org/t/p/w500/6FtBaFCz3UFFhXyE4JHxQDn43gM.jpg,matched,True
+252,Jo Jeeta Wohi Sikandar,1992,Hindi,33202,Jo Jeeta Wohi Sikandar,1992-05-22,/ua2QjZneNg6FsxrccsTkLy1wnwc.jpg,https://image.tmdb.org/t/p/w500/ua2QjZneNg6FsxrccsTkLy1wnwc.jpg,matched,True
+253,Maine Pyar Kiya,1989,Hindi,27624,Maine Pyar Kiya,1989-12-29,/aqZ9CEbXVLrEVAZFpT2F7PAE7dV.jpg,https://image.tmdb.org/t/p/w500/aqZ9CEbXVLrEVAZFpT2F7PAE7dV.jpg,matched,True
+254,Dilwale Dulhania Le Jayenge,1995,Hindi,19404,Dilwale Dulhania Le Jayenge,1995-10-20,/lfRkUr7DYdHldAqi3PwdQGBRBPM.jpg,https://image.tmdb.org/t/p/w500/lfRkUr7DYdHldAqi3PwdQGBRBPM.jpg,matched,True
+255,Hum Aapke Hain Koun,1994,Hindi,46387,Hum Aapke Hain Koun..!,1994-08-05,/bQtT9GsMtPjjfkFPXUSN9pt7uts.jpg,https://image.tmdb.org/t/p/w500/bQtT9GsMtPjjfkFPXUSN9pt7uts.jpg,matched,True
+256,Kabhi Khushi Kabhie Gham,2001,Hindi,10757,Kabhi Khushi Kabhie Gham,2001-12-14,/eJrD94E1msYEa0DygvkvdEKpChm.jpg,https://image.tmdb.org/t/p/w500/eJrD94E1msYEa0DygvkvdEKpChm.jpg,matched,True
+257,Kal Ho Naa Ho,2003,Hindi,4254,Kal Ho Naa Ho,2003-11-27,/zhMI6I0kSLnewTMwE0A8Tz3Cj2f.jpg,https://image.tmdb.org/t/p/w500/zhMI6I0kSLnewTMwE0A8Tz3Cj2f.jpg,matched,True
+258,Veer-Zaara,2004,Hindi,4251,Veer-Zaara,2004-11-12,/j267YqLvKAHeyykTflxzpgVgviQ.jpg,https://image.tmdb.org/t/p/w500/j267YqLvKAHeyykTflxzpgVgviQ.jpg,matched,True
+259,Rab Ne Bana Di Jodi,2008,Hindi,14072,Rab Ne Bana Di Jodi,2008-12-11,/m8x6I2qf3R98HtF4DmJXcdxCU64.jpg,https://image.tmdb.org/t/p/w500/m8x6I2qf3R98HtF4DmJXcdxCU64.jpg,matched,True
+260,Band Baaja Baaraat,2010,Hindi,52696,Band Baaja Baaraat,2010-12-10,/n9Yd0otyugR9ArGxRwbEYxUXjTH.jpg,https://image.tmdb.org/t/p/w500/n9Yd0otyugR9ArGxRwbEYxUXjTH.jpg,matched,True
+261,Zindagi Na Milegi Dobara,2011,Hindi,61202,Zindagi Na Milegi Dobara,2011-07-15,/hKO9O715wYxjkQSEv47giCYcyO8.jpg,https://image.tmdb.org/t/p/w500/hKO9O715wYxjkQSEv47giCYcyO8.jpg,matched,True
+262,Barfi!,2012,Hindi,127501,Barfi!,2012-09-13,/8lVuWmArvr41CvyvpgI3elD5iB1.jpg,https://image.tmdb.org/t/p/w500/8lVuWmArvr41CvyvpgI3elD5iB1.jpg,matched,True
+263,Kahaani 2,2016,Hindi,413547,Kahaani 2,2016-12-01,/7JCbW4oEnGWfX1qkhLnrVdpmFVw.jpg,https://image.tmdb.org/t/p/w500/7JCbW4oEnGWfX1qkhLnrVdpmFVw.jpg,matched,True
+264,Baby,2015,Hindi,314389,Baby,2015-01-23,/mcCAHyv4kuVJ7oYrgMpYvVPdLyf.jpg,https://image.tmdb.org/t/p/w500/mcCAHyv4kuVJ7oYrgMpYvVPdLyf.jpg,matched,True
+265,NH10,2015,Hindi,330431,NH10,2015-03-12,/1PPUgbQE9UVrgPyMif8urLSIKWb.jpg,https://image.tmdb.org/t/p/w500/1PPUgbQE9UVrgPyMif8urLSIKWb.jpg,matched,True
+266,Badlapur,2015,Hindi,323517,Badlapur,2015-02-20,/9bbJBjCcyjYyMG9kW38X55tgiYu.jpg,https://image.tmdb.org/t/p/w500/9bbJBjCcyjYyMG9kW38X55tgiYu.jpg,matched,True
+267,Lunchbox,2013,Hindi,191714,The Lunchbox,2013-09-20,/jSOiz1h97i3qwjZJXY8SeLvjPsl.jpg,https://image.tmdb.org/t/p/w500/jSOiz1h97i3qwjZJXY8SeLvjPsl.jpg,matched,True
+268,Mirzapur,2018,Hindi,,,,,,not_found,False
+269,Paatal Lok,2020,Hindi,,,,,,not_found,False
+270,Magadheera,2009,Telugu,23790,Magadheera,2009-07-31,/xK7MEV56GF291VG0U5XnVJuvNv3.jpg,https://image.tmdb.org/t/p/w500/xK7MEV56GF291VG0U5XnVJuvNv3.jpg,matched,True
+271,Eega,2012,Telugu,148265,Eega,2012-07-05,/pX7fn4EZrg2YFlV4GNMIfHDOQZ6.jpg,https://image.tmdb.org/t/p/w500/pX7fn4EZrg2YFlV4GNMIfHDOQZ6.jpg,matched,True
+272,Fidaa,2017,Telugu,467649,Fidaa,2017-07-20,/cvpwHdJuUzm544lvleBIAxGdzBB.jpg,https://image.tmdb.org/t/p/w500/cvpwHdJuUzm544lvleBIAxGdzBB.jpg,matched,True
+273,Geetha Govindam,2018,Telugu,540468,Geetha Govindam,2018-08-15,/4pPnvasj2vwcs8EMmUPUUBhNycT.jpg,https://image.tmdb.org/t/p/w500/4pPnvasj2vwcs8EMmUPUUBhNycT.jpg,matched,True
+274,Dear Comrade,2019,Telugu,563604,Dear Comrade,2019-07-25,/wEDh02aLl2fkCXi25V4MOOuEuWF.jpg,https://image.tmdb.org/t/p/w500/wEDh02aLl2fkCXi25V4MOOuEuWF.jpg,matched,True
+275,Uppena,2021,Telugu,606718,Uppena,2021-02-12,/qO5ofw2mTJgDEguKBadZ7HyOyn.jpg,https://image.tmdb.org/t/p/w500/qO5ofw2mTJgDEguKBadZ7HyOyn.jpg,matched,True
+276,Hi Nanna,2023,Telugu,1068452,Hi Nanna,2023-12-07,/hhMLtq9m1aK0dpY9Wcq26XeDH2z.jpg,https://image.tmdb.org/t/p/w500/hhMLtq9m1aK0dpY9Wcq26XeDH2z.jpg,matched,True
+277,Dasara,2023,Telugu,885184,Dasara,2023-03-30,/axKrzmrTg6I29AoeHRZMAui5me3.jpg,https://image.tmdb.org/t/p/w500/axKrzmrTg6I29AoeHRZMAui5me3.jpg,matched,True
+278,Leader,2010,Telugu,55283,Leader,2010-02-19,/fCl3DRC0npiqyB6PXmPph9CZsbV.jpg,https://image.tmdb.org/t/p/w500/fCl3DRC0npiqyB6PXmPph9CZsbV.jpg,matched,True
+279,Kalki 2898-AD,2024,Telugu,801688,Kalki 2898-AD,2024-06-26,/rstcAnBeCkxNQjNp3YXrF6IP1tW.jpg,https://image.tmdb.org/t/p/w500/rstcAnBeCkxNQjNp3YXrF6IP1tW.jpg,matched,True
+280,HanuMan,2024,Telugu,869760,Hanu-Man,2024-01-11,/m1zq48rWSXxplzoJR8YtbXWnnHM.jpg,https://image.tmdb.org/t/p/w500/m1zq48rWSXxplzoJR8YtbXWnnHM.jpg,matched,True
+281,Maharaja,2024,Tamil,1118224,Maharaja,2024-06-14,/s0m4TM1XRAftQStgKpw024RvkJo.jpg,https://image.tmdb.org/t/p/w500/s0m4TM1XRAftQStgKpw024RvkJo.jpg,matched,True
+282,Viduthalai Part 1,2023,Tamil,786345,Viduthalai: Part I,2023-03-30,/oTxPji8PY3PL0SK9e4mkt2laJKg.jpg,https://image.tmdb.org/t/p/w500/oTxPji8PY3PL0SK9e4mkt2laJKg.jpg,matched,True
+283,Leo,2023,Tamil,1075794,Leo,2023-11-17,/gSOVog7ydsaF1YpgAqBqnKYFGY.jpg,https://image.tmdb.org/t/p/w500/gSOVog7ydsaF1YpgAqBqnKYFGY.jpg,matched,True
+284,Indian 2,2024,Tamil,552398,Indian 2: Zero Tolerance,2024-07-12,/fPoiIfqmVfNYZRVUtfTSyuAj8Tw.jpg,,needs_review,False
+285,Iraivi,2016,Tamil,369094,Iraivi,2016-06-03,/4mTqmGBiqWSFzdDq0exJTQtAmbz.jpg,https://image.tmdb.org/t/p/w500/4mTqmGBiqWSFzdDq0exJTQtAmbz.jpg,matched,True
+286,Pizza,2012,Tamil,139357,Pizza,2012-10-19,/mdcEraw1DFG3INWiRkuaOc0xV6o.jpg,https://image.tmdb.org/t/p/w500/mdcEraw1DFG3INWiRkuaOc0xV6o.jpg,matched,True
+287,Irudhi Suttru,2016,Tamil,357706,Irudhi Suttru,2016-01-28,/h2cjfz0oDywC9KPTwjWSqubKLob.jpg,https://image.tmdb.org/t/p/w500/h2cjfz0oDywC9KPTwjWSqubKLob.jpg,matched,True
+288,Kabali,2016,Tamil,366080,Kabali,2016-07-22,/va0M1xhP3sUUERWfHeSKGVhtJHW.jpg,https://image.tmdb.org/t/p/w500/va0M1xhP3sUUERWfHeSKGVhtJHW.jpg,matched,True
+289,Petta,2019,Tamil,534993,Petta,2019-01-10,/so1xwT4ln38FpcjKqENfXrhxnbb.jpg,https://image.tmdb.org/t/p/w500/so1xwT4ln38FpcjKqENfXrhxnbb.jpg,matched,True
+290,Darbar,2020,Tamil,594139,Darbar,2020-01-08,/39kVh9CWrY8cE6rIzRqwo6Dn1cZ.jpg,https://image.tmdb.org/t/p/w500/39kVh9CWrY8cE6rIzRqwo6Dn1cZ.jpg,matched,True
+291,Sivaji: The Boss,2007,Tamil,24049,Sivaji: The Boss,2007-06-08,/3ZckU1gr33fjIcVXM60exv2knaG.jpg,https://image.tmdb.org/t/p/w500/3ZckU1gr33fjIcVXM60exv2knaG.jpg,matched,True
+292,Enthiran,2010,Tamil,148284,Enthiran,2010-10-01,/hai6CSCLxULO1RThjDP3lWAqOtQ.jpg,https://image.tmdb.org/t/p/w500/hai6CSCLxULO1RThjDP3lWAqOtQ.jpg,matched,True
+293,Valimai,2022,Tamil,640484,Valimai,2022-02-24,/zlh80l4fmOZy8KL34QVBtVjqYFs.jpg,https://image.tmdb.org/t/p/w500/zlh80l4fmOZy8KL34QVBtVjqYFs.jpg,matched,True
+294,Bigil,2019,Tamil,563309,Bigil,2019-10-17,/bk6x3PHpTC3zpVHedGFfygHxbll.jpg,https://image.tmdb.org/t/p/w500/bk6x3PHpTC3zpVHedGFfygHxbll.jpg,matched,True
+295,96 (Tamil),2018,Tamil,,,,,,not_found,False
+296,Nerkonda Paarvai,2019,Tamil,586291,Nerkonda Paarvai,2019-08-08,/8Ttg8jI3rOG6RSAj195MwdXlnc1.jpg,https://image.tmdb.org/t/p/w500/8Ttg8jI3rOG6RSAj195MwdXlnc1.jpg,matched,True
+297,Billa,2007,Tamil,23767,Billa,2007-12-14,/g9skD62F7y6VJR5nPZOgpz1ckso.jpg,https://image.tmdb.org/t/p/w500/g9skD62F7y6VJR5nPZOgpz1ckso.jpg,matched,True
+298,Ghilli,2004,Tamil,63647,Ghilli,2004-04-17,/aUvUohnBgX5sbuMKNyKDAPAoVNc.jpg,https://image.tmdb.org/t/p/w500/aUvUohnBgX5sbuMKNyKDAPAoVNc.jpg,matched,True
+299,Dhamaka,2021,Malayalam,767377,Dhamaka,2021-11-19,/vQxw5OYyMRJVjSvDnNFQv38qlg0.jpg,https://image.tmdb.org/t/p/w500/vQxw5OYyMRJVjSvDnNFQv38qlg0.jpg,matched,True
+300,Aadujeevitham,2024,Malayalam,472221,The Goat Life,2024-03-28,/l7z3Skv1xLASnUt0whC4IInaXt0.jpg,,needs_review,False
+301,Manjummel Boys,2024,Malayalam,1069945,Manjummel Boys,2024-02-22,/bswrtewwthpsh6nABiqKevU4UBI.jpg,https://image.tmdb.org/t/p/w500/bswrtewwthpsh6nABiqKevU4UBI.jpg,matched,True
+302,Aavesham,2024,Malayalam,1084812,Aavesham,2024-04-11,/k5RWPaNjgRcNvGoawYaQHQwyctI.jpg,https://image.tmdb.org/t/p/w500/k5RWPaNjgRcNvGoawYaQHQwyctI.jpg,matched,True
+303,Bramayugam,2024,Malayalam,1166133,Bramayugam,2024-02-15,/snQLwRrfQAl5YFKVefZq9Lbscki.jpg,https://image.tmdb.org/t/p/w500/snQLwRrfQAl5YFKVefZq9Lbscki.jpg,matched,True
+304,Rorschach,2022,Malayalam,950284,Rorschach,2022-10-07,/hKVeDdgpjR8CAEd73ioDe7wni4o.jpg,https://image.tmdb.org/t/p/w500/hKVeDdgpjR8CAEd73ioDe7wni4o.jpg,matched,True
+305,Nna Thaan Case Kodu,2022,Malayalam,864761,Nna Thaan Case Kodu,2022-08-11,/qd4dZuYRmgJtBQUm1E8zclAZXE4.jpg,https://image.tmdb.org/t/p/w500/qd4dZuYRmgJtBQUm1E8zclAZXE4.jpg,matched,True
+306,2018: Everyone Is a Hero,2023,Malayalam,866440,2018 - Everyone Is a Hero,2023-05-05,/uz9qc6lNGyqS2xvuXUfpJh2eP6b.jpg,https://image.tmdb.org/t/p/w500/uz9qc6lNGyqS2xvuXUfpJh2eP6b.jpg,matched,True
+307,Christian Brothers,2011,Malayalam,76531,Christian Brothers,2011-10-03,/ycEsZ8o9ce08fTTpH2VVExfhZvY.jpg,https://image.tmdb.org/t/p/w500/ycEsZ8o9ce08fTTpH2VVExfhZvY.jpg,matched,True
+308,Pulimurugan,2016,Malayalam,353501,Pulimurugan,2016-10-07,/onl4KNQ9Bso4sNRb3uM6RkRcVuj.jpg,https://image.tmdb.org/t/p/w500/onl4KNQ9Bso4sNRb3uM6RkRcVuj.jpg,matched,True
+309,Vimaanam,2021,Malayalam,,,,,,not_found,False
+310,Poomaram,2018,Malayalam,470433,Poomaram,2018-03-15,/8sXOS1NsXrXSC9oDvgjIMpSolGT.jpg,https://image.tmdb.org/t/p/w500/8sXOS1NsXrXSC9oDvgjIMpSolGT.jpg,matched,True
+311,Teen Kanya,1961,Bengali,1233645,The Lost Jewels,1961-05-05,/iqtfJmEcMS1N094N3sTUW9ChxDQ.jpg,,needs_review,False
+312,Kapurush,1965,Bengali,138030,The Coward,1965-05-07,/nJFvRbIQ4xx5AQGvsJBnimNtf6G.jpg,,needs_review,False
+313,Ashani Sanket,1973,Bengali,113012,Distant Thunder,1973-08-16,/7AT7RPArBH6k5Ac01VSk2uWQkZW.jpg,,needs_review,False
+314,Jana Aranya,1975,Bengali,122445,The Middleman,1976-02-20,/6dOHOKvGzL1raSjWPLrnzllweqp.jpg,,needs_review,False
+315,Hirak Rajar Deshe,1980,Bengali,206789,The Kingdom of Diamonds,1980-12-18,/mlAftRRDUvN7BP8UVdhYiWFJ1Md.jpg,,needs_review,False
+316,Agantuk,1991,Bengali,41781,The Stranger,1991-05-07,/uNYlRzs8PBGCvJO5O9NO3Hx7L3x.jpg,,needs_review,False
+317,Shakha Proshakha,1990,Bengali,256101,The Branches of the Tree,1990-11-23,/lPgUUjL6xs9ceZz9WgiHtvqOzSz.jpg,,needs_review,False
+318,Seemabaddha,1971,Bengali,45940,Company Limited,1971-09-24,/yNqM9ullGvDACmGdaRs5tfd4fgJ.jpg,,needs_review,False
+319,Om Shanti Om,2007,Hindi,8079,Om Shanti Om,2007-11-07,/oArsQTD4bPPMtRjqr03SO9W6phF.jpg,https://image.tmdb.org/t/p/w500/oArsQTD4bPPMtRjqr03SO9W6phF.jpg,matched,True
+320,Dhoom,2004,Hindi,17478,Dhoom,2004-08-27,/A3GBoQROHP0WjU9RXzlDU0iG3be.jpg,https://image.tmdb.org/t/p/w500/A3GBoQROHP0WjU9RXzlDU0iG3be.jpg,matched,True
+321,Don,2006,Hindi,17501,Don,2006-10-20,/1d52h7aDRlc5IPUFno24XPNT6hA.jpg,https://image.tmdb.org/t/p/w500/1d52h7aDRlc5IPUFno24XPNT6hA.jpg,matched,True
+322,Race,2008,Hindi,19658,Race,2008-03-20,/krMI3hRmlgKcuNc3XBWtl8APasR.jpg,https://image.tmdb.org/t/p/w500/krMI3hRmlgKcuNc3XBWtl8APasR.jpg,matched,True
+323,Ghazal,1964,Hindi,257520,Gazal,1964-01-01,/1ENQvlohz7MifvkFju0cefzAxML.jpg,https://image.tmdb.org/t/p/w500/1ENQvlohz7MifvkFju0cefzAxML.jpg,matched,True
+324,Mela,2000,Hindi,159666,Mela,2000-01-07,/rPF46QLaBni9PXvbjmA8zSeaiJ5.jpg,https://image.tmdb.org/t/p/w500/rPF46QLaBni9PXvbjmA8zSeaiJ5.jpg,matched,True
+325,Dil Hai Tumhaara,2002,Hindi,175614,Dil Hai Tumhaara,2002-09-05,/6DkO7aZTZtXNESGcSq3R1wmrb06.jpg,https://image.tmdb.org/t/p/w500/6DkO7aZTZtXNESGcSq3R1wmrb06.jpg,matched,True
+326,Kuch Kuch Hota Hai,1998,Hindi,11854,Kuch Kuch Hota Hai,1998-10-16,/5FmtHHDGPofW5Zjns1EM1D8503c.jpg,https://image.tmdb.org/t/p/w500/5FmtHHDGPofW5Zjns1EM1D8503c.jpg,matched,True
+327,Mohabbatein,2000,Hindi,11518,Mohabbatein,2000-10-27,/dDsYaBazrYKg9bv8qgsEohZQMat.jpg,https://image.tmdb.org/t/p/w500/dDsYaBazrYKg9bv8qgsEohZQMat.jpg,matched,True
+328,Devdas,2002,Hindi,15917,Devdas,2002-07-11,/4IJObbE9c3rO0bZxMwMtt5n9g2n.jpg,https://image.tmdb.org/t/p/w500/4IJObbE9c3rO0bZxMwMtt5n9g2n.jpg,matched,True
+329,Parineeta,2005,Hindi,20651,Parineeta,2005-06-10,/6PupxvUzTVqkSJvvbDILOjLQwuB.jpg,https://image.tmdb.org/t/p/w500/6PupxvUzTVqkSJvvbDILOjLQwuB.jpg,matched,True
+330,Hum Tum,2004,Hindi,4253,Hum Tum,2004-05-28,/56gyO0GM8hmsvU4ID9kYlkzuWQt.jpg,https://image.tmdb.org/t/p/w500/56gyO0GM8hmsvU4ID9kYlkzuWQt.jpg,matched,True
+331,Fanaa,2006,Hindi,8453,Fanaa,2006-05-26,/4A17fF6K6WAvv4Ces0CgpMZRee4.jpg,https://image.tmdb.org/t/p/w500/4A17fF6K6WAvv4Ces0CgpMZRee4.jpg,matched,True
+332,Krrish,2006,Hindi,32740,Krrish,2006-06-23,/7QacQ2rRDXFVF5rHukdtoACwOG3.jpg,https://image.tmdb.org/t/p/w500/7QacQ2rRDXFVF5rHukdtoACwOG3.jpg,matched,True
+333,Jaane Tu Ya Jaane Na,2008,Hindi,14467,Jaane Tu... Ya Jaane Na,2008-07-04,/dtw5NPOPokLkJFyw41LO6j2SWwE.jpg,https://image.tmdb.org/t/p/w500/dtw5NPOPokLkJFyw41LO6j2SWwE.jpg,matched,True
+334,Love Aaj Kal,2009,Hindi,19663,Love Aaj Kal,2009-07-31,/6Q3pZ7pcEzHqr7ajmVRsxl5YeJq.jpg,https://image.tmdb.org/t/p/w500/6Q3pZ7pcEzHqr7ajmVRsxl5YeJq.jpg,matched,True
+335,Wake Up Sid,2009,Hindi,21297,Wake Up Sid,2009-10-02,/1UpgW67W6Do0xizTuE26bMQFLdL.jpg,https://image.tmdb.org/t/p/w500/1UpgW67W6Do0xizTuE26bMQFLdL.jpg,matched,True
+336,I Hate Luv Storys,2010,Hindi,40777,I Hate Luv Storys,2010-06-30,/fNw2XEa4jKxQ5AURNU9JfgkeuUG.jpg,https://image.tmdb.org/t/p/w500/fNw2XEa4jKxQ5AURNU9JfgkeuUG.jpg,matched,True
+337,Madras Cafe,2013,Hindi,215776,Madras Cafe,2013-08-23,/3cfFqEuj2ynHUb0FTBThTh0gQB9.jpg,https://image.tmdb.org/t/p/w500/3cfFqEuj2ynHUb0FTBThTh0gQB9.jpg,matched,True
+338,Highway,2014,Hindi,252841,Highway,2014-02-13,/xuTevYF35WDkElpm5vNBVaISkT9.jpg,https://image.tmdb.org/t/p/w500/xuTevYF35WDkElpm5vNBVaISkT9.jpg,matched,True
+339,Bajrangi Bhaijaan,2015,Hindi,348892,Bajrangi Bhaijaan,2015-07-16,/vhlliI7HZZlWfo5d6CiyfBAGLrW.jpg,https://image.tmdb.org/t/p/w500/vhlliI7HZZlWfo5d6CiyfBAGLrW.jpg,matched,True
+340,Pink,2016,Hindi,415358,Pink,2016-09-16,/6xNhnyKm2M5FEOY7xv5iKiQ5P3.jpg,https://image.tmdb.org/t/p/w500/6xNhnyKm2M5FEOY7xv5iKiQ5P3.jpg,matched,True
+341,Fan,2016,Hindi,377985,Fan,2016-04-14,/ui7DYyQB4wsbBvom97KPNkldYWa.jpg,https://image.tmdb.org/t/p/w500/ui7DYyQB4wsbBvom97KPNkldYWa.jpg,matched,True
+342,Jagga Jasoos,2017,Hindi,401285,Jagga Jasoos,2017-07-14,/qXZCEyFkNe5cm7xfkUDvV41Xnfh.jpg,https://image.tmdb.org/t/p/w500/qXZCEyFkNe5cm7xfkUDvV41Xnfh.jpg,matched,True
+343,Tumhari Sulu,2017,Hindi,460844,Tumhari Sulu,2017-11-17,/jzj55F023h1jR2xmUjsZUqegZm6.jpg,https://image.tmdb.org/t/p/w500/jzj55F023h1jR2xmUjsZUqegZm6.jpg,matched,True
+344,Pad Man,2018,Hindi,447856,Pad Man,2018-02-09,/guI9SEqpZ6A0mhYpngb1gwAy6N2.jpg,https://image.tmdb.org/t/p/w500/guI9SEqpZ6A0mhYpngb1gwAy6N2.jpg,matched,True
+345,Manikarnika,2019,Hindi,491622,Manikarnika: The Queen of Jhansi,2019-01-25,/kbTzlKKnZHZ8RYulknO4xqQOJ24.jpg,,needs_review,False
+346,Tanhaji,2020,Hindi,584850,Tanhaji: The Unsung Warrior,2020-01-10,/fZhgcUVwV7ocglL5XDq4ygsfXqD.jpg,,needs_review,False
+347,83,2021,Hindi,601337,83,2021-12-23,/gTOMTFUbMxSApPRTuECMrl5RyQ2.jpg,https://image.tmdb.org/t/p/w500/gTOMTFUbMxSApPRTuECMrl5RyQ2.jpg,matched,True
+348,Meenakshi Sundareshwar,2021,Hindi,828871,Meenakshi Sundareshwar,2021-11-05,/3GfAdYIbjAGsjvWaumEOyD2w3pZ.jpg,https://image.tmdb.org/t/p/w500/3GfAdYIbjAGsjvWaumEOyD2w3pZ.jpg,matched,True
+349,Brahmastra Part One: Shiva,2022,Hindi,496331,Brahmāstra Part One: Shiva,2022-09-08,/x61qdvHIsr9U53FwoLVDQqAGur0.jpg,https://image.tmdb.org/t/p/w500/x61qdvHIsr9U53FwoLVDQqAGur0.jpg,matched,True
+350,Dhobi Ghat,2011,Hindi,,,,,,not_found,False
+351,Qissa,2013,Punjabi,214348,Qissa: The Tale of a Lonely Ghost,2013-09-08,/7KjHu11nem3pwRhSRwzismGYBE3.jpg,,needs_review,False
+352,Mee Sindhutai Sapkal,2010,Marathi,702216,I Am Sindhutai Sapkal,2010-10-30,/pp6o9E3tNfc8W0cK0R02K5nQx8.jpg,https://image.tmdb.org/t/p/w500/pp6o9E3tNfc8W0cK0R02K5nQx8.jpg,matched,True
+353,Natarang,2010,Marathi,158503,Natrang,2010-01-01,/lY4heIR7bcOOlxfE0NevVR4r5o3.jpg,https://image.tmdb.org/t/p/w500/lY4heIR7bcOOlxfE0NevVR4r5o3.jpg,matched,True
+354,Kaala Pani,1996,Hindi,255459,Kaalapani,1996-04-06,/byQ8bcRBpIOYW7OlNZCCYkAVUp2.jpg,https://image.tmdb.org/t/p/w500/byQ8bcRBpIOYW7OlNZCCYkAVUp2.jpg,matched,True
+355,Dil Pe Mat Le Yaar,2000,Hindi,617026,Dil Pe Mat Le Yaar!!,2000-09-29,/2CpWdhlh2rogwHCqYvZHk8V1zFe.jpg,https://image.tmdb.org/t/p/w500/2CpWdhlh2rogwHCqYvZHk8V1zFe.jpg,matched,True
+356,Luck By Chance,2009,Hindi,16344,Luck by Chance,2009-01-30,/19Qh3fEXsqB0pBl5DRnCBsgj7Ot.jpg,https://image.tmdb.org/t/p/w500/19Qh3fEXsqB0pBl5DRnCBsgj7Ot.jpg,matched,True
+357,Peepli Live,2010,Hindi,44549,Peepli Live,2010-08-13,/zJ1e7pmyJ8an6ZxhhjwVNvqHe7t.jpg,https://image.tmdb.org/t/p/w500/zJ1e7pmyJ8an6ZxhhjwVNvqHe7t.jpg,matched,True
+358,Visaranai,2015,Tamil,372226,Visaranai,2016-02-04,/3Mkx7h2NqMHFKezc0uuZUxqeiwD.jpg,https://image.tmdb.org/t/p/w500/3Mkx7h2NqMHFKezc0uuZUxqeiwD.jpg,matched,True
+359,Dange,2017,Marathi,452641,Danger Diva,2017-10-06,/klxPxapGtw89MT6rdgFNcfi62X6.jpg,https://image.tmdb.org/t/p/w500/klxPxapGtw89MT6rdgFNcfi62X6.jpg,matched,True
+360,Bhavesh Joshi Superhero,2018,Hindi,527511,Bhavesh Joshi Superhero,2018-06-01,/x2dzIELXWls5Aqutha502ZyF8WN.jpg,https://image.tmdb.org/t/p/w500/x2dzIELXWls5Aqutha502ZyF8WN.jpg,matched,True
