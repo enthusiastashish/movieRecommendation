@@ -26,5 +26,13 @@
     {
         "movie_id": 5,
         "rating": 4
+    },
+    {
+        "movie_id": 321,
+        "rating": 4
+    },
+    {
+        "movie_id": 201,
+        "rating": 5
     }
 ]
