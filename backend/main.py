@@ -58,6 +58,15 @@ class RatingRequest(WatchedRequest):
     rating: int = Field(ge=1, le=5)
 
 
+class BatchRatingItem(BaseModel):
+    movie_id: int
+    rating: int = Field(ge=1, le=5)
+
+
+class BatchRatingRequest(SessionRequest):
+    ratings: list[BatchRatingItem] = Field(min_length=1)
+
+
 def _clean(value: Any) -> Any:
     """Make pandas/numpy values safe for JSON responses."""
     if value is None or (isinstance(value, float) and math.isnan(value)):
@@ -195,6 +204,38 @@ def submit_rating(request: RatingRequest) -> dict[str, Any]:
     save_profile(profile); save_rating_history(history)
     session_id, _ = _manager_for(request.session_id)
     return {"session_id": session_id, "recommendations": _home_recommendations(session_id, next_set=True)}
+
+
+@app.post("/api/ratings/batch")
+def submit_ratings_batch(request: BatchRatingRequest) -> dict[str, Any]:
+    """Validate the complete batch before persisting any learner updates."""
+    movie_ids = [item.movie_id for item in request.ratings]
+    if len(movie_ids) != len(set(movie_ids)):
+        raise HTTPException(status_code=400, detail="Each movie can be rated only once per batch.")
+    history = load_rating_history()
+    rated_ids = {int(record["movie_id"]) for record in history}
+    duplicates = sorted(set(movie_ids).intersection(rated_ids))
+    if duplicates:
+        raise HTTPException(status_code=409, detail=f"Movies already rated: {duplicates}")
+    watched = _watched_ids()
+    missing_watched = sorted(set(movie_ids) - watched)
+    if missing_watched:
+        raise HTTPException(status_code=400, detail="Mark every rated movie as watched first.")
+    catalogue = load_catalogue()
+    selected = {}
+    for movie_id in movie_ids:
+        rows = catalogue[catalogue["movie_id"].astype(int) == movie_id]
+        if rows.empty:
+            raise HTTPException(status_code=404, detail=f"Movie not found: {movie_id}")
+        selected[movie_id] = rows.iloc[0]
+    profile = load_profile()
+    for item in request.ratings:
+        update_from_rating(profile, selected[item.movie_id], item.rating)
+    updated_history = [*history, *[{"movie_id": item.movie_id, "rating": item.rating} for item in request.ratings]]
+    save_profile(profile)
+    save_rating_history(updated_history)
+    session_id, _ = _manager_for(request.session_id)
+    return {"session_id": session_id, "saved_movie_ids": movie_ids, "recommendations": _home_recommendations(session_id, next_set=True)}
 
 
 @app.get("/api/movies/{movie_id}")
