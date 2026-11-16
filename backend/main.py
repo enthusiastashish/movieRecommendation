@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import math
 from pathlib import Path
 from typing import Any
@@ -13,11 +14,19 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from scripts.conversation.conversation_manager import ConversationManager
+from scripts.conversation.intent_schema import ConversationAction, IntentType, RecommendationIntent
+from scripts.recommendation_engine import load_catalogue
+from scripts.recommendation_service import recommend_movies
+from scripts.user_taste_learner import (
+    load_profile, load_rating_history, save_profile, save_rating_history,
+    update_from_rating,
+)
 
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOGUE_PATH = ROOT / "data" / "processed" / "recommendation_catalogue.csv"
 POSTERS_PATH = ROOT / "data" / "processed" / "movie_posters.csv"
+WATCHED_PATH = ROOT / "data" / "processed" / "watched_movies.json"
 
 app = FastAPI(title="CinemaLens API", version="0.1.0")
 app.add_middleware(
@@ -29,11 +38,24 @@ app.add_middleware(
 )
 
 sessions: dict[str, ConversationManager] = {}
+home_seen_titles: dict[str, set[str]] = {}
 
 
 class ChatRequest(BaseModel):
     session_id: str | None = Field(default=None, max_length=128)
     message: str = Field(min_length=1, max_length=1000)
+
+
+class SessionRequest(BaseModel):
+    session_id: str | None = Field(default=None, max_length=128)
+
+
+class WatchedRequest(SessionRequest):
+    movie_id: int
+
+
+class RatingRequest(WatchedRequest):
+    rating: int = Field(ge=1, le=5)
 
 
 def _clean(value: Any) -> Any:
@@ -76,6 +98,43 @@ def _manager_for(session_id: str | None) -> tuple[str, ConversationManager]:
     return resolved_id, sessions[resolved_id]
 
 
+def _watched_ids() -> set[int]:
+    if not WATCHED_PATH.exists():
+        return set()
+    with open(WATCHED_PATH, encoding="utf-8") as file:
+        return {int(movie_id) for movie_id in json.load(file)}
+
+
+def _save_watched(movie_ids: set[int]) -> None:
+    with open(WATCHED_PATH, "w", encoding="utf-8") as file:
+        json.dump(sorted(movie_ids), file, indent=2)
+
+
+def _home_recommendations(session_id: str, next_set: bool = False) -> list[dict[str, Any]]:
+    seen = home_seen_titles.setdefault(session_id, set())
+    intent = RecommendationIntent(
+        intent=IntentType.RECOMMEND_MOVIES,
+        action=ConversationAction.SEARCH,
+    )
+    # Fetch a wider real candidate set, then remove watched titles without
+    # altering the recommendation algorithm.
+    results = recommend_movies(intent=intent, top_n=30, previously_recommended_titles=list(seen) if next_set else [])
+    watched = _watched_ids()
+    posters = _poster_lookup()
+    movies = []
+    for movie in results.to_dict("records"):
+        if int(movie["movie_id"]) in watched:
+            continue
+        movies.append(_movie_payload(movie, posters))
+        if len(movies) == 5:
+            break
+    if next_set:
+        seen.update(movie["title"] for movie in movies)
+    else:
+        home_seen_titles[session_id] = {movie["title"] for movie in movies}
+    return movies
+
+
 @app.get("/api/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
@@ -91,6 +150,59 @@ def discover(limit: int = 16) -> dict[str, list[dict[str, Any]]]:
         ["year", "movie_id"], ascending=False
     ).head(safe_limit)
     return {"movies": [_movie_payload(row, posters) for row in recent.to_dict("records")]}
+
+
+@app.post("/api/recommendations")
+def personalised_recommendations(request: SessionRequest) -> dict[str, Any]:
+    session_id, _ = _manager_for(request.session_id)
+    try:
+        movies = _home_recommendations(session_id)
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Recommendation loading failed: {exc}") from exc
+    return {"session_id": session_id, "recommendations": movies}
+
+
+@app.post("/api/recommendations/next")
+def next_recommendations(request: SessionRequest) -> dict[str, Any]:
+    session_id, _ = _manager_for(request.session_id)
+    return {"session_id": session_id, "recommendations": _home_recommendations(session_id, next_set=True)}
+
+
+@app.post("/api/watched")
+def mark_watched(request: WatchedRequest) -> dict[str, Any]:
+    catalogue = load_catalogue()
+    if not (catalogue["movie_id"].astype(int) == request.movie_id).any():
+        raise HTTPException(status_code=404, detail="Movie not found.")
+    watched = _watched_ids()
+    watched.add(request.movie_id)
+    _save_watched(watched)
+    return {"movie_id": request.movie_id, "watched": True}
+
+
+@app.post("/api/ratings")
+def submit_rating(request: RatingRequest) -> dict[str, Any]:
+    history = load_rating_history()
+    if any(int(record["movie_id"]) == request.movie_id for record in history):
+        raise HTTPException(status_code=409, detail="This movie has already been rated.")
+    catalogue = load_catalogue()
+    selected = catalogue[catalogue["movie_id"].astype(int) == request.movie_id]
+    if selected.empty:
+        raise HTTPException(status_code=404, detail="Movie not found.")
+    watched = _watched_ids(); watched.add(request.movie_id); _save_watched(watched)
+    profile = load_profile()
+    update_from_rating(profile, selected.iloc[0], request.rating)
+    history.append({"movie_id": request.movie_id, "rating": request.rating})
+    save_profile(profile); save_rating_history(history)
+    session_id, _ = _manager_for(request.session_id)
+    return {"session_id": session_id, "recommendations": _home_recommendations(session_id, next_set=True)}
+
+
+@app.get("/api/movies/{movie_id}")
+def movie_details(movie_id: int) -> dict[str, Any]:
+    movie = load_catalogue()[lambda frame: frame["movie_id"].astype(int) == movie_id]
+    if movie.empty:
+        raise HTTPException(status_code=404, detail="Movie not found.")
+    return _movie_payload(movie.iloc[0].to_dict(), _poster_lookup())
 
 
 @app.post("/api/chat")
