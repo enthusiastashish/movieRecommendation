@@ -8,6 +8,7 @@ import random
 import os
 import urllib.parse
 import urllib.request
+from datetime import date
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
@@ -184,12 +185,23 @@ def surprise(exclude_id: str | None = None) -> dict[str, Any]:
 
 @app.get("/api/explore")
 def explore_movies() -> dict[str, list[dict[str, Any]]]:
+    today = date.today().isoformat()
     try:
         genres = {item["id"]: item["name"] for item in _tmdb_get("/genre/movie/list", {"language": "en-US"}).get("genres", [])}
-        results = _tmdb_get("/discover/movie", {"language": "en-US", "sort_by": "primary_release_date.desc", "include_adult": "false", "page": "1"}).get("results", [])
+        results = _tmdb_get("/discover/movie", {
+            "language": "en-US",
+            "sort_by": "popularity.desc",
+            "primary_release_date.gte": "2024-01-01",
+            "primary_release_date.lte": today,
+            "vote_count.gte": 500,
+            "vote_average.gte": 6.5,
+            "include_adult": "false",
+            "page": "1",
+        }).get("results", [])
     except Exception as exc:
         raise HTTPException(status_code=503, detail=f"Explore More is unavailable: {exc}") from exc
-    return {"movies": [{"id": str(movie["id"]), "title": movie.get("title") or movie.get("original_title"), "release_date": movie.get("release_date"), "genres": [genres.get(g, "") for g in movie.get("genre_ids", []) if genres.get(g)], "synopsis": movie.get("overview"), "poster_url": f"https://image.tmdb.org/t/p/w500{movie['poster_path']}" if movie.get("poster_path") else None} for movie in results]}
+    released_movies = [movie for movie in results if movie.get("release_date") and movie["release_date"] <= today]
+    return {"movies": [{"id": str(movie["id"]), "title": movie.get("title") or movie.get("original_title"), "release_date": movie.get("release_date"), "genres": [genres.get(g, "") for g in movie.get("genre_ids", []) if genres.get(g)], "synopsis": movie.get("overview"), "poster_url": f"https://image.tmdb.org/t/p/w500{movie['poster_path']}" if movie.get("poster_path") else None} for movie in released_movies]}
 
 
 @app.get("/api/journals")
