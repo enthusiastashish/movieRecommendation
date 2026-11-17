@@ -1,4 +1,14 @@
 [
   {"slug":"slow-cinema","title":"Why we love slow cinema","description":"A short CinemaLens editorial on patient, observant storytelling.","author":"CinemaLens Editorial","date":"2026-11-17","category":"Craft","cover":"https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=80","article":"slow-cinema.md"},
-  {"slug":"comfort-movies","title":"Comfort movies for difficult days","description":"A gentle guide to the films we return to.","author":"CinemaLens Editorial","date":"2026-11-17","category":"Mood","cover":"https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=80","article":"comfort-movies.md"}
+  {"slug":"comfort-movies","title":"Comfort movies for difficult days","description":"A gentle guide to the films we return to.","author":"CinemaLens Editorial","date":"2026-11-17","category":"Mood","cover":"https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=80","article":"comfort-movies.md"},
+  {
+  "slug": "ramayana-new-cinema",
+  "title": "How Ramayana Signals a New Indian Cinema",
+  "description": "Ramayana reflects Indian cinema’s growing confidence in myth, scale and global storytelling.",
+  "author": "Anonymous",
+  "date": "2026-11-18",
+  "category": "Mood",
+  "cover": "https://imgs.search.brave.com/DGc-EQdrFHXO7gjLVN3yGem2EyEXE3JEh9IG8Ls_lWE/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93b3Js/ZG9mcmFtYXlhbmFt/b3ZpZS5jb20vaW1h/Z2VzL3JhbWF5YW5h/LWZpbG0tdHJhaWxl/ci53ZWJw",
+  "article": "ramayana-impact.md"
+}
 ]
