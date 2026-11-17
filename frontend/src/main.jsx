@@ -141,7 +141,7 @@ function RecommendationList({ movies, back, openDetail, sessionId, updateMovies 
 function ExploreShelf({ movies, loading, error, openDetail }) {
   return <section className="shelf"><div className="section-heading"><h2>Explore More</h2><span>Recent releases</span></div>
     {loading && <p className="state">Loading recent releases…</p>}{error && <p className="state error-state">{error}</p>}
-    {!loading && !error && <div className="shelf-row">{movies.map((movie) => <button key={movie.id || movie.movie_id} onClick={() => openDetail(movie)}><Poster movie={movie} /><b>{movie.title}</b><small>{movie.release_date || movie.year || 'Release date unavailable'}</small></button>)}</div>}
+    {!loading && !error && <div id="explore-shelf" className="shelf-row">{movies.map((movie) => <button key={movie.id || movie.movie_id} onClick={() => openDetail(movie)}><Poster movie={movie} /><b>{movie.title}</b><small>{movie.release_date || movie.year || 'Release date unavailable'}</small></button>)}</div>}
   </section>;
 }
 
@@ -190,7 +190,7 @@ function App() {
     {view === 'surprise' && <Surprise back={() => setView('home')} openDetail={setDetail} />}
     {view === 'article' && <JournalReader article={article} close={() => setView('home')} />}
     {view === 'home' && <><main className="carousel"><button disabled={start === 0} onClick={() => setStart((current) => current - 1)} aria-label="Previous films"><ChevronLeft /></button><div className="cards">{trio.map((movie, index) => <button className={`movie ${index === 1 ? 'focus' : ''}`} key={movie.movie_id} onClick={() => setDetail(movie)}><Poster movie={movie} /><div><h2>{movie.title}</h2><p>{movie.year} · {movie.language}</p><div className="tags">{movie.genres.slice(0, 2).map((genre) => <span key={genre}>{genre}</span>)}</div><b>{Math.round(Number(movie.recommendation_score || 0) * 100)}% match</b></div></button>)}</div><button disabled={start + 3 >= movies.length} onClick={() => setStart((current) => current + 1)} aria-label="Next films"><ChevronRight /></button><small>{movies.length ? `${start + 1}–${Math.min(start + 3, movies.length)} of ${movies.length}` : 'Loading your recommendations…'}</small></main><button className="view" onClick={() => setView('all')}>View All <ChevronRight /></button><ExploreShelf movies={explore} loading={exploreState.loading} error={exploreState.error} openDetail={setDetail} /><Journals entries={journals} loading={journalState.loading} error={journalState.error} openArticle={openArticle} /></>}
-    <button className="bot" onClick={() => setChat(true)}><Bot />Ask CineBot</button><CineBot open={chat} close={() => setChat(false)} sessionId={sessionId} saveSession={saveSession} updateMovies={updateMovies} /><MovieDetail movie={detail} close={() => setDetail(null)} />
+    <button className="chat-launcher" onClick={() => setChat(true)}><Bot />Ask CineBot</button><CineBot open={chat} close={() => setChat(false)} sessionId={sessionId} saveSession={saveSession} updateMovies={updateMovies} /><MovieDetail movie={detail} close={() => setDetail(null)} />
   </div>;
 }
 
