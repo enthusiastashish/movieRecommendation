@@ -167,7 +167,7 @@ function JournalReader({ article, close }) {
 
 function Surprise({ back, openDetail }) {
   const [movie, setMovie] = useState(null); const [loading, setLoading] = useState(true); const [error, setError] = useState('');
-  async function load(excludeId) { setLoading(true); setError(''); try { setMovie(await request(`/api/surprise${excludeId ? `?exclude_id=${encodeURIComponent(excludeId)}` : ''}`)); } catch (err) { setError(err.message); } finally { setLoading(false); } }
+  async function load(excludeId) { setLoading(true); setError(''); setMovie(null); try { setMovie(await request(`/api/surprise${excludeId ? `?exclude_id=${encodeURIComponent(excludeId)}` : ''}`)); } catch (err) { setError(err.message); } finally { setLoading(false); } }
   useEffect(() => { load(); }, []);
   return <main className="surprise"><button className="back" onClick={back}>← Back to Discover</button>{loading && <p className="state">Finding an exceptional film…</p>}{error && <p className="state error-state">{error}</p>}{movie && !loading && <section><Poster movie={movie} /><div><p className="eyebrow">A global pick · {movie.language}</p><h1>{movie.title}</h1><strong className="imdb">IMDb {movie.imdb_rating}</strong><p>{movie.year} · {movie.runtime || 'Runtime unavailable'}</p><div className="tags">{movie.genres?.map((genre) => <span key={genre}>{genre}</span>)}</div><p className="synopsis">{movie.synopsis}</p><button className="primary-button" onClick={() => load(movie.id)}>Surprise Me Again <Sparkles size={16} /></button><button className="text-button" onClick={() => openDetail(movie)}>View details</button></div></section>}</main>;
 }

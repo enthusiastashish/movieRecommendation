@@ -35,6 +35,7 @@ CATALOGUE_PATH = ROOT / "data" / "processed" / "recommendation_catalogue.csv"
 POSTERS_PATH = ROOT / "data" / "processed" / "movie_posters.csv"
 WATCHED_PATH = ROOT / "data" / "processed" / "watched_movies.json"
 SURPRISE_PATH = ROOT / "data" / "processed" / "surprise_catalogue.json"
+SURPRISE_HISTORY_PATH = ROOT / "data" / "processed" / "surprise_history.json"
 JOURNALS_PATH = ROOT / "data" / "journals" / "journals.json"
 JOURNAL_ARTICLES = ROOT / "data" / "journals" / "articles"
 
@@ -140,6 +141,23 @@ def _save_watched(movie_ids: set[int]) -> None:
         json.dump(sorted(movie_ids), file, indent=2)
 
 
+def _surprise_history() -> set[str]:
+    """Read the durable Surprise Me history without making discovery fragile."""
+    if not SURPRISE_HISTORY_PATH.exists():
+        return set()
+    try:
+        with open(SURPRISE_HISTORY_PATH, encoding="utf-8") as file:
+            history = json.load(file)
+    except (OSError, json.JSONDecodeError):
+        return set()
+    return {str(movie_id) for movie_id in history if isinstance(movie_id, (str, int))}
+
+
+def _save_surprise_history(history: set[str]) -> None:
+    with open(SURPRISE_HISTORY_PATH, "w", encoding="utf-8") as file:
+        json.dump(sorted(history), file, indent=2)
+
+
 def _home_recommendations(session_id: str, next_set: bool = False) -> list[dict[str, Any]]:
     seen = home_seen_titles.setdefault(session_id, set())
     intent = RecommendationIntent(
@@ -175,12 +193,16 @@ def surprise(exclude_id: str | None = None) -> dict[str, Any]:
     """Select from the bundled, manually verified IMDb discovery catalogue."""
     with open(SURPRISE_PATH, encoding="utf-8") as file:
         candidates = [movie for movie in json.load(file) if float(movie["imdb_rating"]) > 8.0]
-    remaining = [movie for movie in candidates if movie["id"] != exclude_id]
-    if remaining:
-        candidates = remaining
-    if not candidates:
-        raise HTTPException(status_code=404, detail="No highly rated discoveries are available.")
-    return random.choice(candidates)
+    seen = _surprise_history()
+    remaining = [movie for movie in candidates if movie["id"] not in seen and movie["id"] != exclude_id]
+    if not remaining:
+        raise HTTPException(
+            status_code=404,
+            detail="You have seen every available Surprise Me pick. Add more verified titles to the curated catalogue to continue.",
+        )
+    selected = random.choice(remaining)
+    _save_surprise_history(seen | {selected["id"]})
+    return selected
 
 
 @app.get("/api/explore")
