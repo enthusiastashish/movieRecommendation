@@ -58,5 +58,21 @@
     {
         "movie_id": 61,
         "rating": 5
+    },
+    {
+        "movie_id": 91,
+        "rating": 4
+    },
+    {
+        "movie_id": 182,
+        "rating": 2
+    },
+    {
+        "movie_id": 230,
+        "rating": 2
+    },
+    {
+        "movie_id": 195,
+        "rating": 1
     }
 ]

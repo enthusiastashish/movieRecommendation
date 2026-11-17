@@ -1,6 +1,197 @@
-import React,{useEffect,useState}from'react';import{createRoot}from'react-dom/client';import{Bot,ChevronLeft,ChevronRight,Home,Sparkles,MessageCircle,Users,Send,Star,X}from'lucide-react';import'./styles.css';
-const A=import.meta.env.VITE_API_URL||'http://127.0.0.1:8000',F='https://placehold.co/360x540/17161d/f5eee8?text=CINEMALENS';const M=m=>({...m,title:m?.title||'Untitled film',genres:Array.isArray(m?.genres)?m.genres:[],explanations:Array.isArray(m?.explanations)?m.explanations:[]});const Why=m=>m?.explanations?.[0]?.attribute?`Strong match for ${m.explanations[0].attribute.replace('_',' ')}.`:'Selected from your taste profile.';function Poster({m}){m=M(m);return <img className="poster" src={m.poster_url||F} alt={`${m.title} poster`} onError={e=>e.currentTarget.src=F}/>}
-function Detail({m,close}){if(!m)return null;m=M(m);return <div className="modal" onClick={close}><section onClick={e=>e.stopPropagation()}><button className="x" onClick={close}><X/></button><Poster m={m}/><div><h2>{m.title}</h2><p className="muted">{m.year} · {m.language}</p><div className="tags">{m.genres.map(x=><span key={x}>{x}</span>)}</div><p>{m.synopsis||'No overview is available for this title.'}</p><b>{Math.round(Number(m.recommendation_score||0)*100)}% compatibility</b><p>{Why(m)}</p></div></section></div>}
-function Chat({open,close,session,save,update}){const[msg,setMsg]=useState([{role:'bot',text:'Hi, I’m CineBot. What are you in the mood for?'}]),[text,setText]=useState(''),[busy,setBusy]=useState(false);async function send(e){e.preventDefault();if(!text.trim()||busy)return;let q=text;setMsg(v=>[...v,{role:'user',text:q}]);setText('');setBusy(true);try{let r=await fetch(`${A}/api/chat`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:session||null,message:q})}),d=await r.json();if(!r.ok)throw Error(d.detail||'CineBot is unavailable.');save(d.session_id);let movies=Array.isArray(d.recommendations)?d.recommendations.map(M):[];if(movies.length)update(movies,d.session_id);setMsg(v=>[...v,{role:'bot',text:movies.length?`${d.message||'Recommendations updated.'} Your discovery list has been updated.`:d.message||'I’m here to help.'}])}catch(e){setMsg(v=>[...v,{role:'bot',text:e.message,error:true}])}finally{setBusy(false)}}return <aside className={`chat ${open?'open':''}`}><header><Bot/><b>CineBot</b><button onClick={close}><X/></button></header><main>{msg.map((v,i)=><div key={i} className={`bubble ${v.role}`}><p>{v.text}</p></div>)}{busy&&<div className="bubble bot">Thinking…</div>}</main><form onSubmit={send}><input disabled={busy} value={text} onChange={e=>setText(e.target.value)} placeholder="Ask CineBot…"/><button disabled={busy}><Send size={16}/></button></form></aside>}
-function List({movies,back,detail,session,update}){const[seen,setSeen]=useState({}),[rate,setRate]=useState({}),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false);async function watch(m){let r=await fetch(`${A}/api/watched`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({movie_id:m.movie_id,session_id:session})});if(r.ok)setSeen(v=>({...v,[m.movie_id]:true}));else setNotice('Could not save watched status.')}async function submit(){let ratings=Object.entries(rate).map(([movie_id,rating])=>({movie_id:Number(movie_id),rating}));if(!ratings.length)return;setBusy(true);try{let r=await fetch(`${A}/api/ratings/batch`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:session,ratings})}),d=await r.json();if(!r.ok)throw Error(d.detail||'Could not save ratings.');update(d.recommendations,d.session_id);back()}catch(e){setNotice(e.message)}finally{setBusy(false)}}return <main className="all"><button className="back" onClick={back}>← Back to Discover</button><h1>Your current five</h1>{notice&&<p className="notice">{notice}</p>}{movies.map(m=><article key={m.movie_id}><button className="thumb" onClick={()=>detail(m)}><Poster m={m}/></button><div><button className="title" onClick={()=>detail(m)}>{m.title}</button><p>{m.year} · {m.language} · {m.genres.join(', ')}</p><p>{Why(m)}</p><b>{Math.round(Number(m.recommendation_score||0)*100)}% compatibility</b></div><div className="feedback">{!seen[m.movie_id]?<button onClick={()=>watch(m)}>Already Watched</button>:<><span>Watched — rate it?</span><div className="stars">{[1,2,3,4,5].map(n=><button className={rate[m.movie_id]>=n?'on':''} onClick={()=>setRate(v=>({...v,[m.movie_id]:n}))} key={n}><Star fill="currentColor"/></button>)}</div><small>3 stars is neutral</small></>}</div></article>)}<button className="next" disabled={!Object.keys(rate).length||busy} onClick={submit}>{busy?'Saving ratings…':`Submit ${Object.keys(rate).length||''} Rating${Object.keys(rate).length===1?'':'s'} & Get Next Recommendations`} <ChevronRight/></button></main>}
-const journals=[['Why we love slow cinema','A CinemaLens demo editorial'],['Comfort movies for difficult days','A CinemaLens demo editorial'],['The art of the anti-hero','A CinemaLens demo editorial'],['Indian road-trip films','A CinemaLens demo editorial']];function App(){const[entered,setEntered]=useState(localStorage.getItem('cinemalens-welcome')==='true'),[movies,setMovies]=useState([]),[start,setStart]=useState(0),[session,setSession]=useState(localStorage.getItem('cinemalens-session')||''),[recent,setRecent]=useState([]),[all,setAll]=useState(false),[chat,setChat]=useState(false),[detail,setDetail]=useState(null);const save=id=>{if(id){setSession(id);localStorage.setItem('cinemalens-session',id)}},update=(x,id)=>{setMovies(Array.isArray(x)?x.map(M):[]);setStart(0);save(id)};useEffect(()=>{if(!entered)return;fetch(`${A}/api/recommendations`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:session||null})}).then(r=>r.json()).then(d=>update(d.recommendations,d.session_id));fetch(`${A}/api/discover?limit=10`).then(r=>r.json()).then(d=>setRecent((d.movies||[]).map(M)))},[entered]);if(!entered)return <section className="welcome"><div><b>CINEMALENS</b><h1>Find movies that feel right.</h1><button onClick={()=>{localStorage.setItem('cinemalens-welcome','true');setEntered(true)}}>Enter CinemaLens</button></div></section>;let trio=movies.slice(start,start+3);return <div className="app"><header className="top"><div className="brand"><b>● CINEMALENS</b><small>FIND MOVIES THAT FEEL RIGHT</small></div><nav><button className="active"><Home/>Home</button><button onClick={()=>alert('Surprise Me is coming soon.')}><Sparkles/>Surprise Me</button><button onClick={()=>setChat(true)}><MessageCircle/>CineBot</button><button onClick={()=>alert('SquadWatch is coming soon.')}><Users/>SquadWatch</button></nav><button className="avatar" onClick={()=>alert('You are signed in to the CinemaLens demo.')}>Y</button></header>{all?<List movies={movies} back={()=>setAll(false)} detail={setDetail} session={session} update={update}/>:<><main className="carousel"><button disabled={start===0} onClick={()=>setStart(start-1)}><ChevronLeft/></button><div className="cards">{trio.map((m,i)=><button className={`movie ${i===1?'focus':''}`} key={m.movie_id} onClick={()=>setDetail(m)}><Poster m={m}/><div><h2>{m.title}</h2><p>{m.year} · {m.language}</p><div className="tags">{m.genres.slice(0,2).map(x=><span key={x}>{x}</span>)}</div><b>{Math.round(Number(m.recommendation_score||0)*100)}% match</b></div></button>)}</div><button disabled={start+3>=movies.length} onClick={()=>setStart(start+1)}><ChevronRight/></button><small>{start+1}–{Math.min(start+3,movies.length)} of {movies.length}</small></main><button className="view" onClick={()=>setAll(true)}>View All <ChevronRight/></button><section className="shelf"><h2>Explore More</h2><div>{recent.map(m=><button key={m.movie_id} onClick={()=>setDetail(m)}><Poster m={m}/><b>{m.title}</b><small>{m.year} · {m.language}</small></button>)}</div></section><section className="journals"><h2>New Journals</h2><div>{journals.map(([title,sub],i)=><button key={title} onClick={()=>alert(`${title}\n\n${sub}`)}><span>✦</span><b>{title}</b><small>{sub}</small></button>)}</div></section></>}<button className="bot" onClick={()=>setChat(true)}><Bot/>Ask CineBot</button><Chat open={chat} close={()=>setChat(false)} session={session} save={save} update={update} detail={setDetail}/><Detail m={detail} close={()=>setDetail(null)}/></div>}createRoot(document.getElementById('root')).render(<App/>);
+import React, { useEffect, useRef, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { Bot, ChevronLeft, ChevronRight, Home, MessageCircle, Send, Sparkles, Star, Users, X } from 'lucide-react';
+import './styles.css';
+
+const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
+const FALLBACK_POSTER = 'https://placehold.co/500x750/17161d/f5eee8?text=CINEMALENS';
+
+const normaliseMovie = (movie = {}) => ({
+  ...movie,
+  title: movie.title || 'Untitled film',
+  genres: Array.isArray(movie.genres) ? movie.genres : [],
+  explanations: Array.isArray(movie.explanations) ? movie.explanations : [],
+});
+
+const messageFor = (movie) => {
+  const attribute = normaliseMovie(movie).explanations[0]?.attribute;
+  return attribute ? `Strong match for ${attribute.replace('_', ' ')}.` : 'Selected from your taste profile.';
+};
+
+async function request(path, options) {
+  const response = await fetch(`${API}${path}`, options);
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.detail || 'Something went wrong. Please try again.');
+  return data;
+}
+
+function Poster({ movie, className = '' }) {
+  const item = normaliseMovie(movie);
+  return <img className={`poster ${className}`} src={item.poster_url || FALLBACK_POSTER} alt={`${item.title} poster`} onError={(event) => { event.currentTarget.src = FALLBACK_POSTER; }} />;
+}
+
+function MovieDetail({ movie, close }) {
+  if (!movie) return null;
+  const item = normaliseMovie(movie);
+  const score = Number(item.recommendation_score);
+  return <div className="modal" role="presentation" onMouseDown={close}>
+    <section className="movie-detail" role="dialog" aria-modal="true" aria-label={item.title} onMouseDown={(event) => event.stopPropagation()}>
+      <button className="icon-button close" onClick={close} aria-label="Close details"><X /></button>
+      <Poster movie={item} />
+      <div className="detail-copy">
+        <p className="eyebrow">{item.year || 'Year unavailable'} · {item.language || 'Language unavailable'}</p>
+        <h2>{item.title}</h2>
+        <div className="tags">{item.genres.map((genre) => <span key={genre}>{genre}</span>)}</div>
+        <p>{item.synopsis || 'No overview is available for this title.'}</p>
+        {Number.isFinite(score) && <strong className="score">{Math.round(score * 100)}% compatibility</strong>}
+        {item.imdb_rating && <strong className="score">IMDb {item.imdb_rating}</strong>}
+        {item.recommendation_score !== undefined && <p className="muted">{messageFor(item)}</p>}
+      </div>
+    </section>
+  </div>;
+}
+
+function CineBot({ open, close, sessionId, saveSession, updateMovies }) {
+  const [messages, setMessages] = useState([{ role: 'bot', text: 'Hi, I’m CineBot. What are you in the mood for?' }]);
+  const [text, setText] = useState('');
+  const [busy, setBusy] = useState(false);
+  const historyRef = useRef(null);
+
+  useEffect(() => {
+    if (open) historyRef.current?.scrollTo({ top: historyRef.current.scrollHeight, behavior: 'smooth' });
+  }, [messages, busy, open]);
+
+  async function send(event) {
+    event.preventDefault();
+    const question = text.trim();
+    if (!question || busy) return;
+    setMessages((current) => [...current, { role: 'user', text: question }]);
+    setText('');
+    setBusy(true);
+    try {
+      const data = await request('/api/chat', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ session_id: sessionId || null, message: question }),
+      });
+      saveSession(data.session_id);
+      const recommendations = Array.isArray(data.recommendations) ? data.recommendations.map(normaliseMovie) : [];
+      if (recommendations.length) updateMovies(recommendations, data.session_id);
+      setMessages((current) => [...current, {
+        role: 'bot', text: data.message || (recommendations.length ? 'Your discovery list has been updated.' : 'I’m here to help.'),
+      }]);
+    } catch (error) {
+      setMessages((current) => [...current, { role: 'bot', text: error.message, error: true }]);
+    } finally { setBusy(false); }
+  }
+
+  return <aside className={`chat ${open ? 'open' : ''}`} aria-hidden={!open}>
+    <header><Bot /><b>CineBot</b><button className="icon-button" onClick={close} aria-label="Close CineBot"><X /></button></header>
+    <div className="chat-history" ref={historyRef}>
+      {messages.map((message, index) => <div key={`${message.role}-${index}`} className={`bubble ${message.role} ${message.error ? 'error' : ''}`}>{message.text}</div>)}
+      {busy && <div className="bubble bot">Thinking…</div>}
+    </div>
+    <form onSubmit={send}>
+      <input disabled={busy} value={text} onChange={(event) => setText(event.target.value)} placeholder="Ask CineBot…" aria-label="Message CineBot" />
+      <button disabled={busy} aria-label="Send message"><Send size={16} /></button>
+    </form>
+  </aside>;
+}
+
+function RecommendationList({ movies, back, openDetail, sessionId, updateMovies }) {
+  const [watched, setWatched] = useState({});
+  const [ratings, setRatings] = useState({});
+  const [notice, setNotice] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  async function markWatched(movie) {
+    setNotice('');
+    try {
+      await request('/api/watched', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ movie_id: movie.movie_id, session_id: sessionId }) });
+      setWatched((current) => ({ ...current, [movie.movie_id]: true }));
+    } catch (error) { setNotice(error.message); }
+  }
+
+  async function submitRatings() {
+    const entries = Object.entries(ratings).map(([movie_id, rating]) => ({ movie_id: Number(movie_id), rating }));
+    if (!entries.length) return;
+    setBusy(true); setNotice('');
+    try {
+      const data = await request('/api/ratings/batch', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session_id: sessionId, ratings: entries }) });
+      updateMovies(data.recommendations || [], data.session_id);
+      back();
+    } catch (error) { setNotice(error.message); } finally { setBusy(false); }
+  }
+
+  return <main className="all">
+    <button className="back" onClick={back}>← Back to Discover</button><h1>Your current five</h1>
+    {notice && <p className="notice">{notice}</p>}
+    {movies.map((movie) => <article key={movie.movie_id} className="recommendation-row">
+      <button className="thumb" onClick={() => openDetail(movie)}><Poster movie={movie} /></button>
+      <div><button className="title" onClick={() => openDetail(movie)}>{movie.title}</button><p>{movie.year} · {movie.language} · {movie.genres.join(', ')}</p><p>{messageFor(movie)}</p><strong className="score">{Math.round(Number(movie.recommendation_score || 0) * 100)}% compatibility</strong></div>
+      <div className="feedback">
+        {!watched[movie.movie_id] ? <button className="outline-button" onClick={() => markWatched(movie)}>Already Seen</button> : <>
+          <span>Watched — rate it</span><div className="stars" aria-label={`Rate ${movie.title}`}>{[1, 2, 3, 4, 5].map((star) => <button className={ratings[movie.movie_id] >= star ? 'on' : ''} onClick={() => setRatings((current) => ({ ...current, [movie.movie_id]: star }))} key={star} aria-label={`${star} stars`}><Star fill="currentColor" /></button>)}</div><small>{ratings[movie.movie_id] ? `${ratings[movie.movie_id]} of 5 selected` : 'Choose 1–5 stars'}</small>
+        </>}
+      </div>
+    </article>)}
+    <button className="primary-button next" disabled={!Object.keys(ratings).length || busy} onClick={submitRatings}>{busy ? 'Saving ratings…' : 'Submit ratings & get next recommendations'} <ChevronRight /></button>
+  </main>;
+}
+
+function ExploreShelf({ movies, loading, error, openDetail }) {
+  return <section className="shelf"><div className="section-heading"><h2>Explore More</h2><span>Recent releases</span></div>
+    {loading && <p className="state">Loading recent releases…</p>}{error && <p className="state error-state">{error}</p>}
+    {!loading && !error && <div className="shelf-row">{movies.map((movie) => <button key={movie.id || movie.movie_id} onClick={() => openDetail(movie)}><Poster movie={movie} /><b>{movie.title}</b><small>{movie.release_date || movie.year || 'Release date unavailable'}</small></button>)}</div>}
+  </section>;
+}
+
+function inlineMarkdown(text) {
+  const bits = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
+  return bits.map((bit, index) => bit.startsWith('**') ? <strong key={index}>{bit.slice(2, -2)}</strong> : bit.startsWith('*') ? <em key={index}>{bit.slice(1, -1)}</em> : bit);
+}
+
+function MarkdownArticle({ content }) {
+  const lines = String(content || '').split(/\r?\n/); const blocks = []; let list = [];
+  const flushList = () => { if (list.length) { blocks.push(<ul key={`list-${blocks.length}`}>{list.map((item, index) => <li key={index}>{inlineMarkdown(item)}</li>)}</ul>); list = []; } };
+  lines.forEach((line) => { const heading = line.match(/^(#{1,3})\s+(.+)$/); const bullet = line.match(/^[-*]\s+(.+)$/); if (heading) { flushList(); const Tag = `h${heading[1].length}`; blocks.push(<Tag key={`heading-${blocks.length}`}>{inlineMarkdown(heading[2])}</Tag>); } else if (bullet) list.push(bullet[1]); else if (line.trim()) { flushList(); blocks.push(<p key={`paragraph-${blocks.length}`}>{inlineMarkdown(line)}</p>); } else flushList(); }); flushList(); return <div className="article-content">{blocks}</div>;
+}
+
+function Journals({ entries, loading, error, openArticle }) {
+  return <section className="journals"><div className="section-heading"><h2>New Journals</h2><span>Editorial</span></div>{loading && <p className="state">Loading journals…</p>}{error && <p className="state error-state">{error}</p>}<div className="journal-row">{entries.map((entry) => <button className="journal-card" key={entry.slug} onClick={() => openArticle(entry.slug)}><img src={entry.cover || FALLBACK_POSTER} alt="" onError={(event) => { event.currentTarget.src = FALLBACK_POSTER; }} /><div><small>{entry.category} · {entry.date}</small><b>{entry.title}</b><p>{entry.description}</p><span>{entry.author}</span><em>Read article →</em></div></button>)}</div></section>;
+}
+
+function JournalReader({ article, close }) {
+  if (!article) return null;
+  return <main className="reader"><button className="back" onClick={close}>← Back to Discover</button><article><img src={article.cover || FALLBACK_POSTER} alt="" onError={(event) => { event.currentTarget.src = FALLBACK_POSTER; }} /><p className="eyebrow">{article.category} · {article.date}</p><h1>{article.title}</h1><p className="intro">{article.description}</p><p className="byline">By {article.author}</p><MarkdownArticle content={article.content} /></article></main>;
+}
+
+function Surprise({ back, openDetail }) {
+  const [movie, setMovie] = useState(null); const [loading, setLoading] = useState(true); const [error, setError] = useState('');
+  async function load(excludeId) { setLoading(true); setError(''); try { setMovie(await request(`/api/surprise${excludeId ? `?exclude_id=${encodeURIComponent(excludeId)}` : ''}`)); } catch (err) { setError(err.message); } finally { setLoading(false); } }
+  useEffect(() => { load(); }, []);
+  return <main className="surprise"><button className="back" onClick={back}>← Back to Discover</button>{loading && <p className="state">Finding an exceptional film…</p>}{error && <p className="state error-state">{error}</p>}{movie && !loading && <section><Poster movie={movie} /><div><p className="eyebrow">A global pick · {movie.language}</p><h1>{movie.title}</h1><strong className="imdb">IMDb {movie.imdb_rating}</strong><p>{movie.year} · {movie.runtime || 'Runtime unavailable'}</p><div className="tags">{movie.genres?.map((genre) => <span key={genre}>{genre}</span>)}</div><p className="synopsis">{movie.synopsis}</p><button className="primary-button" onClick={() => load(movie.id)}>Surprise Me Again <Sparkles size={16} /></button><button className="text-button" onClick={() => openDetail(movie)}>View details</button></div></section>}</main>;
+}
+
+function App() {
+  const [entered, setEntered] = useState(localStorage.getItem('cinemalens-welcome') === 'true');
+  const [movies, setMovies] = useState([]); const [start, setStart] = useState(0); const [sessionId, setSessionId] = useState(localStorage.getItem('cinemalens-session') || '');
+  const [explore, setExplore] = useState([]); const [exploreState, setExploreState] = useState({ loading: false, error: '' }); const [journals, setJournals] = useState([]); const [journalState, setJournalState] = useState({ loading: false, error: '' });
+  const [view, setView] = useState('home'); const [chat, setChat] = useState(false); const [detail, setDetail] = useState(null); const [article, setArticle] = useState(null);
+  const saveSession = (id) => { if (id) { setSessionId(id); localStorage.setItem('cinemalens-session', id); } };
+  const updateMovies = (items, id) => { setMovies(Array.isArray(items) ? items.map(normaliseMovie) : []); setStart(0); saveSession(id); };
+  useEffect(() => { if (!entered) return; request('/api/recommendations', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session_id: sessionId || null }) }).then((data) => updateMovies(data.recommendations, data.session_id)).catch(() => updateMovies([], sessionId)); }, [entered]);
+  useEffect(() => { if (!entered) return; setExploreState({ loading: true, error: '' }); request('/api/explore').then((data) => setExplore(data.movies || [])).catch((error) => setExploreState({ loading: false, error: error.message })).finally(() => setExploreState((state) => ({ ...state, loading: false }))); setJournalState({ loading: true, error: '' }); request('/api/journals').then((data) => setJournals(data.journals || [])).catch((error) => setJournalState({ loading: false, error: error.message })).finally(() => setJournalState((state) => ({ ...state, loading: false }))); }, [entered]);
+  async function openArticle(slug) { try { setArticle(await request(`/api/journals/${encodeURIComponent(slug)}`)); setView('article'); } catch (error) { setJournalState({ loading: false, error: error.message }); } }
+  function enter() { localStorage.setItem('cinemalens-welcome', 'true'); setEntered(true); }
+  if (!entered) return <section className="welcome"><div><b>CINEMALENS</b><h1>Find movies that feel right.</h1><button className="primary-button" onClick={enter}>Enter CinemaLens</button></div></section>;
+  const trio = movies.slice(start, start + 3);
+  return <div className="app"><header className="top"><div className="brand"><b>● CINEMALENS</b><small>FIND MOVIES THAT FEEL RIGHT</small></div><nav><button className={view === 'home' ? 'active' : ''} onClick={() => setView('home')}><Home />Home</button><button className={view === 'surprise' ? 'active' : ''} onClick={() => setView('surprise')}><Sparkles />Surprise Me</button><button onClick={() => setChat(true)}><MessageCircle />CineBot</button><button onClick={() => {}}><Users />SquadWatch</button></nav><button className="avatar" aria-label="Profile">Y</button></header>
+    {view === 'all' && <RecommendationList movies={movies} back={() => setView('home')} openDetail={setDetail} sessionId={sessionId} updateMovies={updateMovies} />}
+    {view === 'surprise' && <Surprise back={() => setView('home')} openDetail={setDetail} />}
+    {view === 'article' && <JournalReader article={article} close={() => setView('home')} />}
+    {view === 'home' && <><main className="carousel"><button disabled={start === 0} onClick={() => setStart((current) => current - 1)} aria-label="Previous films"><ChevronLeft /></button><div className="cards">{trio.map((movie, index) => <button className={`movie ${index === 1 ? 'focus' : ''}`} key={movie.movie_id} onClick={() => setDetail(movie)}><Poster movie={movie} /><div><h2>{movie.title}</h2><p>{movie.year} · {movie.language}</p><div className="tags">{movie.genres.slice(0, 2).map((genre) => <span key={genre}>{genre}</span>)}</div><b>{Math.round(Number(movie.recommendation_score || 0) * 100)}% match</b></div></button>)}</div><button disabled={start + 3 >= movies.length} onClick={() => setStart((current) => current + 1)} aria-label="Next films"><ChevronRight /></button><small>{movies.length ? `${start + 1}–${Math.min(start + 3, movies.length)} of ${movies.length}` : 'Loading your recommendations…'}</small></main><button className="view" onClick={() => setView('all')}>View All <ChevronRight /></button><ExploreShelf movies={explore} loading={exploreState.loading} error={exploreState.error} openDetail={setDetail} /><Journals entries={journals} loading={journalState.loading} error={journalState.error} openArticle={openArticle} /></>}
+    <button className="bot" onClick={() => setChat(true)}><Bot />Ask CineBot</button><CineBot open={chat} close={() => setChat(false)} sessionId={sessionId} saveSession={saveSession} updateMovies={updateMovies} /><MovieDetail movie={detail} close={() => setDetail(null)} />
+  </div>;
+}
+
+createRoot(document.getElementById('root')).render(<App />);

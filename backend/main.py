@@ -4,11 +4,16 @@ from __future__ import annotations
 
 import json
 import math
+import random
+import os
+import urllib.parse
+import urllib.request
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
 import pandas as pd
+from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
@@ -24,9 +29,13 @@ from scripts.user_taste_learner import (
 
 
 ROOT = Path(__file__).resolve().parent.parent
+load_dotenv(ROOT / ".env")
 CATALOGUE_PATH = ROOT / "data" / "processed" / "recommendation_catalogue.csv"
 POSTERS_PATH = ROOT / "data" / "processed" / "movie_posters.csv"
 WATCHED_PATH = ROOT / "data" / "processed" / "watched_movies.json"
+SURPRISE_PATH = ROOT / "data" / "processed" / "surprise_catalogue.json"
+JOURNALS_PATH = ROOT / "data" / "journals" / "journals.json"
+JOURNAL_ARTICLES = ROOT / "data" / "journals" / "articles"
 
 app = FastAPI(title="CinemaLens API", version="0.1.0")
 app.add_middleware(
@@ -84,6 +93,17 @@ def _poster_lookup() -> dict[int, str]:
         for row in verified.itertuples()
         if isinstance(row.poster_url, str) and row.poster_url.strip()
     }
+
+
+def _tmdb_get(path: str, params: dict[str, str] | None = None) -> dict:
+    token = os.getenv("TMDB_ACCESS_TOKEN")
+    if not token:
+        raise RuntimeError("TMDB_ACCESS_TOKEN is not configured.")
+    query = urllib.parse.urlencode(params or {})
+    url = f"https://api.themoviedb.org/3{path}?{query}"
+    request = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}", "accept": "application/json"})
+    with urllib.request.urlopen(request, timeout=15) as response:
+        return json.loads(response.read().decode("utf-8"))
 
 
 def _movie_payload(movie: dict[str, Any], posters: dict[int, str]) -> dict[str, Any]:
@@ -147,6 +167,46 @@ def _home_recommendations(session_id: str, next_set: bool = False) -> list[dict[
 @app.get("/api/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+@app.get("/api/surprise")
+def surprise(exclude_id: str | None = None) -> dict[str, Any]:
+    """Select from the bundled, manually verified IMDb discovery catalogue."""
+    with open(SURPRISE_PATH, encoding="utf-8") as file:
+        candidates = [movie for movie in json.load(file) if float(movie["imdb_rating"]) > 8.0]
+    remaining = [movie for movie in candidates if movie["id"] != exclude_id]
+    if remaining:
+        candidates = remaining
+    if not candidates:
+        raise HTTPException(status_code=404, detail="No highly rated discoveries are available.")
+    return random.choice(candidates)
+
+
+@app.get("/api/explore")
+def explore_movies() -> dict[str, list[dict[str, Any]]]:
+    try:
+        genres = {item["id"]: item["name"] for item in _tmdb_get("/genre/movie/list", {"language": "en-US"}).get("genres", [])}
+        results = _tmdb_get("/discover/movie", {"language": "en-US", "sort_by": "primary_release_date.desc", "include_adult": "false", "page": "1"}).get("results", [])
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"Explore More is unavailable: {exc}") from exc
+    return {"movies": [{"id": str(movie["id"]), "title": movie.get("title") or movie.get("original_title"), "release_date": movie.get("release_date"), "genres": [genres.get(g, "") for g in movie.get("genre_ids", []) if genres.get(g)], "synopsis": movie.get("overview"), "poster_url": f"https://image.tmdb.org/t/p/w500{movie['poster_path']}" if movie.get("poster_path") else None} for movie in results]}
+
+
+@app.get("/api/journals")
+def journals() -> dict[str, list[dict]]:
+    with open(JOURNALS_PATH, encoding="utf-8") as file:
+        return {"journals": json.load(file)}
+
+
+@app.get("/api/journals/{slug}")
+def journal(slug: str) -> dict:
+    with open(JOURNALS_PATH, encoding="utf-8") as file:
+        entries = json.load(file)
+    entry = next((item for item in entries if item["slug"] == slug), None)
+    if not entry:
+        raise HTTPException(status_code=404, detail="Journal not found.")
+    article = (JOURNAL_ARTICLES / entry["article"]).read_text(encoding="utf-8")
+    return {**entry, "content": article}
 
 
 @app.get("/api/discover")
