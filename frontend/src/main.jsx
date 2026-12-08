@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Bot, ChevronLeft, ChevronRight, Home, MessageCircle, Send, Sparkles, Star, Users, X } from 'lucide-react';
+import { Bot, Bookmark, BookmarkCheck, ChevronLeft, ChevronRight, Home, MessageCircle, Send, Sparkles, Star, Users, X } from 'lucide-react';
 import './styles.css';
 
 const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
@@ -165,6 +165,11 @@ function JournalReader({ article, close }) {
   return <main className="reader"><button className="back" onClick={close}>← Back to Discover</button><article><img src={article.cover || FALLBACK_POSTER} alt="" onError={(event) => { event.currentTarget.src = FALLBACK_POSTER; }} /><p className="eyebrow">{article.category} · {article.date}</p><h1>{article.title}</h1><p className="intro">{article.description}</p><p className="byline">By {article.author}</p><MarkdownArticle content={article.content} /></article></main>;
 }
 
+function WatchlistView({ watchlist, openDetail, close }) {
+  if (!watchlist.length) return <main className="watchlist"><button className="back" onClick={close}>← Back to Discover</button><h1>Your Watchlist</h1><p className="state">Your watchlist is empty. Add movies from Discover or Explore.</p></main>;
+  return <main className="watchlist"><button className="back" onClick={close}>← Back to Discover</button><h1>Your Watchlist</h1><div className="watchlist-grid">{watchlist.map((movie) => <button className="watchlist-movie" key={movie.movie_id} onClick={() => openDetail(movie)}><Poster movie={movie} /><div><h2>{movie.title}</h2><p>{movie.year} · {movie.language}</p><div className="tags">{movie.genres.slice(0, 3).map((genre) => <span key={genre}>{genre}</span>)}</div><b>{Math.round(Number(movie.recommendation_score || 0) * 100)}% match</b></div></button>)}</div></main>;
+}
+
 function Surprise({ back, openDetail }) {
   const [movie, setMovie] = useState(null); const [loading, setLoading] = useState(true); const [error, setError] = useState('');
   async function load(excludeId) { setLoading(true); setError(''); setMovie(null); try { setMovie(await request(`/api/surprise${excludeId ? `?exclude_id=${encodeURIComponent(excludeId)}` : ''}`)); } catch (err) { setError(err.message); } finally { setLoading(false); } }
@@ -172,24 +177,50 @@ function Surprise({ back, openDetail }) {
   return <main className="surprise"><button className="back" onClick={back}>← Back to Discover</button>{loading && <p className="state">Finding an exceptional film…</p>}{error && <p className="state error-state">{error}</p>}{movie && !loading && <section><Poster movie={movie} /><div><p className="eyebrow">A global pick · {movie.language}</p><h1>{movie.title}</h1><strong className="imdb">IMDb {movie.imdb_rating}</strong><p>{movie.year} · {movie.runtime || 'Runtime unavailable'}</p><div className="tags">{movie.genres?.map((genre) => <span key={genre}>{genre}</span>)}</div><p className="synopsis">{movie.synopsis}</p><button className="primary-button" onClick={() => load(movie.id)}>Surprise Me Again <Sparkles size={16} /></button><button className="text-button" onClick={() => openDetail(movie)}>View details</button></div></section>}</main>;
 }
 
+function MovieCard({ movie, index, isFocus, openDetail, toggleWatchlist, inWatchlist }) {
+  return <button className={`movie ${isFocus ? 'focus' : ''}`} key={movie.movie_id} onClick={() => openDetail(movie)}>
+    <Poster movie={movie} />
+    <button className={`watchlist-toggle ${inWatchlist ? 'active' : ''}`} onClick={(e) => { e.stopPropagation(); toggleWatchlist(movie); }} aria-label={inWatchlist ? `Remove ${movie.title} from watchlist` : `Add ${movie.title} to watchlist`}><BookmarkCheck size={20} /><Bookmark size={20} /></button>
+    <div><h2>{movie.title}</h2><p>{movie.year} · {movie.language}</p><div className="tags">{movie.genres.slice(0, 2).map((genre) => <span key={genre}>{genre}</span>)}</div><b>{Math.round(Number(movie.recommendation_score || 0) * 100)}% match</b></div>
+  </button>;
+}
+
 function App() {
   const [entered, setEntered] = useState(localStorage.getItem('cinemalens-welcome') === 'true');
   const [movies, setMovies] = useState([]); const [start, setStart] = useState(0); const [sessionId, setSessionId] = useState(localStorage.getItem('cinemalens-session') || '');
   const [explore, setExplore] = useState([]); const [exploreState, setExploreState] = useState({ loading: false, error: '' }); const [journals, setJournals] = useState([]); const [journalState, setJournalState] = useState({ loading: false, error: '' });
   const [view, setView] = useState('home'); const [chat, setChat] = useState(false); const [detail, setDetail] = useState(null); const [article, setArticle] = useState(null);
+    const [watchlist, setWatchlist] = useState(() => {
+      try { return JSON.parse(localStorage.getItem('cinemalens-watchlist') || '[]'); } catch { return []; }
+    });
+
   const saveSession = (id) => { if (id) { setSessionId(id); localStorage.setItem('cinemalens-session', id); } };
   const updateMovies = (items, id) => { setMovies(Array.isArray(items) ? items.map(normaliseMovie) : []); setStart(0); saveSession(id); };
+
+    const isInWatchlist = (movieId) => watchlist.some((m) => m.movie_id === movieId);
+
+    const toggleWatchlist = (movie) => {
+      setWatchlist((current) => {
+        const exists = current.some((m) => m.movie_id === movie.movie_id);
+        const next = exists ? current.filter((m) => m.movie_id !== movie.movie_id) : [...current, normaliseMovie(movie)];
+        localStorage.setItem('cinemalens-watchlist', JSON.stringify(next));
+        return next;
+      });
+    };
   useEffect(() => { if (!entered) return; request('/api/recommendations', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session_id: sessionId || null }) }).then((data) => updateMovies(data.recommendations, data.session_id)).catch(() => updateMovies([], sessionId)); }, [entered]);
   useEffect(() => { if (!entered) return; setExploreState({ loading: true, error: '' }); request('/api/explore').then((data) => setExplore(data.movies || [])).catch((error) => setExploreState({ loading: false, error: error.message })).finally(() => setExploreState((state) => ({ ...state, loading: false }))); setJournalState({ loading: true, error: '' }); request('/api/journals').then((data) => setJournals(data.journals || [])).catch((error) => setJournalState({ loading: false, error: error.message })).finally(() => setJournalState((state) => ({ ...state, loading: false }))); }, [entered]);
   async function openArticle(slug) { try { setArticle(await request(`/api/journals/${encodeURIComponent(slug)}`)); setView('article'); } catch (error) { setJournalState({ loading: false, error: error.message }); } }
   function enter() { localStorage.setItem('cinemalens-welcome', 'true'); setEntered(true); }
   if (!entered) return <section className="welcome"><div><b>CINEMALENS</b><h1>Find movies that feel right.</h1><button className="primary-button" onClick={enter}>Enter CinemaLens</button></div></section>;
   const trio = movies.slice(start, start + 3);
-  return <div className="app"><header className="top"><div className="brand"><b>● CINEMALENS</b><small>FIND MOVIES THAT FEEL RIGHT</small></div><nav><button className={view === 'home' ? 'active' : ''} onClick={() => setView('home')}><Home />Home</button><button className={view === 'surprise' ? 'active' : ''} onClick={() => setView('surprise')}><Sparkles />Surprise Me</button><button onClick={() => setChat(true)}><MessageCircle />CineBot</button><button onClick={() => {}}><Users />SquadWatch</button></nav><button className="avatar" aria-label="Profile">Y</button></header>
+  return <div className="app"><header className="top"><div className="brand"><b>● CINEMALENS</b><small>FIND MOVIES THAT FEEL RIGHT</small></div><nav><button className={view === 'home' ? 'active' : ''} onClick={() => setView('home')}><Home />Home</button><button className={view === 'surprise' ? 'active' : ''} onClick={() => setView('surprise')}><Sparkles />Surprise Me</button><button onClick={() => setChat(true)}><MessageCircle />CineBot</button><button onClick={() => {}}><Users />SquadWatch</button></nav>
+<button className={`watchlist-button ${watchlist.length ? 'has-items' : ''}`} onClick={() => setView('watchlist')} aria-label={`Watchlist${watchlist.length ? ` (${watchlist.length} movies)` : ''}`}><Bookmark size={20} /><span className="watchlist-count">{watchlist.length}</span></button>
+<button className="avatar" aria-label="Profile">Y</button></header>
     {view === 'all' && <RecommendationList movies={movies} back={() => setView('home')} openDetail={setDetail} sessionId={sessionId} updateMovies={updateMovies} />}
     {view === 'surprise' && <Surprise back={() => setView('home')} openDetail={setDetail} />}
     {view === 'article' && <JournalReader article={article} close={() => setView('home')} />}
-    {view === 'home' && <><main className="carousel"><button disabled={start === 0} onClick={() => setStart((current) => current - 1)} aria-label="Previous films"><ChevronLeft /></button><div className="cards">{trio.map((movie, index) => <button className={`movie ${index === 1 ? 'focus' : ''}`} key={movie.movie_id} onClick={() => setDetail(movie)}><Poster movie={movie} /><div><h2>{movie.title}</h2><p>{movie.year} · {movie.language}</p><div className="tags">{movie.genres.slice(0, 2).map((genre) => <span key={genre}>{genre}</span>)}</div><b>{Math.round(Number(movie.recommendation_score || 0) * 100)}% match</b></div></button>)}</div><button disabled={start + 3 >= movies.length} onClick={() => setStart((current) => current + 1)} aria-label="Next films"><ChevronRight /></button><small>{movies.length ? `${start + 1}–${Math.min(start + 3, movies.length)} of ${movies.length}` : 'Loading your recommendations…'}</small></main><button className="view" onClick={() => setView('all')}>View All <ChevronRight /></button><ExploreShelf movies={explore} loading={exploreState.loading} error={exploreState.error} openDetail={setDetail} /><Journals entries={journals} loading={journalState.loading} error={journalState.error} openArticle={openArticle} /></>}
+    {view === 'home' && <><main className="carousel"><button disabled={start === 0} onClick={() => setStart((current) => current - 1)} aria-label="Previous films"><ChevronLeft /></button><div className="cards">{trio.map((movie, index) => <MovieCard movie={movie} index={index} isFocus={index === 1} openDetail={setDetail} toggleWatchlist={toggleWatchlist} inWatchlist={isInWatchlist(movie.movie_id)} />)}</div><button disabled={start + 3 >= movies.length} onClick={() => setStart((current) => current + 1)} aria-label="Next films"><ChevronRight /></button><small>{movies.length ? `${start + 1}–${Math.min(start + 3, movies.length)} of ${movies.length}` : 'Loading your recommendations…'}</small></main><button className="view" onClick={() => setView('all')}>View All <ChevronRight /></button><ExploreShelf movies={explore} loading={exploreState.loading} error={exploreState.error} openDetail={setDetail} /><Journals entries={journals} loading={journalState.loading} error={journalState.error} openArticle={openArticle} /></>}
+    {view === 'watchlist' && <WatchlistView watchlist={watchlist} openDetail={setDetail} close={() => setView('home')} />}
     <button className="chat-launcher" onClick={() => setChat(true)}><Bot />Ask CineBot</button><CineBot open={chat} close={() => setChat(false)} sessionId={sessionId} saveSession={saveSession} updateMovies={updateMovies} /><MovieDetail movie={detail} close={() => setDetail(null)} />
   </div>;
 }
